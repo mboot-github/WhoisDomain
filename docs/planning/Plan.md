@@ -43,8 +43,9 @@
 - [ ] Export `WhoisExceptionError` (base of all exceptions) from `whoisdomain`: not exported now
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
 - [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
-- [x] ZZ updates (branch zz-updates, S7.4, T63): `.jo` -> whois.nic.net.jo, `xn--mgbcpq6gpa1a` (البحرين) and
+- [x] #101 ZZ updates (S7.4, T63): `.jo` -> whois.nic.net.jo, `xn--mgbcpq6gpa1a` (البحرين) and
       `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan removed; testdata/register.bh
+- [x] Branch ci-python315: CI matrix + classifier 3.15 (S8.17, T65-T66); dependabot #100 (Docker 3.15.2) merged already (#102 = same bump again)
 - [ ] T64: .jo answer format (port 43 timed out here); add patterns if `extend: com` does not parse it
 - [ ] Many `_privateRegistry` entries say "no whois server found in iana" (e.g. info, jm, kh): rerun the analyzer
       and compare with IANA; some may have a server now

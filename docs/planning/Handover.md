@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-18, ZZ updates branch)
+# Handover (snapshot 2026-12-18, Python 3.15 CI branch)
 
 ## State
-- master = d33f525 (#99 R14-R15), after #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = c5e5a6c (dependabot #102, Docker python 3.15.2), after #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -9,15 +9,15 @@
 - `whoisdomain/version.py` = 2.20261218.1. A next release needs a new version (bin/build.sh bumps to the date).
 - CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
-- Branch `zz-updates`: .bh / البحرين -> whois.bhregistry.bh, .jo -> whois.nic.net.jo (unverified, T64),
-  helsinki / juniper / xihuan removed; testdata/register.bh; tests/ci_package.py checkIanaUpdates (S7.4, T63).
+- Branch `ci-python315`: CI matrix 3.11-3.15, live lookup on 3.15, classifier (S8.17). Docker base is already
+  python:3.15.2-alpine3.25 on master (dependabot #100, #102 merged); offline tests pass in that image (T65).
 - Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
 
 ## Where work stopped
-- zz-updates ready for push + PR. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
+- ci-python315 ready for push + PR. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
 
 ## Next steps
-1. Merge zz-updates. Then a release is due (#94, #95, #99, zz-updates). Next release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
+1. Merge ci-python315 (check job 'Test on Python 3.15'). Then a release is due (#94, #95, #99, #101). Next release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Optional: export `WhoisExceptionError` from the package.
 3. R14-R15 (CI/pyproject), R9-R11 (low), R16-R18 (cleanup: user decides per file).
 4. Rerun the analyzer for stale `_privateRegistry` entries; .jo format (T64).
