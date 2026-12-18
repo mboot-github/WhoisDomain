@@ -8,6 +8,7 @@ import whodap
 # as rdap has no concept of second level domains we will drop the import tld
 # and just take the last item of the domain: domain.split('.')[-1]
 from .data_response import DataResponse
+from .strings.countryCodes import ALPHA2, ALPHA3_TO_ALPHA2, NAME_TO_ALPHA2
 
 logger = logging.getLogger(__name__)
 
@@ -19,6 +20,23 @@ _CLIENTS_LOCK = threading.Lock()
 # vcardArray is ["vcard", [items]]; each item is [name, params, type, value]
 _VCARD_ARRAY_LEN = 2
 _VCARD_ITEM_LEN = 4
+# vCard adr value: [pobox, ext, street, locality, region, code, country]
+_VCARD_ADR_COUNTRY = 6
+
+
+def countryToCode(value: Any) -> str:
+    # ISO 3166-1 alpha-2 code for a country code (alpha-2/alpha-3) or name, "" if unknown
+    if not isinstance(value, str):
+        return ""
+    v = " ".join(value.strip().strip(".").split())
+    if not v:
+        return ""
+    up = v.upper()
+    if up in ALPHA2 or up == "EU":  # EU: not ISO 3166-1, but used for .eu
+        return up
+    if up in ALPHA3_TO_ALPHA2:
+        return ALPHA3_TO_ALPHA2[up]
+    return NAME_TO_ALPHA2.get(v.lower(), "")
 
 
 def _makeClient(*, useTruststore: bool) -> whodap.DNSClient:
@@ -87,17 +105,17 @@ class WhoisRdap:
     # so look at the raw response ourselves for what it misses.
 
     @classmethod
-    def _registrar_entities(cls, entities: Any) -> list[dict[str, Any]]:
-        # registrar entities, also when nested inside another entity
+    def _entities_with_role(cls, entities: Any, role: str) -> list[dict[str, Any]]:
+        # entities having this role, also when nested inside another entity
         found: list[dict[str, Any]] = []
         if not isinstance(entities, list):
             return found
         for e in entities:
             if not isinstance(e, dict):
                 continue
-            if "registrar" in (e.get("roles") or []):
+            if role in (e.get("roles") or []):
                 found.append(e)
-            found.extend(cls._registrar_entities(e.get("entities")))
+            found.extend(cls._entities_with_role(e.get("entities"), role))
         return found
 
     @classmethod
@@ -143,10 +161,69 @@ class WhoisRdap:
         return ""
 
     @classmethod
+    def _country_from_vcard(cls, entity: dict[str, Any], names: list[Any]) -> str:
+        # vCard adr parameter "cc" (often kept when the address itself is redacted); collect country names
+        vcard = entity.get("vcardArray")
+        if not (isinstance(vcard, list) and len(vcard) == _VCARD_ARRAY_LEN and isinstance(vcard[1], list)):
+            return ""
+        for item in vcard[1]:
+            if not (isinstance(item, list) and len(item) >= _VCARD_ITEM_LEN and item[0] == "adr"):
+                continue
+            params = item[1] if isinstance(item[1], dict) else {}
+            code = countryToCode(params.get("cc"))
+            if code:
+                return code
+            value = item[3]
+            if isinstance(value, list) and len(value) > _VCARD_ADR_COUNTRY:
+                names.append(value[_VCARD_ADR_COUNTRY])
+        return ""
+
+    @classmethod
+    def _country_from_jscontact(cls, entity: dict[str, Any], names: list[Any]) -> str:
+        # JSContact addresses countryCode; collect country names
+        card = entity.get("jscontact_card")
+        addresses = card.get("addresses") if isinstance(card, dict) else None
+        if not isinstance(addresses, dict):
+            return ""
+        for adr in addresses.values():
+            if not isinstance(adr, dict):
+                continue
+            code = countryToCode(adr.get("countryCode"))
+            if code:
+                return code
+            names.append(adr.get("country"))
+        return ""
+
+    @classmethod
+    def _country_from_entity(cls, entity: dict[str, Any]) -> str:
+        # ISO 3166-1 alpha-2: explicit codes first (vCard cc, JSContact countryCode), then country names mapped to a code
+        names: list[Any] = []
+        code = cls._country_from_vcard(entity, names) or cls._country_from_jscontact(entity, names)
+        if code:
+            return code
+        for name in names:
+            code = countryToCode(name)
+            if code:
+                return code
+        return ""
+
+    @classmethod
+    def _first_country(cls, raw: dict[str, Any], role: str) -> str:
+        for entity in cls._entities_with_role(raw.get("entities"), role):
+            code = cls._country_from_entity(entity)
+            if code:
+                return code
+        return ""
+
+    @classmethod
     def add_registrar_from_raw(cls, data: dict[str, Any], raw: dict[str, Any]) -> None:
-        # fill registrar_name when whodap found none, and add registrar_iana_id ("" if not published)
+        # whodap drops what we add here:
+        #   registrar_name when whodap found none, registrar_iana_id,
+        #   registrant_country and registrar_country as ISO 3166-1 alpha-2 ("" when not published)
+        data["registrant_country"] = cls._first_country(raw, "registrant")
+        data["registrar_country"] = cls._first_country(raw, "registrar")
         data["registrar_iana_id"] = ""
-        for entity in cls._registrar_entities(raw.get("entities")):
+        for entity in cls._entities_with_role(raw.get("entities"), "registrar"):
             if not data.get("registrar_name"):
                 name = cls._name_from_vcard(entity) or cls._name_from_jscontact(entity)
                 if name:
@@ -157,7 +234,6 @@ class WhoisRdap:
     @classmethod
     def get_registrant(cls, data: dict[str, Any]) -> tuple[str, str]:
         registrant = ""
-        registrant_country = ""
 
         ll = [
             "registrant_email",
@@ -169,14 +245,8 @@ class WhoisRdap:
                 registrant = data[k]
                 break
 
-        mm = [
-            "registrant_address",
-            "registrant_phone",
-        ]
-        for k in mm:
-            if not registrant_country and data[k]:
-                registrant_country = data[k]
-                break
+        # only a real country code, never the (often redacted) address or a phone number
+        registrant_country = data.get("registrant_country") or ""
 
         return registrant, registrant_country
 
@@ -257,6 +327,7 @@ class WhoisRdap:
         rr["registrant"], rr["registrant_country"] = cls.get_registrant(data)
         rr["registrar"] = cls.get_registrar(data)
         rr["registrar_iana_id"] = data.get("registrar_iana_id") or ""
+        rr["registrar_country"] = data.get("registrar_country") or ""
 
         if with_rdap_whois:
             rr["_rdap_"] = data
