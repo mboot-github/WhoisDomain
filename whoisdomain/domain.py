@@ -3,7 +3,7 @@ import re
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    import datetime
+    import datetime as dt
 
 from .context.dataContext import DataContext
 from .context.parameterContext import ParameterContext
@@ -38,9 +38,9 @@ class Domain:
         self.dnssec: bool = False
 
         # self.last_updated: datetime.datetime | None = None
-        self.updated_date: datetime.datetime | None = None
-        self.expiration_date: datetime.datetime | None = None
-        self.creation_date: datetime.datetime | None = None
+        self.updated_date: dt.datetime | None = None
+        self.expiration_date: dt.datetime | None = None
+        self.creation_date: dt.datetime | None = None
 
         self._rdap_: dict[str, Any] = {}
         self.__lookup__ = "whois"

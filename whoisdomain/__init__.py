@@ -60,7 +60,7 @@ log = logging.getLogger(__name__)
 
 HAS_REDIS = False
 try:
-    import redis  # noqa: F401
+    import redis  # ruff: ignore[unused-import]
 
     HAS_REDIS = True
 except ImportError as e:
@@ -78,7 +78,7 @@ if "SIMPLISTIC" in WD:
 
 TLD_LIB_PRESENT: bool = False
 try:
-    import tld as lib_tld  # noqa: F401
+    import tld as lib_tld  # ruff: ignore[unused-import]
 
     TLD_LIB_PRESENT = True
 except ImportError as e:

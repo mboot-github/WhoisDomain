@@ -4,7 +4,7 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 
-class DataResponse:  # noqa: B903
+class DataResponse:  # ruff: ignore[class-as-data-structure]
     status: bool  # if status is True we have data else a message
     data: Any
     message: str

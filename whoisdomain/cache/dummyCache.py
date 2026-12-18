@@ -11,15 +11,15 @@ class DummyCache:
     ) -> None:
         self.verbose = verbose
 
-    def get(  # noqa: PLR6301
+    def get(  # ruff: ignore[unused-self]
         self,
-        keyString: str,  # noqa: ARG002
+        keyString: str,  # ruff: ignore[unused-method-parameter]
     ) -> str | None:
         return None
 
-    def put(  # noqa: PLR6301
+    def put(  # ruff: ignore[unused-self]
         self,
-        keyString: str,  # noqa: ARG002
+        keyString: str,  # ruff: ignore[unused-method-parameter]
         data: str,
     ) -> str:
         return data

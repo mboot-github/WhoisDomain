@@ -116,7 +116,7 @@ class ResponseCleaner:
 
         return sections2
 
-    def cleanupWhoisResponse(  # noqa: C901
+    def cleanupWhoisResponse(  # ruff: ignore[complex-structure]
         self,
         *,
         verbose: bool = False,
@@ -310,7 +310,7 @@ def errorItem(d: str, e: Any, what: str = "Generic") -> None:
     print(message)
 
 
-def testDomains(aList: list[str]) -> None:  # noqa: C901
+def testDomains(aList: list[str]) -> None:  # ruff: ignore[complex-structure]
     for d in aList:
         # skip empty lines
         if not d:
@@ -546,8 +546,8 @@ def showFailures() -> None:
                 print(i, j, Failures[i][j])
 
 
-def main() -> None:  # noqa: C901,PLR0915
-    global PrintJson, Verbose, IgnoreReturncode, PrintGetRawWhoisResult, Ruleset, SIMPLISTIC, WithRedacted, TestAllTld, TestRunOnly, WithPublicSuffix, WithExtractServers, WithStripHttpStatus, WithNoIgnoreWww, RdapOnly, WhoisOnly  # noqa: E501  # pylint: disable=line-too-long
+def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
+    global PrintJson, Verbose, IgnoreReturncode, PrintGetRawWhoisResult, Ruleset, SIMPLISTIC, WithRedacted, TestAllTld, TestRunOnly, WithPublicSuffix, WithExtractServers, WithStripHttpStatus, WithNoIgnoreWww, RdapOnly, WhoisOnly  # ruff: ignore[line-too-long]  # pylint: disable=line-too-long
 
     name: str = pathlib.Path(sys.argv[0]).name
     SIMPLISTIC = True

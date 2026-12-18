@@ -92,7 +92,7 @@ class WhoisRdap:
         return r
 
     @classmethod
-    def map_data_to_whoisdomain(  # noqa: C901 # is too complex
+    def map_data_to_whoisdomain(  # ruff: ignore[complex-structure] # is too complex
         cls,
         data: dict[str, Any],
         *,

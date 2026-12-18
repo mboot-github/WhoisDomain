@@ -1,4 +1,4 @@
-# ruff: noqa: N815
+# ruff: file-ignore[mixed-case-variable-in-class-scope]
 import json
 import logging
 from dataclasses import asdict, dataclass
