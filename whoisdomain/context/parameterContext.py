@@ -22,7 +22,7 @@ class ParameterContext:
     # cleanup lines starting with % and REDACTED FOR PRIVACY
     with_cleanup_results: bool = False
 
-    # if true convert with internationalizedDomainNameToPunyCode()
+    # no effect any more: every domain is converted to punycode (IDNA2008), see idnDomain.py; kept for compatibility
     internationalized: bool = False
 
     # if reqested the full response is also returned.

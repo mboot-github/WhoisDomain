@@ -37,3 +37,8 @@ class WhoisPrivateRegistryError(WhoisExceptionError):
 
 class WhoisCommandTimeoutError(WhoisExceptionError):
     pass
+
+
+class WhoisInvalidDomainError(WhoisExceptionError):
+    # the domain name cannot be converted to its ASCII (punycode) form, see idnDomain.py
+    pass
