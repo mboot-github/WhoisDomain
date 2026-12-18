@@ -82,3 +82,12 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
   tested locally (good version builds, 9.9.9 fails after 6 tries).
 - Re-run (attempt 2) succeeded: Docker Hub 2.20261218.1 + latest, amd64 + arm64; PyPI and GitHub release ok (T25 pass).
 - #93 merged (Dockerfile retry). CI rule: 7 releases, 4 artifacts, none older than 14 days: no cleanup.
+
+## After /clear: R13, R8, R12 (branch pkg-deps-fixes)
+- User: start a PR with R13, R8, R12. Handover commit of docs-after-release (never pushed) cherry-picked in.
+- R13: pyproject whodap>=0.2.0 (0.1.16 needs httpx, code uses httpx2), extra `redis`; CI test job installs only
+  `pip install .`. First try put the extras table above `license` -> hatchling error; moved below [project].
+- R8: static "RedisCache" removed from `__all__` (already added when redis is importable).
+- R12: iq server leading space removed (whois.cmc.iq does not resolve today). cf: whois.dot.cf refuses
+  connections; added Freenom-style `Domain name:` pattern + `extend: com` (without it: KeyError 'status').
+- tests/ci_package.py (T47-T50): master fails 6 checks, branch all ok. Clean venv: all offline CI tests pass.

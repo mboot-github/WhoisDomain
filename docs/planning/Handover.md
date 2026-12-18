@@ -8,16 +8,17 @@
 - #92 = README branch merged a second time, empty diff.
 - `whoisdomain/version.py` = 2.20261218.1. A next release needs a new version (bin/build.sh bumps to the date).
 - CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
-- Branch `docs-after-release`: this snapshot (Plan, Handover, log). No code.
+- Branch `pkg-deps-fixes` (from master 4010a26): R13, R8, R12 + tests/ci_package.py (S12, T47-T50) + docs.
+  Includes the handover commit of the local, never-pushed `docs-after-release` (delete that branch).
 - Remote leftovers the user may delete: branches work-version, review-fixes, readme-release-notes,
   docker-pypi-retry, docs-handover (all on master).
 
 ## Where work stopped
-- Release done. Repo review R4-R18 open (Plan.md "Repo review").
+- pkg-deps-fixes ready for push + PR. Repo review R4-R7, R9-R11, R14-R18 open (Plan.md "Repo review").
 
 ## Next steps
-1. Repo review R4-R8, R12 (library, medium), then R13-R15 (packaging/CI), R16-R18 (cleanup: user decides per file).
-   R13 matters for users: pyproject says whodap>=0.1.16, code needs >= 0.2.0.
+1. Merge pkg-deps-fixes, check CI test job (now `pip install .` only, plus tests/ci_package.py).
+   Then R4-R7 (library, medium), R14-R15 (CI/pyproject), R16-R18 (cleanup: user decides per file).
 2. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
 3. Parser regression in CI: regenerate testdata/*/output with `--whoisOnly`, bin/test.sh fail on diff.
 4. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
@@ -32,7 +33,7 @@
   The system ruff is 0.17.2 and reports different rules: use the venv / pinned version.
 - CI tests (offline unless noted), from the repo root with the package importable (`PYTHONPATH=.` or installed):
   `tests/ci_rdap_registrar.py`, `tests/ci_idn.py`, `tests/ci_cli.py` (needs `whoisdomain` on PATH),
-  `tests/ci_parse.py`, live: `tests/ci_live_lookup.py`.
+  `tests/ci_parse.py`, `tests/ci_package.py`, live: `tests/ci_live_lookup.py`.
 - Offline whois parse: `TEST_WHOIS_PYTHON=testdata ./test2.py --whoisOnly -d google.com`.
   Compare branches: run that for every testdata domain on master (git archive) and the branch, also with
   `TZ=America/New_York`, and diff.

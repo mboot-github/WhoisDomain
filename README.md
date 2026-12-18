@@ -3,9 +3,9 @@
 - A Python package for retrieving WHOIS information of DOMAIN'S ONLY.
 - Python >=3.11
 - requirements:
-    - whodap>=0.1.16 [![Spectra Assure Community Badge](https://secure.software/pypi/badge/whodap)](https://secure.software/pypi/packages/whodap).
+    - whodap>=0.2.0 [![Spectra Assure Community Badge](https://secure.software/pypi/badge/whodap)](https://secure.software/pypi/packages/whodap).
     - tld>=0.13.2 [![Spectra Assure Community Badge](https://secure.software/pypi/badge/tld)](https://secure.software/pypi/packages/tld/0.13.2/tld-0.13.2-py2.py3-none-any.whl).
-    - redis (optional) [![Spectra Assure Community Badge](https://secure.software/pypi/badge/redis)](https://secure.software/pypi/packages/redis).
+    - redis (optional, `pip install whoisdomain[redis]`) [![Spectra Assure Community Badge](https://secure.software/pypi/badge/redis)](https://secure.software/pypi/packages/redis).
 - v1 uses only whois and has been be moved to maintenance only
 - v2 will use whodap to first retrieve info with rdap, if no data is available try the classic whois approach.
   * This package will not support querying ip CIDR ranges or AS information.

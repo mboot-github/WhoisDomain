@@ -1072,7 +1072,9 @@ ZZ["bj"] = {
 }
 
 ZZ["cf"] = {
-    "domain_name": None,
+    "extend": "com",
+    # Freenom-style answer: "Domain name:" with the name on the next line
+    "domain_name": R(r"Domain name:\s+([^\s]+)"),
     "name_servers": R(r"Domain Nameservers:\n(?:(.+)\n)(?:(.+)\n)?(?:(.+)\n)?(?:(.+)\n)?"),
     "registrar": R(r"Record maintained by:\s+(.+)"),
     "creation_date": R(r"Domain registered:\s?(.+)"),
@@ -1920,7 +1922,7 @@ ZZ["in.th"] = {"extend": "co.th"}
 ZZ["int"] = {"_server": "whois.iana.org", "_test": "eu.int", "extend": "cz"}
 ZZ["investments"] = {"extend": "_donuts", "_server": "whois.donuts.co"}
 ZZ["io"] = {"extend": "com", "expiration_date": R(r"\nRegistry Expiry Date:\s?(.+)")}
-ZZ["iq"] = {"_server": " whois.cmc.iq", "_test": "cmc.iq", "extend": "com"}  # ho host:  whois.cmc.iq
+ZZ["iq"] = {"_server": "whois.cmc.iq", "_test": "cmc.iq", "extend": "com"}
 ZZ["irish"] = {"extend": "_donuts", "_server": "whois.donuts.co"}
 ZZ["ismaili"] = {"_server": "whois.afilias-srs.net", "extend": "com"}
 ZZ["istanbul"] = {"_server": "whois.afilias-srs.net", "extend": "com"}

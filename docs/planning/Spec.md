@@ -89,6 +89,16 @@ The whois (cli) path is out of scope unless stated.
   no empty label, no hyphen at start or end (RFC 952/1123; IANA TLDs and xn-- labels comply); otherwise
   `WhoisInvalidDomainError`. A domain can no longer reach the whois cli as an option (`-hevil.com`).
 
+## S12 Packaging and public names (review fixes R8, R12, R13, 2026-12-18)
+- S12.1 pyproject declares every runtime dependency at the lowest version the code works with:
+  `whodap>=0.2.0` (httpx2), `tld`, `idna`. redis is the optional extra `whoisdomain[redis]`.
+  The CI test job installs only `pip install .`, so a missing or too-low pin fails there.
+- S12.2 Every name in `whoisdomain.__all__` exists; `from whoisdomain import *` works without redis
+  (`RedisCache` is listed only when redis is importable).
+- S12.3 ZZ: whois server names have no surrounding whitespace; no TLD has `domain_name` None.
+  `.cf` uses a Freenom-style `Domain name:` pattern (whois.dot.cf refused connections on 2026-12-18:
+  pattern checked against a synthetic answer only).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

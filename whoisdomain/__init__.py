@@ -99,7 +99,6 @@ __all__ = [
     "ProcFunc",
     "QuotaStrings",
     "QuotaStringsAdd",
-    "RedisCache",
     "SimpleCacheBase",
     "SimpleCacheWithFile",
     "TldInfo",

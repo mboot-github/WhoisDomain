@@ -19,7 +19,7 @@
     requires-python = ">=3.11"
 
     dependencies = [
-        "whodap>=0.1.16",
+        "whodap>=0.2.0",
         "tld>=0.13.2",
         "idna>=3.7",
     ]
@@ -44,6 +44,9 @@
         "expiration",
         "registrar",
     ]
+
+[project.optional-dependencies]
+    redis = ["redis"]
 
 [project.scripts]
     whoisdomain = 'whoisdomain.main:main'

@@ -54,11 +54,14 @@ jobs:
       - name: Install package
         run: |
           python -m pip install --upgrade pip
-          pip install tld whodap
+          # only the declared dependencies: a missing or too-low pin in pyproject.toml fails here
           pip install .
 
       - name: Smoke test
         run: python -c "import whoisdomain; print(whoisdomain.getVersion())"
+
+      - name: Offline package checks (dependencies, __all__, tld database)
+        run: python tests/ci_package.py
 
       - name: Offline rdap registrar parsing
         run: python tests/ci_rdap_registrar.py
