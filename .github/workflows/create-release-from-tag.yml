@@ -98,7 +98,8 @@ jobs:
             echo "::warning::README.md has no section '## ${GITHUB_REF_NAME}'"
             echo "See README.md" > release-notes.md
           fi
-          echo "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.md" >> release-notes.md
+          # blank line first: without it the link renders as part of the last list item
+          printf '\n%s\n' "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.md" >> release-notes.md
           cat release-notes.md
 
       - name: Create GitHub release

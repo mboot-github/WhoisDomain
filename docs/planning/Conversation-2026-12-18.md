@@ -140,3 +140,11 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
 ## Release 2.20261218.2 (branch release-2.20261218.2)
 - #104 merged. version.py 2.20261218.2, README `## next release` -> `## 2.20261218.2` (+ Python 3.15, Docker, release
   notes lines), docs/Docker.md example version. Notes extraction (release step command) gives the section.
+
+## Release 2.20261218.2 done
+- #105 merged, user tagged 3f4f37a. Run 50404415447: build, PyPI, Docker (+ Docker Hub description) ok;
+  "Create GitHub release" hung in actions/checkout, cancelled by timeout-minutes 10; user re-ran failed jobs (attempt 2) ok.
+- Checked: PyPI 2.20261218.2, Docker tags amd64 + arm64, image -V 2.20261218.2 / Python 3.15.2 / whodap 0.2.1,
+  Docker Hub page has the section, GitHub release latest with 2 assets, notes = section (T62 pass).
+- CI rule: 8 releases, no artifact older than 14 days -> nothing to clean.
+- Follow-up branch after-release-2.20261218.2: blank line before the notes link, README next-release section.

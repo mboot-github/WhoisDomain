@@ -65,7 +65,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T59 | S8.13 | `docker build` with the pinned base (cacert secret), VERSION=2.20261218.1: `-V` ok, Python 3.14.11, whodap 0.2.1 | local | pass |
 | T60 | S8.14, S8.15 | build sdist + wheel: file lists identical to before (excludes removed); `twine check --strict` pass; wheel checks; classifiers in METADATA | local + CI job `package` | pass local |
 | T61 | S8.12-S8.16 | `actionlint` on all workflows | local | pass |
-| T62 | S8.12 | next release: GitHub release created after PyPI, notes = README section | real tag | open |
+| T62 | S8.12 | next release: GitHub release created after PyPI, notes = README section | real tag | pass 2.20261218.2 (attempt 2): notes = section + link; link rendered inside last bullet -> blank line added |
 | T63 | S7.4 | ZZ servers for bh / البحرين / jo, not private; helsinki / juniper / xihuan -> UnknownTldError; real register.bh answer (testdata) parses: name, registrar, expiry, name servers | CI `tests/ci_package.py` | pass; master fails 7 |
 | T64 | S7.4 | live .jo lookup (whois.nic.net.jo) parses | manual, from a host where port 43 to 193.188.64.228 works | open |
 | T65 | S8.17 | offline CI tests in python:3.15.2-alpine3.25 (image of dependabot #100), package installed with pip | local docker | pass |

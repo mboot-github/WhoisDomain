@@ -42,10 +42,13 @@
       (S14, T67-T69); in the next release (user, 2026-12-18)
 - [ ] Repo review R16-R17, R18 rest (bug_report template) (user decides per file)
 - [ ] Ambiguous dd/mm vs mm/dd dates: per-TLD format needs data on which registries use mm/dd
-- [x] Release PR 2.20261218.2 (branch release-2.20261218.2): version.py, README section renamed, Docker.md example
-- [ ] Tag 2.20261218.2 (user) on the merge commit; then check T62 (notes = section, release after PyPI), T46 (retry),
-      Docker image on 3.15.2 (`-V`), Docker Hub description job, PyPI page; CI rule (releases / artifacts)
-- [ ] After the release: add `## next release (not yet published)` again for the next changes
+- [x] #105 release PR 2.20261218.2: version.py, README section renamed, Docker.md example
+- [x] Release 2.20261218.2 (#105, tag on 3f4f37a): PyPI (wheel + sdist, whodap>=0.2.0, redis extra), Docker Hub
+      :2.20261218.2 = :latest amd64 + arm64 (`-V` ok, Python 3.15.2), Docker Hub page updated, GitHub release with
+      notes = section (T62 pass). GitHub release job hung in checkout (runner), cancelled at 10 min; re-run ok.
+- [x] CI rule after release: 8 releases, 7 artifacts, none older than 14 days -> no cleanup
+- [x] README `## next release (not yet published)` added again; release notes link on its own line
+- [ ] T46 still unseen (PyPI did not lag this time)
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
 - [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
 - [x] #101 ZZ updates (S7.4, T63): `.jo` -> whois.nic.net.jo, `xn--mgbcpq6gpa1a` (البحرين) and

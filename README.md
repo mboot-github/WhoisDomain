@@ -180,3 +180,6 @@ see the Analizer directory and `make suggest`.
 - Docker: the image is based on `python:3.15.2-alpine3.25`, pinned by digest (was the moving `python:alpine`);
   the Docker Hub page shows this README
 - release: the GitHub release is created after PyPI has the version; its notes are this section only
+
+## next release (not yet published)
+- (no changes yet)
