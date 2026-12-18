@@ -72,6 +72,8 @@ The whois (cli) path is out of scope unless stated.
 ## S9 CLI
 - S9.1 `-j` serializes all datetime fields (incl. `updated_date`) as `str()`; was TypeError on master.
 - S9.2 Long options `--Version` and `--SupportedTld` work like `-V` and `-S` (were never matched).
+- S9.3 `-I` / `--IgnoreReturncode` sets `ignore_returncode`: a whois exit code other than 0/1 is not an error
+  (was accepted but had no effect). Only visible in non-simplistic mode (test2.py); `whoisdomain` is simplistic.
 
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with

@@ -649,6 +649,9 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
         if opt in {"-j", "--json"}:
             PrintJson = True
 
+        if opt in {"-I", "--IgnoreReturncode"}:
+            IgnoreReturncode = True
+
         if opt in {"-T", "--Testing"}:
             # print out all names of tld where we have _test
             TestAllTld = True

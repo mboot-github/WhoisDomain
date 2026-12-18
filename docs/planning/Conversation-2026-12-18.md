@@ -55,6 +55,8 @@
 20. #84 merged. Branch `version-checks`: release build job fails early when tag != version.py, checks
     wheel/sdist names; `--Version` / `--SupportedTld` fixed; tests/ci_cli.py in CI (fails on old code).
     Found: `-I` / `--IgnoreReturncode` has no handler.
+21. #85 merged. User: `make test` runs 20+ min, keep out of CI (saved in memory). Branch `ignore-returncode`:
+    `-I` / `--IgnoreReturncode` now handled; offline CI test with a fake whois exiting 2 (test2.py).
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).
