@@ -3,7 +3,7 @@
 
 import sys
 
-from whoisdomain.whois_rdap import WhoisRdap
+from whoisdomain.whois_rdap import WhoisRdap, countryToCode
 
 
 def vcard(*items: list[object]) -> list[object]:
@@ -60,13 +60,79 @@ CASES: list[tuple[str, str | None, list[object], tuple[str, str]]] = [
 ]
 
 
+REDACTED_ADR = ["", "", "REDACTED FOR PRIVACY", "REDACTED FOR PRIVACY", "CA", "REDACTED FOR PRIVACY", ""]
+
+
+def adr(params: dict[str, object], value: list[str]) -> list[object]:
+    return ["adr", params, "text", value]
+
+
+def countries(entities: list[object]) -> tuple[str, str]:
+    data: dict[str, object] = {"registrar_name": "x"}
+    WhoisRdap.add_registrar_from_raw(data, {"entities": entities})
+    return str(data["registrant_country"]), str(data["registrar_country"])
+
+
+COUNTRY_CASES: list[tuple[str, list[object], tuple[str, str]]] = [
+    (
+        "cc param kept while address redacted (gTLD); CA is a state, not Canada",
+        [{"roles": ["registrant"], "vcardArray": vcard(adr({"cc": "US"}, REDACTED_ADR))}],
+        ("US", ""),
+    ),
+    (
+        "registrar country separate from registrant",
+        [
+            {"roles": ["registrant"], "vcardArray": vcard(adr({}, REDACTED_ADR))},
+            {"roles": ["registrar"], "vcardArray": vcard(adr({"cc": "FR"}, ["", "", "x", "Paris", "", "75001", ""]))},
+        ],
+        ("", "FR"),
+    ),
+    (
+        "country name only (.fi)",
+        [{"roles": ["registrant"], "vcardArray": vcard(adr({}, ["", "", "1600 Amphitheatre", "Mountain View", "", "94043", "United States of America"]))}],
+        ("US", ""),
+    ),
+    ("jscontact countryCode (.kr)", [{"roles": ["registrant"], "jscontact_card": {"addresses": {"a": {"countryCode": "kr"}}}}], ("KR", "")),
+    ("jscontact country name", [{"roles": ["registrant"], "jscontact_card": {"addresses": {"a": {"country": "Türkiye"}}}}], ("TR", "")),
+    ("unknown name gives empty", [{"roles": ["registrant"], "vcardArray": vcard(adr({}, ["", "", "", "", "", "", "Atlantis"]))}], ("", "")),
+    ("no registrant/registrar (.uk redacted, .no)", [{"roles": ["technical"], "vcardArray": vcard(adr({"cc": "NO"}, REDACTED_ADR))}], ("", "")),
+]
+
+CODE_CASES: list[tuple[object, str]] = [
+    ("US", "US"),
+    ("us", "US"),
+    ("USA", "US"),
+    ("NLD", "NL"),
+    ("United States of America", "US"),
+    ("  united   kingdom ", "GB"),
+    ("UK", "GB"),
+    ("Korea, Republic of", "KR"),
+    ("South Korea", "KR"),
+    ("Cote d'Ivoire", "CI"),
+    ("Côte d'Ivoire", "CI"),
+    ("Iceland", "IS"),
+    ("EU", "EU"),
+    ("XX", ""),
+    ("REDACTED FOR PRIVACY", ""),
+    ("", ""),
+    (None, ""),
+]
+
+
+def check(label: str, got: object, expected: object) -> int:
+    ok = got == expected
+    print(f"{'ok  ' if ok else 'FAIL'} {label}: got={got!r} expected={expected!r}")
+    return 0 if ok else 1
+
+
 def main() -> int:
     failed = 0
     for label, whodap_name, entities, expected in CASES:
-        got = run(whodap_name, entities)
-        ok = got == expected
-        failed += not ok
-        print(f"{'ok  ' if ok else 'FAIL'} {label}: got={got} expected={expected}")
+        failed += check(label, run(whodap_name, entities), expected)
+    for label, entities, expected in COUNTRY_CASES:
+        failed += check(label, countries(entities), expected)
+    for value, expected in CODE_CASES:
+        failed += check(f"countryToCode({value!r})", countryToCode(value), expected)
     return 1 if failed else 0
 
 
