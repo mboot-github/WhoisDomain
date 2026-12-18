@@ -38,11 +38,14 @@
 
 ## Next
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve)
-- [x] Branch small-fixes: export WhoisExceptionError, R9 cache, R10 rdap mapping, R11 threads / ProcFunc, remoteQ2 pc
+- [x] #104 small-fixes: export WhoisExceptionError, R9 cache, R10 rdap mapping, R11 threads / ProcFunc, remoteQ2 pc
       (S14, T67-T69); in the next release (user, 2026-12-18)
 - [ ] Repo review R16-R17, R18 rest (bug_report template) (user decides per file)
 - [ ] Ambiguous dd/mm vs mm/dd dates: per-TLD format needs data on which registries use mm/dd
-- [ ] Next release: rename README `## next release (not yet published)` to `## <version>` before tagging (S8.12); T62
+- [x] Release PR 2.20261218.2 (branch release-2.20261218.2): version.py, README section renamed, Docker.md example
+- [ ] Tag 2.20261218.2 (user) on the merge commit; then check T62 (notes = section, release after PyPI), T46 (retry),
+      Docker image on 3.15.2 (`-V`), Docker Hub description job, PyPI page; CI rule (releases / artifacts)
+- [ ] After the release: add `## next release (not yet published)` again for the next changes
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
 - [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
 - [x] #101 ZZ updates (S7.4, T63): `.jo` -> whois.nic.net.jo, `xn--mgbcpq6gpa1a` (البحرين) and

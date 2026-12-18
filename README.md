@@ -154,7 +154,7 @@ see the Analizer directory and `make suggest`.
 - release: a tag must equal `whoisdomain/version.py`, checked before anything is published
 - Docker: each release publishes `mbootgithub/whoisdomain:<version>` and `:latest` (amd64 + arm64) to Docker Hub
 
-## next release (not yet published)
+## 2.20261218.2
 - requires whodap >= 0.2.0 (was declared as >= 0.1.16, which does not work); redis as extra: `pip install whoisdomain[redis]`
 - `from whoisdomain import *` works without redis installed
 - `.cf`: domain name pattern added (every `.cf` lookup returned no data); `.iq`: whois server name fixed
@@ -176,3 +176,7 @@ see the Analizer directory and `make suggest`.
 - `get_last_raw_whois_data()` returns the data of the calling thread's last query (threads overwrote each other)
 - `ProcFunc` / `remoteQ2`: the child uses the caller's `ParameterContext` (it used the defaults),
   a domain without result no longer fails, the child is restarted on every kind of lost connection
+- Python 3.15 supported (CI tests 3.11 - 3.15)
+- Docker: the image is based on `python:3.15.2-alpine3.25`, pinned by digest (was the moving `python:alpine`);
+  the Docker Hub page shows this README
+- release: the GitHub release is created after PyPI has the version; its notes are this section only
