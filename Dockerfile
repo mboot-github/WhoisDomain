@@ -1,5 +1,5 @@
 # pinned (tag + digest); dependabot (docker) proposes updates
-FROM python:3.14.11-alpine3.25@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
+FROM python:3.15.2-alpine3.25@sha256:1142f8d998f17781f98d18136dfa8f0793e30694ef1d495f3b64490b0efc570c
 
 ARG VERSION
 
