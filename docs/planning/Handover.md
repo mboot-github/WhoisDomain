@@ -15,7 +15,7 @@
    Verify T25: Docker Hub tags `2.20261218.1` and `latest`, amd64 + arm64. If the Docker login fails: secrets.
 2. After the release: global CI rule (6 releases, 0 artifacts now) -> propose keeping newest 2 releases if asked.
 3. Branch `version-checks` (tag == version.py check, `--Version` / `--SupportedTld`): push, PR, merge.
-   Still open from the crosscheck: stale tracked `work/version`; `-I` has no effect.
+   Merged as #85. Branch `ignore-returncode` (-I fix): push, PR, merge. Still open: stale tracked `work/version`.
 4. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan), new branch.
 5. Parser regression test for CI (regenerate testdata outputs with `--whoisOnly`, fail on diff).
 

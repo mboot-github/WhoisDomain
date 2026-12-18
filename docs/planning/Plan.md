@@ -35,7 +35,7 @@
       before the next build.sh builds an old version.
 - [x] Release workflow checks tag == version.py before anything is published (S8.8, branch `version-checks`)
 - [x] `--Version` / `--SupportedTld` fixed, CI test tests/ci_cli.py (S9.2, branch `version-checks`)
-- [ ] `-I` / `--IgnoreReturncode` is accepted but never handled: the option has no effect
+- [x] `-I` / `--IgnoreReturncode` handled (S9.3, branch `ignore-returncode`)
 
 ## Open questions / follow-ups
 - [ ] CI parser regression: regenerate testdata/*/output with `--whoisOnly`, make bin/test.sh fail on diff, add to CI
