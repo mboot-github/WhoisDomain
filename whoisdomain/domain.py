@@ -24,6 +24,7 @@ class Domain:
         self.name: str = ""
         self.tld: str = ""
         self.registrar: str = ""
+        self.registrar_iana_id: str = ""  # rdap only: from the registrar entity publicIds, "" if not published
         self.registrant: str = ""
         self.registrant_country: str = ""
         self.status: str = ""
