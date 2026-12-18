@@ -69,3 +69,8 @@
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).
+
+## After /clear: README release notes
+- Branch readme-release-notes (from master 41e40d6): README 2.20261218.1 entry gets the fixes of #80, #85, #86, #89
+  (privacy filter, UTC dates, invalid domain error, -j, --Version/--SupportedTld, -I, tag check, Docker image).
+- Plan.md: README item ticked. Next: release tag when user says so.

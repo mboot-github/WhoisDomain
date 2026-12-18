@@ -25,7 +25,7 @@
       work-version branch after #87 was merged; redone as #89)
 
 ## Next
-- [ ] README entry for 2.20261218.1: add today's user-visible fixes (Docker image per release, -j json,
+- [x] README entry for 2.20261218.1: add today's user-visible fixes (Docker image per release, -j json,
       --Version / --SupportedTld / -I, privacy filter, UTC dates on non-UTC hosts, invalid domain error)
 - [ ] Release: tag `2.20261218.1` on master (= whoisdomain/version.py) -> PyPI, GitHub release, Docker Hub.
       Check T25: Docker Hub has `mbootgithub/whoisdomain:2.20261218.1` and `:latest`, arm64 + amd64
