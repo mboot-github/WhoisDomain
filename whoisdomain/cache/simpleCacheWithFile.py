@@ -1,6 +1,8 @@
 import json
 import logging
+import os
 import pathlib
+import tempfile
 
 from .simpleCacheBase import (
     SimpleCacheBase,
@@ -44,8 +46,16 @@ class SimpleCacheWithFile(SimpleCacheBase):
         if self.cache_file_path is None:
             return
 
-        with pathlib.Path(self.cache_file_path).open("w", encoding="utf-8") as f:
-            json.dump(self.memCache, f)
+        # write a temporary file next to it and rename: a crash or a parallel reader never sees half a file
+        target = pathlib.Path(self.cache_file_path)
+        fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=f".{target.name}.", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(self.memCache, f)
+            pathlib.Path(tmp).replace(target)
+        except BaseException:
+            pathlib.Path(tmp).unlink(missing_ok=True)
+            raise
 
     def put(
         self,

@@ -38,14 +38,16 @@
 
 ## Next
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve)
-- [ ] Repo review R9-R11 (low), R16-R17, R18 rest (bug_report template) (user decides per file)
+- [x] Branch small-fixes: export WhoisExceptionError, R9 cache, R10 rdap mapping, R11 threads / ProcFunc, remoteQ2 pc
+      (S14, T67-T69); in the next release (user, 2026-12-18)
+- [ ] Repo review R16-R17, R18 rest (bug_report template) (user decides per file)
+- [ ] Ambiguous dd/mm vs mm/dd dates: per-TLD format needs data on which registries use mm/dd
 - [ ] Next release: rename README `## next release (not yet published)` to `## <version>` before tagging (S8.12); T62
-- [ ] Export `WhoisExceptionError` (base of all exceptions) from `whoisdomain`: not exported now
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
 - [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
 - [x] #101 ZZ updates (S7.4, T63): `.jo` -> whois.nic.net.jo, `xn--mgbcpq6gpa1a` (البحرين) and
       `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan removed; testdata/register.bh
-- [x] Branch ci-python315: CI matrix + classifier 3.15 (S8.17, T65-T66); dependabot #100 (Docker 3.15.2) merged already (#102 = same bump again)
+- [x] #103 ci-python315: CI matrix + classifier 3.15 (S8.17, T65-T66); dependabot #100 (Docker 3.15.2) merged already (#102 = same bump again)
 - [ ] T64: .jo answer format (port 43 timed out here); add patterns if `extend: com` does not parse it
 - [ ] Many `_privateRegistry` entries say "no whois server found in iana" (e.g. info, jm, kh): rerun the analyzer
       and compare with IANA; some may have a server now
@@ -87,10 +89,10 @@ Library (HA = Home Assistant path `query(domain, whoisOnly=True)`):
       first TLD's server to the next query. Copy pc in q2().
 - [x] R7 medium: parse_partial_response only works with ignore_returncode (killed child -> returncode -9)
 - [x] R8 medium: `__all__` lists RedisCache without redis -> `from whoisdomain import *` fails — verified
-- [ ] R9 low: in-memory cache never evicts; CACHE_STUB fixed by first pc; file cache not atomic
-- [ ] R10 low: rdap `registrant` prefers email over organization; rdap result has no `tld`; rdap datetimes
+- [x] R9 low: in-memory cache never evicts; CACHE_STUB fixed by first pc; file cache not atomic
+- [x] R10 low: rdap `registrant` prefers email over organization; rdap result has no `tld`; rdap datetimes
       may be tz-aware vs naive whois datetimes (unverified)
-- [ ] R11 low: lastWhois global not thread-safe; procFunc restart only on ECONNRESET (not EPIPE/EOF)
+- [x] R11 low: lastWhois global not thread-safe; procFunc restart only on ECONNRESET (not EPIPE/EOF)
 - [x] R12 low: ZZ["iq"] server has a leading space; ZZ["cf"] has domain_name None (every .cf -> no data) — verified
 Packaging / CI:
 - [x] R13 pyproject `whodap>=0.1.16` but code needs whodap >= 0.2.0 (httpx2; 0.1.x uses httpx) — verified on PyPI.

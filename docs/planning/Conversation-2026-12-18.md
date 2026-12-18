@@ -129,3 +129,10 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
 - User: test 3.15 and if it works add it to CI. Offline CI tests in the #100 image: all ok (T65).
 - Branch ci-python315: matrix 3.11-3.15, live lookup on 3.15, classifier. Merge #100 after this one.
 - Dependabot #100 and #102 (same bump) merged before this branch; first push of ci-python315 did not reach GitHub.
+
+## Small fixes for the next release (branch small-fixes)
+- #103 merged (CI 3.15, T66 pass). User listed open items; asked to put item 3 (small code fixes) in the next release.
+- whodap 0.2.1 source: dates naive / aware / string; ldhName as sent (Verisign upper case) -> R10 confirmed.
+- Found more: remoteQ2 discarded `ParameterContext.from_json()` (child used defaults), `d.__dict__` on None.
+- Date ambiguity (dd/mm vs mm/dd) left out: needs per-TLD data.
+- tests/ci_fixes.py (T67): master fails every section except the restart (Linux: ECONNRESET, already handled).

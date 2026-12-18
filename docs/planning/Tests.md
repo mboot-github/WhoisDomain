@@ -69,7 +69,10 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T63 | S7.4 | ZZ servers for bh / البحرين / jo, not private; helsinki / juniper / xihuan -> UnknownTldError; real register.bh answer (testdata) parses: name, registrar, expiry, name servers | CI `tests/ci_package.py` | pass; master fails 7 |
 | T64 | S7.4 | live .jo lookup (whois.nic.net.jo) parses | manual, from a host where port 43 to 193.188.64.228 works | open |
 | T65 | S8.17 | offline CI tests in python:3.15.2-alpine3.25 (image of dependabot #100), package installed with pip | local docker | pass |
-| T66 | S8.17 | CI matrix 3.15 green, live lookup on 3.15 | CI on the PR | open |
+| T66 | S8.17 | CI matrix 3.15 green, live lookup on 3.15 | CI on the PR | pass (#103: 3.15 job green, live lookup ok) |
+| T67 | S14.1-S14.5 | tests/ci_fixes.py: export, cache prune/atomic/default key, rdap mapping, last whois per thread, ProcFunc restart + caller pc + error | CI | pass; master fails every section (except the restart: Linux gives ECONNRESET there) |
+| T68 | S14 | offline whois parse of all testdata domains, master vs branch | local diff | identical |
+| T69 | S14.3 | live rdap google.com / google.nl: name, tld, naive dates, ns lower case; registrant = master (all fields redacted) | local, useTruststore | pass |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field

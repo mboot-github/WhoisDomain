@@ -20,25 +20,31 @@ log = logging.getLogger(__name__)
 # see: https://stackoverflow.com/questions/15959534/visibility-of-global-variables-in-imported-modules
 CACHE_STUB: Any = None
 
+# (cache_file, cache_age) of the default cache we created; None when the user set a cache with setMyCache()
+_DEFAULT_CACHE_KEY: tuple[str | None, int] | None = None
+
 
 def setMyCache(myCache: Any) -> None:
-    global CACHE_STUB
+    global CACHE_STUB, _DEFAULT_CACHE_KEY
 
     if myCache:
         CACHE_STUB = myCache
+        _DEFAULT_CACHE_KEY = None
 
 
 def _initDefaultCache(
     pc: ParameterContext,
     #    dc: DataContext,
 ) -> Any:
-    global CACHE_STUB
+    global CACHE_STUB, _DEFAULT_CACHE_KEY
 
     msg = f"CACHE_STUB {CACHE_STUB}"
     log.debug(msg)
 
-    # here you can override caching, if someone else already defined CACHE_STUB by this time, we use their caching
-    if CACHE_STUB:
+    # a cache set with setMyCache() is always used; the default cache follows cache_file / cache_age of this query
+    #   (before, the first query's values were kept for every later query)
+    key = (pc.cache_file, pc.cache_age)
+    if CACHE_STUB and (_DEFAULT_CACHE_KEY is None or key == _DEFAULT_CACHE_KEY):
         msg = "cache already initialized"
         log.debug(msg)
         return CACHE_STUB
@@ -50,6 +56,7 @@ def _initDefaultCache(
         cache_max_age=pc.cache_age,
     )
 
+    _DEFAULT_CACHE_KEY = key
     msg = "initializing default cache"
     log.debug(msg)
     return CACHE_STUB

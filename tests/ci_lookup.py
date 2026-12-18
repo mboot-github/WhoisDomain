@@ -13,7 +13,6 @@ import tempfile
 import time
 
 import whoisdomain
-from whoisdomain import doWhoisCommand
 from whoisdomain.exceptions import WhoisExceptionError
 from whoisdomain.handleDateStrings import str_to_date
 
@@ -32,7 +31,7 @@ def check(what: str, got: object, *, expected: object) -> None:
 
 def freshCache() -> whoisdomain.SimpleCacheBase:
     cache = whoisdomain.SimpleCacheBase()
-    doWhoisCommand.CACHE_STUB = cache
+    whoisdomain.setMyCache(cache)
     return cache
 
 

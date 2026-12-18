@@ -30,6 +30,7 @@ from .exceptions import (
     UnknownTldError,
     WhoisCommandFailedError,
     WhoisCommandTimeoutError,
+    WhoisExceptionError,
     WhoisInvalidDomainError,
     WhoisPrivateRegistryError,
     WhoisQuotaExceededError,
@@ -107,6 +108,7 @@ __all__ = [
     "UnknownTldError",
     "WhoisCommandFailedError",
     "WhoisCommandTimeoutError",
+    "WhoisExceptionError",
     "WhoisInvalidDomainError",
     "WhoisPrivateRegistryError",
     "WhoisQuotaExceededError",
@@ -158,15 +160,14 @@ def remoteQ2(
             if verbose:
                 print("remoteQ2:Receive:", request, file=sys.stderr)
 
-            pc: ParameterContext = ParameterContext()
-            pc.from_json(request["pc"])
+            pc: ParameterContext = ParameterContext.from_json(request["pc"])  # from_json returns a new object
 
             # call the func
             allOk = True
             try:
                 d = q2(domain=request["domain"], pc=pc)
                 # pickle the result
-                reply["result"] = d.__dict__
+                reply["result"] = d.__dict__ if d is not None else None
             except Exception as e:
                 allOk = False
 

@@ -168,3 +168,11 @@ see the Analizer directory and `make suggest`.
 - a `ParameterContext` reused for several queries is no longer changed by a query
   (the whois server of the first TLD was used for the next domain)
 - `parse_partial_response` works without `ignore_returncode` (the killed whois process counted as a failure)
+- `WhoisExceptionError`, the base class of all whoisdomain exceptions, can be imported from `whoisdomain`
+- cache: expired entries are removed (the in-memory cache only grew); the json cache file is written atomically;
+  the default cache follows `cache_file` / `cache_age` of each query (the first query's values were kept)
+- rdap results like whois results: `name` and `name_servers` lower case, `tld` set (e.g. `co.uk`),
+  dates naive UTC (were sometimes timezone-aware or a string); `registrant` prefers the organization over the email
+- `get_last_raw_whois_data()` returns the data of the calling thread's last query (threads overwrote each other)
+- `ProcFunc` / `remoteQ2`: the child uses the caller's `ParameterContext` (it used the defaults),
+  a domain without result no longer fails, the child is restarted on every kind of lost connection

@@ -102,6 +102,9 @@ jobs:
       - name: Offline lookup checks (unknown dates, cache, reused ParameterContext, partial answers)
         run: python tests/ci_lookup.py
 
+      - name: Offline fixes (base exception, cache eviction, rdap mapping, threads, remote process)
+        run: python tests/ci_fixes.py
+
       - name: Offline rdap registrar parsing
         run: python tests/ci_rdap_registrar.py
 
