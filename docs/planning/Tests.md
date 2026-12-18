@@ -49,6 +49,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T43 | S11.3 | -hevil.com, evil-.com, a..com, x.com/path, http://x.com, "a b.com", "", "." rejected; normal, xn--, co.uk, _dmarc accepted | CI `tests/ci_parse.py` | pass; master accepts all |
 | T44 | S11.1-S11.3 | offline whois parse of all testdata domains, master vs branch, TZ=UTC and America/New_York | local diff | UTC identical; NY: master off by 4-5 h on 8 domains, branch = UTC |
 | T45 | S11.3 | all ZZ keys and `_test` domains, testdata/DOMAINS.txt pass the validation | local script | 0 rejected |
+| T46 | S8.10 | local `docker build` (cacert secret): VERSION=2.20261218.1 builds, `-V` = 2.20261218.1; VERSION=9.9.9 fails after 6 tries, no sleep after the last | local | pass; real run on next tag |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field

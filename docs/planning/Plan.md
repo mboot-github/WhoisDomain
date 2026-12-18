@@ -27,8 +27,10 @@
 ## Next
 - [x] README entry for 2.20261218.1: add today's user-visible fixes (Docker image per release, -j json,
       --Version / --SupportedTld / -I, privacy filter, UTC dates on non-UTC hosts, invalid domain error)
-- [ ] Release: tag `2.20261218.1` on master (= whoisdomain/version.py) -> PyPI, GitHub release, Docker Hub.
-      Check T25: Docker Hub has `mbootgithub/whoisdomain:2.20261218.1` and `:latest`, arm64 + amd64
+- [ ] Release 2.20261218.1: tagged, PyPI + GitHub release done; Docker job failed (PyPI CDN served an old index
+      to the build 20 s after the wait step saw the version). Re-run the failed job, then check T25: Docker Hub has
+      `mbootgithub/whoisdomain:2.20261218.1` and `:latest`, arm64 + amd64
+- [ ] Branch docker-pypi-retry: Dockerfile retries pip install (S8.10, T46), PR
 - [ ] After release: check CI artifacts / release count (global rule: warn if > 2 releases and artifacts > 14 days;
       now 6 releases, 0 artifacts)
 - [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)

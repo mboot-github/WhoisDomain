@@ -74,3 +74,9 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
 - Branch readme-release-notes (from master 41e40d6): README 2.20261218.1 entry gets the fixes of #80, #85, #86, #89
   (privacy filter, UTC dates, invalid domain error, -j, --Version/--SupportedTld, -I, tag check, Docker image).
 - Plan.md: README item ticked. Next: release tag when user says so.
+
+## Release 2.20261218.1
+- README PR merged (#91). Tag 2.20261218.1 pushed by user: build, PyPI, GitHub release ok; Docker job failed:
+  wait step found the version (retry 1), the docker build 20 s later got a stale PyPI index (CDN).
+- User re-runs the failed job. Branch docker-pypi-retry: Dockerfile pip install retry 6 x 30 s (S8.10, T46),
+  tested locally (good version builds, 9.9.9 fails after 6 tries).
