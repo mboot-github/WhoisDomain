@@ -280,10 +280,8 @@ def testItem1(
 
     wd = w.__dict__
     if PrintJson is True:
-        for f in ["creation_date", "expiration_date", "last_updated"]:
-            if f in wd:
-                wd[f] = f"{wd[f]}"
-        print(json.dumps(wd))
+        # datetime fields (creation_date, expiration_date, updated_date, ...) as their str() form
+        print(json.dumps(wd, default=str))
 
         return
 

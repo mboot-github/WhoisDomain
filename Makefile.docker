@@ -10,6 +10,11 @@ TEST_OPTIONS_ALL = \
 	--extractServers \
 	--stripHttpStatus
 
+# behind a TLS-inspecting proxy: make -f Makefile.docker CACERT=/etc/ssl/certs/ca-certificates.crt
+CACERT ?=
+, := ,
+CACERT_SECRET := $(if $(CACERT),--secret id=cacert$(,)src=$(CACERT))
+
 docker: docker_build \
 		testdocker \
 		dockerRunLocal \
@@ -20,8 +25,9 @@ docker_build:
 	export VERSION=$(shell cat work/version) && \
 	docker build \
 		--build-arg VERSION \
+		$(CACERT_SECRET) \
 		--tag $(DOCKER_WHO)/$(WHAT) \
-		--tag $(DOCKER_WHO)/$(WHAT)-$${VERSION} \
+		--tag $(DOCKER_WHO)/$(WHAT):$${VERSION} \
 		--tag $(WHAT)-$${VERSION} \
 		--tag $(WHAT) \
 		-f Dockerfile .
@@ -54,7 +60,8 @@ testdockerTestdata:
 		-f /testdata/DOMAINS.txt $(TEST_OPTIONS_ALL) 2>tmp/$@-2 | \
 		tee tmp/$@-1
 
-# prod push: needs to be called manually
+# prod push: normally done by .github/workflows/create-release-from-tag.yml on each version tag
+# (multi-arch, tags :VERSION and :latest); keep this only as a manual fallback
 dockerPush:
 	export VERSION=$(shell cat work/version) && \
 	docker image push \

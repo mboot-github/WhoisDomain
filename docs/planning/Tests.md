@@ -28,6 +28,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T22 | S7.1 | no duplicate assignments left | `tmp/zz/zz_dups.py` | pass |
 | T23 | S7.3 | real whois.nixiregistry.in answer for google.in parses (name, registrar, expiry, ns) | offline TEST_WHOIS_PYTHON with captured answer | pass, manual |
 | T24 | S7 | whois testdata regression vs master | offline diff | identical |
+| T25 | S8.2-S8.4 | docker image built, smoke tested, pushed on tag | release workflow job `publish-docker-image`; check Docker Hub tags | open (needs secrets + first tag) |
+| T26 | S8.3, S8.7 | local docker build behind proxy with `cacert` secret; `-V` = version; company CA absent in image | manual, 2.20260806.3 from PyPI | pass |
+| T27 | S9.1 | `-d google.com -j` gives valid json with name, registrar, dates | docker image built from master + fix, behind proxy (whois fallback) | pass, manual |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
