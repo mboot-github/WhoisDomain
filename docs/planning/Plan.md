@@ -1,0 +1,26 @@
+# Plan
+
+## Done (2026-12-18)
+- [x] #74 CI: pin ruff, no `--fix`, noqa -> ruff: ignore, Python >= 3.11, basic live lookup
+- [x] #75 rdap: fall back to whois on client setup failure, client reuse, `useTruststore`,
+      registrar name first, `DataResponse.__repr__`, registrar raw fallback, `registrar_iana_id`
+- [x] #76 rdap: `registrant_country` as ISO code, `registrar_country`, country table + generator,
+      version 2.20261218.1, README entry
+- [x] Verified Home Assistant impact: none (uses `whoisOnly=True`, Python >= 3.14.2)
+
+## Next
+- [ ] Release: push tag `2.20261218.1` on master -> PyPI + GitHub release workflow
+- [ ] After release: check CI artifacts / release count (global rule: warn if > 2 releases and artifacts > 14 days)
+- [ ] Optional: tell Home Assistant whois integration maintainers about 2.20261218.1 (they pin 2.20260806.3)
+
+## Open questions / follow-ups
+- [ ] whois `registrant_country` to ISO codes: decided NOT now (2026-12-18)
+- [ ] `.fi` / `.br` / `.is`: rdap has no registrar entity; whois has it for .fi. Whois fallback when
+      registrar empty was declined; revisit if users ask
+- [ ] Many ccTLDs have no rdap server (de, jp, it, es, se, dk, ch, at, be, eu, io, co, me, ...): whois only
+- [ ] rdap rate limits (seen: .shop, .nl HTTP 429): no retry/backoff in rdap path; whois fallback covers it
+- [ ] Manual tests T9-T13 could become CI tests with mocked HTTP
+- [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR
+- [ ] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS)
+- [ ] Repo root has loose files (t1.py, test*.py, test.db, myapp.log, mypy.out, pylint.txt, tmp, vtmp, work)
+- [ ] mypy is not in CI
