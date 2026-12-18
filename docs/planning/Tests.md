@@ -43,6 +43,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T37 | S9.2 | `-V` == `--Version` == getVersion(); `-S` == `--SupportedTld`, contains com | CI `tests/ci_cli.py`; fails on the old code | pass local |
 | T38 | S8.8 | tag check passes for 2.20261218.1, fails for 2.20261218.2; local build gives the expected wheel/sdist names | local, same shell as the workflow step | pass; real run on next tag |
 | T39 | S9.3 | fake whois (valid answer, exit 2): WhoisCommandFailed without -I, parsed with -I and --IgnoreReturncode | CI `tests/ci_cli.py`, offline; fails on the old code | pass local |
+| T40 | S8.9 | `PKG_VERSION` = 2.20261218.1, Makefile.docker uses it; file written by build.sh passes `ruff format --check`; `bash -n` | local | pass |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field

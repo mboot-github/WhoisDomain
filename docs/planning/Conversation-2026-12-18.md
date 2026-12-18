@@ -57,6 +57,9 @@
     Found: `-I` / `--IgnoreReturncode` has no handler.
 21. #85 merged. User: `make test` runs 20+ min, keep out of CI (saved in memory). Branch `ignore-returncode`:
     `-I` / `--IgnoreReturncode` now handled; offline CI test with a fake whois exiting 2 (test2.py).
+22. #86 merged. Branch `work-version`: work/version untracked, version.py single source (build.sh,
+    testLocalWhl.sh, Makefile.docker via PKG_VERSION); build.sh writes version.py in ruff format.
+    Repo-wide review started (library code; hygiene/packaging/docs).
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).

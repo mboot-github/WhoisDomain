@@ -3,7 +3,7 @@
 time=120
 
 ENV="tmp/t1"
-VERSION=$( cat ./work/version )
+VERSION=$( grep -oE '[0-9]+\.[0-9]{8}\.[0-9]+' whoisdomain/version.py )
 WHAT="whoisdomain"
 PACKAGE_FILE="dist/${WHAT}-${VERSION}-py3-none-any.whl"
 

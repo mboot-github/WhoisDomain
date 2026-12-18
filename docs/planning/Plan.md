@@ -30,9 +30,8 @@
       `xn--mgbcpq6gpa1a` (البحرين) and `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan retired at IANA
 
 ## Found in crosscheck
-- [ ] `work/version` (tracked) is 2.20260805.2, version.py is 2.20261218.1. Makefile.docker and
-      bin/testLocalWhl.sh read work/version; bin/build.sh rewrites it. Running `make -f Makefile.docker`
-      before the next build.sh builds an old version.
+- [x] `work/version` removed; version.py is the single source (S8.9, branch `work-version`).
+      build.sh wrote version.py with single quotes + `# noqa` (would fail CI ruff format) — fixed
 - [x] Release workflow checks tag == version.py before anything is published (S8.8, branch `version-checks`)
 - [x] `--Version` / `--SupportedTld` fixed, CI test tests/ci_cli.py (S9.2, branch `version-checks`)
 - [x] `-I` / `--IgnoreReturncode` handled (S9.3, branch `ignore-returncode`)

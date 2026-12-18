@@ -2,7 +2,12 @@
 export PATH=".:$PATH"
 
 DATE=$( date +%Y%m%d )
-VERSION_FILE="work/version"
+VERSION_FILE="whoisdomain/version.py" # single source of the version
+
+currentVersion()
+{
+    grep -oE '[0-9]+\.[0-9]{8}\.[0-9]+' "${VERSION_FILE}"
+}
 
 setupVersionNumberToday()
 {
@@ -34,13 +39,10 @@ setupVersionNumberToday()
         exit 1
     }
 
-    mkdir -p ./work/
-    # keep track of the latest version string
-    echo "${V}" >"./${VERSION_FILE}"
-    cat <<! >whoisdomain/version.py
+    # same format as ruff format produces (CI runs ruff format --check)
+    cat <<! >"${VERSION_FILE}"
 # This module only makes the version available for dynamic versioning
-# noqa: D415
-VERSION = '${V}'
+VERSION = "${V}"
 !
 
 }
@@ -56,21 +58,18 @@ main()
     what="$1"
 
     [ "$what" != "force" ]  && {
-        # do we have a version
-        [ -f "${VERSION_FILE}" ] && {
-            # is it today
-            grep $DATE "${VERSION_FILE}" && {
-                # any changes in the actual code
-                git status whoisdomain README.md | grep modified || {
-                    exit 0
-                }
+        # is the current version from today
+        currentVersion | grep "${DATE}" && {
+            # any changes in the actual code
+            git status whoisdomain README.md | grep modified || {
+                exit 0
             }
         }
     }
 
     setupVersionNumberToday
     buildDist
-    V=$(cat "${VERSION_FILE}")
+    V=$(currentVersion)
 
     git add .
     git commit -a -m "version ${V}"
