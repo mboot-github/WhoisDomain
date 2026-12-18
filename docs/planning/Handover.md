@@ -1,29 +1,29 @@
-# Handover (snapshot 2026-12-18, after #89)
+# Handover (snapshot 2026-12-18, after release 2.20261218.1)
 
 ## State
-- master = 8eff422 "Parsing: privacy filter on values only, dates UTC on any host, reject invalid domains (#89)";
-  contains #74-#89 (#88 merged into a side branch only; its content is #89). CI green.
-- Version `whoisdomain/version.py` = 2.20261218.1 (single source; work/version is gone). Not tagged
-  (latest tag 2.20260806.3). README has a 2.20261218.1 entry, but without today's later fixes.
-- Branch `docs-handover`: this snapshot (Plan.md, Handover.md, log). No code.
-- Repo secrets DOCKERHUB_USERNAME / DOCKERHUB_TOKEN added by the user (not visible to Claude).
-- Remote leftovers the user may delete: branches work-version, review-fixes (content is on master).
+- master = 4010a26 "Dockerfile: retry pip install while PyPI CDN lags behind a new release (#93)". CI green.
+- Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
+  `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
+  stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
+- #92 = README branch merged a second time, empty diff.
+- `whoisdomain/version.py` = 2.20261218.1. A next release needs a new version (bin/build.sh bumps to the date).
+- CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
+- Branch `docs-after-release`: this snapshot (Plan, Handover, log). No code.
+- Remote leftovers the user may delete: branches work-version, review-fixes, readme-release-notes,
+  docker-pypi-retry, docs-handover (all on master).
 
 ## Where work stopped
-- R1-R3 of the repo review are fixed and merged. R4-R18 open (Plan.md "Repo review" section).
+- Release done. Repo review R4-R18 open (Plan.md "Repo review").
 
 ## Next steps
-1. README entry 2.20261218.1: add today's user-visible fixes (list in Plan.md "Next").
-2. Release when the user says so: tag `2.20261218.1` on master (must equal version.py; bin/build.sh on
-   another day would bump to that day's date). Watch "Publish and Release": tag check, build, PyPI,
-   GitHub release, Docker job. Verify T25: Docker Hub `2.20261218.1` + `latest`, amd64 + arm64.
-3. After the release: global CI rule (6 releases, 0 artifacts) -> propose keeping the newest 2 only if asked.
-4. Repo review R4-R8, R12 (library, medium), then R13-R15 (packaging/CI), R16-R18 (cleanup: user decides per file).
-5. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
-6. Parser regression in CI: regenerate testdata/*/output with `--whoisOnly`, bin/test.sh fail on diff.
+1. Repo review R4-R8, R12 (library, medium), then R13-R15 (packaging/CI), R16-R18 (cleanup: user decides per file).
+   R13 matters for users: pyproject says whodap>=0.1.16, code needs >= 0.2.0.
+2. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
+3. Parser regression in CI: regenerate testdata/*/output with `--whoisOnly`, bin/test.sh fail on diff.
+4. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
 
 ## Open decisions (user)
-- Release timing; telling Home Assistant maintainers (they pin 2.20260806.3).
+- Telling Home Assistant maintainers (they pin 2.20260806.3) about 2.20261218.1.
 - Which loose/legacy files to delete (R16); keep GitHub Pages docs (R17)?
 - `make test` (live, 20+ min) stays out of CI (user, 2026-12-18).
 
@@ -40,6 +40,8 @@
 - Workflows: `actionlint`.
 
 ## Gotchas
+- Release: right after PyPI publish some CDN nodes serve an old index; Dockerfile retries (#93).
+  `gh run rerun` by the user did not always take: check `attempt` in `gh run view`.
 - Claude's gh is read-only, no GitHub SSH key: user pushes; PR via compare URL. Check remote head after push.
 - `git fetch origin` (SSH) fails for Claude: `git fetch https://github.com/mboot-github/WhoisDomain.git master:refs/remotes/origin/master`.
 - User squash-merges. Stacked PRs: merge the base PR only after the stacked one is merged into it, or

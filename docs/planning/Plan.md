@@ -23,16 +23,14 @@
 - [x] #87 work/version removed (version.py single source), review list R1-R18
 - [x] #89 R1-R3: privacy filter on values, dates UTC on any host, domain validation (#88 went into the
       work-version branch after #87 was merged; redone as #89)
+- [x] #91 README 2.20261218.1 notes (#92 = same branch merged again, empty)
+- [x] Release 2.20261218.1 (tag on f55c33e): PyPI, GitHub release; Docker job failed first (PyPI CDN lag),
+      re-run ok: T25 pass, Docker Hub :2.20261218.1 = :latest, amd64 + arm64
+- [x] #93 Dockerfile retries pip install (S8.10, T46)
+- [x] CI rule check after release: 7 releases, 4 artifacts, none > 14 days -> no cleanup
 
 ## Next
-- [x] README entry for 2.20261218.1: add today's user-visible fixes (Docker image per release, -j json,
-      --Version / --SupportedTld / -I, privacy filter, UTC dates on non-UTC hosts, invalid domain error)
-- [ ] Release 2.20261218.1: tagged, PyPI + GitHub release done; Docker job failed (PyPI CDN served an old index
-      to the build 20 s after the wait step saw the version). Re-run the failed job, then check T25: Docker Hub has
-      `mbootgithub/whoisdomain:2.20261218.1` and `:latest`, arm64 + amd64
-- [ ] Branch docker-pypi-retry: Dockerfile retries pip install (S8.10, T46), PR
-- [ ] After release: check CI artifacts / release count (global rule: warn if > 2 releases and artifacts > 14 days;
-      now 6 releases, 0 artifacts)
+- [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
 - [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
 - [ ] ZZ updates found by the fresh analyzer run, new branch: `.jo` -> whois.nic.net.jo,
       `xn--mgbcpq6gpa1a` (البحرين) and `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan retired at IANA

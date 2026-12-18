@@ -80,3 +80,5 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
   wait step found the version (retry 1), the docker build 20 s later got a stale PyPI index (CDN).
 - User re-runs the failed job. Branch docker-pypi-retry: Dockerfile pip install retry 6 x 30 s (S8.10, T46),
   tested locally (good version builds, 9.9.9 fails after 6 tries).
+- Re-run (attempt 2) succeeded: Docker Hub 2.20261218.1 + latest, amd64 + arm64; PyPI and GitHub release ok (T25 pass).
+- #93 merged (Dockerfile retry). CI rule: 7 releases, 4 artifacts, none older than 14 days: no cleanup.
