@@ -8,7 +8,7 @@
    (workflow `dockerhub-description.yml`, also runnable by hand). Needs a Docker Hub token with
    Read, Write, Delete scope (secret `DOCKERHUB_DESCRIPTION_TOKEN`, else `DOCKERHUB_TOKEN`).
  * docker pull mbootgithub/whoisdomain:latest
- * docker pull mbootgithub/whoisdomain:2.20261218.1 # a fixed version
+ * docker pull mbootgithub/whoisdomain:2.20261218.2 # a fixed version
  * docker run mbootgithub/whoisdomain -V # show version
  * docker run mbootgithub/whoisdomain -d google.com # run one domain
  * docker run mbootgithub/whoisdomain -a # run all tld

@@ -136,3 +136,7 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
 - Found more: remoteQ2 discarded `ParameterContext.from_json()` (child used defaults), `d.__dict__` on None.
 - Date ambiguity (dd/mm vs mm/dd) left out: needs per-TLD data.
 - tests/ci_fixes.py (T67): master fails every section except the restart (Linux: ECONNRESET, already handled).
+
+## Release 2.20261218.2 (branch release-2.20261218.2)
+- #104 merged. version.py 2.20261218.2, README `## next release` -> `## 2.20261218.2` (+ Python 3.15, Docker, release
+  notes lines), docs/Docker.md example version. Notes extraction (release step command) gives the section.

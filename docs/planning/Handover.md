@@ -1,24 +1,23 @@
-# Handover (snapshot 2026-12-18, small fixes branch)
+# Handover (snapshot 2026-12-18, release 2.20261218.2 PR)
 
 ## State
-- master = 5411067 (#103 CI 3.15), after #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 6fcad9f (#104 small fixes), after #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
 - #92 = README branch merged a second time, empty diff.
-- `whoisdomain/version.py` = 2.20261218.1. A next release needs a new version (bin/build.sh bumps to the date).
+- `whoisdomain/version.py` = 2.20261218.2 on the release branch (released: 2.20261218.1). Do not use bin/build.sh (git add .).
 - CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
-- Branch `small-fixes`: export WhoisExceptionError; cache prune / atomic file / default cache per cache_age;
-  rdap name/tld/dates/registrant like whois; last whois per thread; ProcFunc restart + remoteQ2 uses caller pc
-  (S14, tests/ci_fixes.py T67). User wants it in the next release.
+- Branch `release-2.20261218.2`: version.py 2.20261218.2, README section `## 2.20261218.2`, Docker.md example.
+  After merge the user tags the merge commit; the release workflow does PyPI -> GitHub release -> Docker -> Docker Hub.
 - Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
 
 ## Where work stopped
-- small-fixes ready for push + PR. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
+- release-2.20261218.2 ready for push + PR; then the tag. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
 
 ## Next steps
-1. Merge small-fixes. Then the release PR (2.20261218.2: README section + version.py), tag by user. Next release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
+1. Merge the release PR, user tags it (T62, T46 checks in the job logs). Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Optional: export `WhoisExceptionError` from the package.
 3. R14-R15 (CI/pyproject), R9-R11 (low), R16-R18 (cleanup: user decides per file).
 4. Rerun the analyzer for stale `_privateRegistry` entries; .jo format (T64).
