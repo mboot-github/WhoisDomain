@@ -4,6 +4,9 @@ from typing import (
     Any,
 )
 
+from .exceptions import WhoisInvalidDomainError
+from .idnDomain import domainToAscii
+
 log = logging.getLogger(__name__)
 
 
@@ -42,11 +45,13 @@ class TldInfo:
         if self.withStore:
             self.tldRegexDb[tld] = what
 
-        # test if the string is identical after idna conversion
-        d = tld.split(".")
-        j = [k.encode("idna").decode() or k for k in d]
-
-        tld2 = ".".join(j)
+        # also register the punycode form (IDNA2008, as used for lookups in q2())
+        try:
+            tld2 = domainToAscii(tld)
+        except WhoisInvalidDomainError as e:
+            msg = f"tld {tld!r} has no punycode form: {e}"
+            log.warning(msg)
+            return
         if tld == tld2:
             return
 
@@ -99,13 +104,14 @@ class TldInfo:
         dList: list[str],
     ) -> str | None:
         # we have max 2 levels so first check if the last 2 are in our list
+        # tldRegexDb also holds the punycode form of non-ASCII keys (lookups are always punycode)
         tld = f"{dList[-2]}.{dList[-1]}"
-        if tld in self.zzDictRef:
+        if tld in self.zzDictRef or tld in self.tldRegexDb:
             return tld
 
         # if not check if the last item  we have
         tld = f"{dList[-1]}"
-        if tld in self.zzDictRef:
+        if tld in self.zzDictRef or tld in self.tldRegexDb:
             return tld
 
         return None

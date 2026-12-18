@@ -19,6 +19,11 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T13 | — | whois parsing unchanged | offline `TEST_WHOIS_PYTHON=testdata test2.py --whoisOnly -d <dom>`, diff vs master | identical, manual |
 | T14 | S4.2, S5.1-S5.3 | live survey registrar/country over ~40 domains | `tmp/rdap-registrar/*.py` (not committed) | done 2026-12-18 |
 | T15 | S5.4 | generator is stable | `bin/make_country_codes.py \| diff - whoisdomain/strings/countryCodes.py` | pass |
+| T16 | S6.1, S6.2 | cleaning + IDNA2008: marks, dots, zwnj, arabic+digit, invalid label | CI `tests/ci_idn.py` | pass |
+| T17 | S6.4 | all 34 RTL TLDs detected in 5 written forms (punycode, unicode, with marks, upper+dot, marks in label) | CI `tests/ci_idn.py` | pass |
+| T18 | S6.3, S6.6 | whois receives punycode (via TEST_WHOIS_PYTHON error text); simplistic invalid domain | CI `tests/ci_idn.py` | pass |
+| T19 | S6.5 | rdap with unicode / marked input (nic.شبكة, nic.موقع, nic.онлайн, www.google.com) | local live, useTruststore | pass, manual |
+| T20 | S6.3 | whois testdata regression vs master: only `tld` of google.台湾/台灣 now punycode | offline TEST_WHOIS_PYTHON diff | expected change |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

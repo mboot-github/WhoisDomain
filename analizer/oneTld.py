@@ -8,6 +8,7 @@ import idna as idna2
 
 # the next 2 belong together
 sys.path.append("..")
+from whoisdomain.idnDomain import removeBidiControls
 
 MM = {
     "com": [
@@ -75,7 +76,7 @@ class OneTld:
         # 7: whois resolved
         self.tld = self.row[0]
         self.tld2 = "".join(map(lambda s: s and re.sub(r"[^\w\s]", "", s), self.row[1]))  # noqa: C417
-        self.tld3 = self.row[1].replace(".", "").replace("\u200f", "").replace("\u200e", "")  # utf8 right to left
+        self.tld3 = removeBidiControls(self.row[1]).replace(".", "")  # same bidi cleanup as the library
         self.tld4 = self.tld3
 
         self.manager = self.row[3]

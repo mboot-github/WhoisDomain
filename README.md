@@ -128,3 +128,11 @@ see the Analizer directory and `make suggest`.
 - rdap `registrant_country` is now an ISO 3166-1 alpha-2 code or "" (was the full, often redacted, address or a phone number);
   taken from the vCard `cc` parameter, JSContact `countryCode`, or the country name mapped to a code
 - new field `registrar_country` (rdap only): ISO 3166-1 alpha-2 code of the registrar, "" when not published
+- internationalized and right-to-left domains: every domain is now cleaned and converted to punycode (IDNA2008)
+  before the lookup, for rdap and whois alike:
+  invisible direction marks (U+200E, U+200F, ...) are removed, so names copied from right-to-left text work;
+  U+200C (ZWNJ, used in Persian names) is kept, Python's IDNA2003 codec dropped it and looked up a different domain;
+  unicode TLDs such as `مصر` or `پاکستان` are recognized; rdap now works for unicode domains.
+  The `internationalized` option has no effect any more (always on); `tld` is now returned in punycode
+  for internationalized TLDs (e.g. `xn--kprw13d` instead of `台湾`).
+- new exception `WhoisInvalidDomainError` when a domain cannot be converted (with `simplistic` the Domain carries the message)

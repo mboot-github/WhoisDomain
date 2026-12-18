@@ -41,9 +41,6 @@ class ProcessWhoisDomainRequest:
     def _analyzeDomainStringAndValidate(
         self,
     ) -> None:
-        def _internationalizedDomainNameToPunyCode(d: list[str]) -> list[str]:
-            return [k.encode("idna").decode() or k for k in d]
-
         # Prep the domain ================
         self.dc.domain = self.dc.domain.lower().strip().rstrip(".")  # Remove the trailing dot to support FQDN.
         self.dc.dList = self.dc.domain.split(".")
@@ -93,9 +90,7 @@ class ProcessWhoisDomainRequest:
             msg = f"{a} {b}"
             raise UnknownTldError(msg)
 
-        # Internationalized domains: Idna translate
-        if self.pc.internationalized:
-            self.dc.dList = _internationalizedDomainNameToPunyCode(self.dc.dList)
+        # Internationalized domains: q2() already converted the domain to punycode (idnDomain.domainToAscii)
 
     def _makeMessageForUnsupportedTld(
         self,

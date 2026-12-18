@@ -29,6 +29,7 @@ from .exceptions import (
     UnknownTldError,
     WhoisCommandFailedError,
     WhoisCommandTimeoutError,
+    WhoisInvalidDomainError,
     WhoisPrivateRegistryError,
     WhoisQuotaExceededError,
 )
@@ -41,6 +42,7 @@ from .helpers import (
     mergeExternalDictWithRegex,
     validTlds,
 )
+from .idnDomain import domainToAscii
 from .lastWhois import (
     get_last_raw_whois_data,
     initLastWhois,
@@ -105,6 +107,7 @@ __all__ = [
     "UnknownTldError",
     "WhoisCommandFailedError",
     "WhoisCommandTimeoutError",
+    "WhoisInvalidDomainError",
     "WhoisPrivateRegistryError",
     "WhoisQuotaExceededError",
     "WhoisRdap",
@@ -193,10 +196,34 @@ def remoteQ2(
             break
 
 
+def _rdapDomain(asciiDomain: str, pc: ParameterContext) -> str:
+    # same www rule as the whois path; rdap has no data for www.<domain>
+    if not pc.noIgnoreWww and asciiDomain.startswith("www.") and asciiDomain.count(".") >= 2:  # ruff: ignore[magic-value-comparison]
+        return asciiDomain[4:]
+    return asciiDomain
+
+
 def q2(
     domain: str,
     pc: ParameterContext,
 ) -> Domain | None:
+    # one form for every lookup: bidi controls removed, normalized, punycode (IDNA2008)
+    try:
+        asciiDomain = domainToAscii(domain)
+    except WhoisInvalidDomainError as e:
+        if pc.simplistic is False:
+            raise
+        dc = DataContext(domain=domain, hasLibTld=TLD_LIB_PRESENT)
+        dc.exceptionStr = f"{e}"
+        dom = Domain(pc=pc, dc=dc)
+        dom.init(pc=pc, dc=dc)
+        return dom
+
+    if asciiDomain != domain:
+        msg = f"domain {domain!r} looked up as {asciiDomain!r}"
+        log.debug(msg)
+    domain = asciiDomain
+
     dc = DataContext(
         domain=domain,
         hasLibTld=TLD_LIB_PRESENT,
@@ -204,7 +231,7 @@ def q2(
 
     if pc.whoisOnly is False:
         wr = WhoisRdap(useTruststore=pc.useTruststore)
-        dd = wr.do_one_domain(domain)
+        dd = wr.do_one_domain(_rdapDomain(domain, pc))
         if dd.status:
             with_rdap_whois = True
             d: dict[str, Any] = wr.map_data_to_whoisdomain(dd.data, with_rdap_whois=with_rdap_whois)
@@ -263,7 +290,7 @@ def query(
     #    server: str | None = None,
     #    verbose: bool = False,
     #    with_cleanup_results: bool = False,
-    #    internationalized: bool = False,
+    #    internationalized: bool = False, (no effect: domains are always converted to punycode)
     #    include_raw_whois_text: bool = False,
     #    return_raw_text_for_unsupported_tld: bool = False,
     #    timeout: float | None = None,

@@ -57,6 +57,9 @@ jobs:
       - name: Offline rdap registrar parsing
         run: python tests/ci_rdap_registrar.py
 
+      - name: Offline internationalized / right-to-left domains
+        run: python tests/ci_idn.py
+
       # one live lookup of a stable domain; only on the newest Python to keep requests low
       - name: Live lookup (google.com)
         if: matrix.python-version == '3.14'

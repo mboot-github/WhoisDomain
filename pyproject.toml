@@ -21,6 +21,7 @@
     dependencies = [
         "whodap>=0.1.16",
         "tld>=0.13.2",
+        "idna>=3.7",
     ]
 
     license = "MIT"
