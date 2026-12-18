@@ -17,6 +17,10 @@ PIP_INSTALL := pip3 -q \
 	--disable-pip-version-check \
 	--no-color install --no-cache-dir
 
+# package version, single source: whoisdomain/version.py
+PKG_VERSION := $(shell grep -oE '[0-9]+\.[0-9]{8}\.[0-9]+' whoisdomain/version.py)
+export PKG_VERSION
+
 # ==========================================
 # Code formatting and checks
 # same scope and tool versions as .github/workflows/lint.yml

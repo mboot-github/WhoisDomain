@@ -22,7 +22,7 @@ docker: docker_build \
 		dockerTestdata
 
 docker_build:
-	export VERSION=$(shell cat work/version) && \
+	export VERSION=$(PKG_VERSION) && \
 	docker build \
 		--build-arg VERSION \
 		$(CACERT_SECRET) \
@@ -33,14 +33,14 @@ docker_build:
 		-f Dockerfile .
 
 dockerRunLocal:
-	export VERSION=$(shell cat work/version) && \
+	export VERSION=$(PKG_VERSION) && \
 	docker run \
 		-v ./testdata:/testdata \
 		$(WHAT)-$${VERSION} \
 		-d google.com -j | jq -r .
 
 dockerTestdata:
-	@export VERSION=$(shell cat work/version) && \
+	@export VERSION=$(PKG_VERSION) && \
 	docker run \
 		-v ./testdata:/testdata \
 		$(WHAT)-$${VERSION} \

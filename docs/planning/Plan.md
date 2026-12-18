@@ -30,9 +30,8 @@
       `xn--mgbcpq6gpa1a` (البحرين) and `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan retired at IANA
 
 ## Found in crosscheck
-- [ ] `work/version` (tracked) is 2.20260805.2, version.py is 2.20261218.1. Makefile.docker and
-      bin/testLocalWhl.sh read work/version; bin/build.sh rewrites it. Running `make -f Makefile.docker`
-      before the next build.sh builds an old version.
+- [x] `work/version` removed; version.py is the single source (S8.9, branch `work-version`).
+      build.sh wrote version.py with single quotes + `# noqa` (would fail CI ruff format) — fixed
 - [x] Release workflow checks tag == version.py before anything is published (S8.8, branch `version-checks`)
 - [x] `--Version` / `--SupportedTld` fixed, CI test tests/ci_cli.py (S9.2, branch `version-checks`)
 - [x] `-I` / `--IgnoreReturncode` handled (S9.3, branch `ignore-returncode`)
@@ -52,3 +51,38 @@
 - [ ] Manual tests T9-T13 could become CI tests with mocked HTTP
 - [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR
 - [ ] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS)
+
+## Repo review 2026-12-18 (not fixed yet; R-ids for reference)
+Library (HA = Home Assistant path `query(domain, whoisOnly=True)`):
+- [ ] R1 high, HA: IgnoreStrings ("hidden", "None") drop any whois line containing them, incl. `Domain Name:` /
+      `Name Server:` (hidden-valley.com -> None). Match only the value, whole word. (whoisParser.py ~254)
+- [ ] R2 high, HA: dates with offset converted to host local time then labelled UTC (TZ=America/New_York:
+      +03:00 date 4 h off). Use `astimezone(dt.UTC)`. (handleDateStrings.py ~140) — verified
+- [ ] R3 medium, HA: domain starting with "-" goes to whois as an option (`-hevil.com` = `-h evil.com`);
+      no check for whitespace, "/", ":", empty labels. Reject + pass `--`. — verified
+- [ ] R4 medium: unknown date format ("... UTC", >6 fraction digits, bad "ml" custom) fails the whole query
+- [ ] R5 medium: cache stores quota/error answers (48 h); redis/dbm caches never expire
+- [ ] R6 medium: ParameterContext mutated per query (server, slow_down, raw flags): reused pc leaks the
+      first TLD's server to the next query. Copy pc in q2().
+- [ ] R7 medium: parse_partial_response only works with ignore_returncode (killed child -> returncode -9)
+- [ ] R8 medium: `__all__` lists RedisCache without redis -> `from whoisdomain import *` fails — verified
+- [ ] R9 low: in-memory cache never evicts; CACHE_STUB fixed by first pc; file cache not atomic
+- [ ] R10 low: rdap `registrant` prefers email over organization; rdap result has no `tld`; rdap datetimes
+      may be tz-aware vs naive whois datetimes (unverified)
+- [ ] R11 low: lastWhois global not thread-safe; procFunc restart only on ECONNRESET (not EPIPE/EOF)
+- [ ] R12 low: ZZ["iq"] server has a leading space; ZZ["cf"] has domain_name None (every .cf -> no data) — verified
+Packaging / CI:
+- [ ] R13 pyproject `whodap>=0.1.16` but code needs whodap >= 0.2.0 (httpx2; 0.1.x uses httpx) — verified on PyPI.
+      redis not an optional extra. CI test job pre-installs tld/whodap, hiding missing declared deps.
+- [ ] R14 CI: no concurrency group (push + pull_request double runs); release jobs without timeout-minutes;
+      GitHub release does not wait for PyPI; release notes = whole README; Dockerfile `python:alpine` unpinned;
+      no `twine check`; lint installs unused dateutil/requests stubs
+- [ ] R15 pyproject: no Python 3.11-3.14 / Typing :: Typed classifiers; dead hatch excludes
+Repo hygiene (user decision):
+- [ ] R16 tracked junk: test.db, sqlitekvstore.py-xx, pylint.txt (ignored but tracked), Future.txt, bin/jj.sh,
+      bin/test.py, bin/test_adjust.py, root test*.py / t*.py / testProc.py, TODO, CLAUDE_TODO,
+      tests/ legacy scripts + tests/Makefile (calls testFr.py, wrong case), whoisdomain-memory-soak/
+- [ ] R17 docs: Features.md (Python >= 3.9, command `domainwhois`), whoisdomain-cli.md missing options and
+      examples on non-existent tests/ok-domains.txt, usage() lacks several options, index.html old query()
+      signature, Updates.md stops at v1, Authors.md broken link to Historical.txt, README "v2 will use whodap"
+- [ ] R18 GitHub: dependabot misses analizer/requirements.txt and docker; bug_report template is boilerplate

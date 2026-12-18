@@ -68,6 +68,8 @@ The whois (cli) path is out of scope unless stated.
   stored in image. Local: `make -f Makefile.docker docker_build CACERT=/etc/ssl/certs/ca-certificates.crt`.
 - S8.8 The build job first checks tag == `whoisdomain/version.py` VERSION and fails before anything is
   published; after the build the wheel and sdist for exactly that version must exist.
+- S8.9 `whoisdomain/version.py` is the only version source: bin/build.sh, bin/testLocalWhl.sh and Makefile.docker
+  (`PKG_VERSION` in Makefile.inc) read it; build.sh writes it in ruff-format style without `noqa`. `work/` is untracked.
 
 ## S9 CLI
 - S9.1 `-j` serializes all datetime fields (incl. `updated_date`) as `str()`; was TypeError on master.

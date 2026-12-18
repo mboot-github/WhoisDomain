@@ -81,3 +81,6 @@ pylint.txt
 vtmp/
 *.1
 *.2
+
+# bin/build.sh used to keep the version here; whoisdomain/version.py is the source now
+work/
