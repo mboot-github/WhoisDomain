@@ -1,4 +1,5 @@
-FROM python:alpine
+# pinned (tag + digest); dependabot (docker) proposes updates
+FROM python:3.14.11-alpine3.25@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
 
 ARG VERSION
 
@@ -13,7 +14,7 @@ RUN --mount=type=secret,id=cacert,target=/etc/ssl/certs/ca-certificates.crt,requ
     apk add --no-cache whois && \
     for i in 1 2 3 4 5 6; do \
         PIP_CERT=/etc/ssl/certs/ca-certificates.crt pip install --no-cache-dir --root-user-action=ignore \
-            -i https://pypi.org/simple/ whodap tld whoisdomain==$VERSION && exit 0; \
+            -i https://pypi.org/simple/ whoisdomain==$VERSION && exit 0; \
         echo "pip install failed (try $i)"; [ "$i" = 6 ] || sleep 30; \
     done; exit 1
 

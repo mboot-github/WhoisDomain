@@ -12,6 +12,7 @@ jobs:
   build:
     name: Build distribution packages
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,13 +35,16 @@ jobs:
       - name: Install build dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install build hatchling
+          pip install build twine
 
       - name: Build sdist and wheel
         run: |
           python -m build
           ls -l dist/
           ls "dist/whoisdomain-${GITHUB_REF_NAME}-py3-none-any.whl" "dist/whoisdomain-${GITHUB_REF_NAME}.tar.gz"
+
+      - name: Check package metadata (twine)
+        run: twine check --strict dist/*
 
       - name: Upload built artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -52,6 +56,7 @@ jobs:
     name: Publish to PyPI
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: pypi
       url: https://pypi.org/p/whoisdomain
@@ -69,8 +74,10 @@ jobs:
 
   create-github-release:
     name: Create GitHub release
-    needs: build
+    # only once the version is on PyPI: a GitHub release without the PyPI package would point to nothing
+    needs: [build, publish-to-pypi]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -83,10 +90,21 @@ jobs:
           name: dist
           path: dist/
 
+      # release notes = the README section "## <version>" (up to the next "## "), not the whole README
+      - name: Extract release notes
+        run: |
+          awk -v h="## ${GITHUB_REF_NAME}" '$0 == h {on=1; next} on && /^## / {exit} on' README.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::warning::README.md has no section '## ${GITHUB_REF_NAME}'"
+            echo "See README.md" > release-notes.md
+          fi
+          echo "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.md" >> release-notes.md
+          cat release-notes.md
+
       - name: Create GitHub release
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         with:
-          bodyFile: "README.md"
+          bodyFile: "release-notes.md"
           artifacts: "dist/*"
 
   publish-docker-image:

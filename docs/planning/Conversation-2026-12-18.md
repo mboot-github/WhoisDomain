@@ -107,3 +107,12 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
   README size check, url completion, short description; release calls it after the image push (S8.11, T56-T57).
 - Token scope of DOCKERHUB_TOKEN unknown: optional secret DOCKERHUB_DESCRIPTION_TOKEN takes precedence.
 - #96 merged; user ran "Docker Hub description" by hand: green, Docker Hub page shows README (T56 pass).
+
+## R14-R15 (branch ci-packaging)
+- #98 docs merged; #97 (old pkg-deps-fixes branch, opened by mistake) closed; 18 merged remote branches deleted by user,
+  v1-maintenance / v2-dev kept.
+- CI: push only master + pull_request + dispatch, concurrency (no cancel on master), job `package` (build, twine, wheel
+  contents); stubs types-requests / types-python-dateutil / python-dateutil dropped (no use in whoisdomain/).
+- Release: timeouts, twine check, GitHub release needs PyPI, notes = README `## <version>` section.
+- Dockerfile: python:3.14.11-alpine3.25@sha256 (= 3.14-alpine today), installs only whoisdomain==VERSION; local build ok.
+- pyproject: classifiers; excludes removed, sdist/wheel lists identical. dependabot: docker + /analizer.

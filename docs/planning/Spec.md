@@ -76,6 +76,17 @@ The whois (cli) path is out of scope unless stated.
   README.md (max 25,000 bytes, checked first; relative links made absolute) and a short description go to the
   Docker Hub page of mbootgithub/whoisdomain. Token: `DOCKERHUB_DESCRIPTION_TOKEN`, else `DOCKERHUB_TOKEN`
   (Read, Write, Delete scope). A failure there does not affect the published image.
+- S8.12 (R14) Every release job has `timeout-minutes`. The build runs `twine check --strict`. The GitHub release
+  waits for PyPI (needs publish-to-pypi). Its notes are the README section `## <version>` up to the next `## `
+  (warning + "See README.md" if missing), plus a link to the tagged README.
+- S8.13 (R14) Dockerfile base image pinned as `python:<x.y.z>-alpine<a.b>@sha256:...`; dependabot (docker) updates it.
+  The image installs only `whoisdomain==VERSION`; its dependencies come from pyproject.
+- S8.14 (R14) CI runs on pull requests, on push to master and by hand; one run per PR/branch (newer push cancels,
+  master never). CI job `package` builds sdist + wheel, `twine check --strict`, wheel has py.typed and no
+  tests/testdata/bin/analizer. Lint installs no unused stubs.
+- S8.15 (R15) pyproject classifiers: Python 3 only, 3.11-3.14, Typing :: Typed. Build config: include whoisdomain/ only
+  (the old excludes had no effect: same sdist and wheel file lists).
+- S8.16 (R18 part) dependabot: pip (/ and /analizer), github-actions, docker.
 
 ## S9 CLI
 - S9.1 `-j` serializes all datetime fields (incl. `updated_date`) as `str()`; was TypeError on master.
