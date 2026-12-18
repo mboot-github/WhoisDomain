@@ -150,3 +150,16 @@ see the Analizer directory and `make suggest`.
 - cli: `-I` / `--IgnoreReturncode` now has effect (was accepted but ignored)
 - release: a tag must equal `whoisdomain/version.py`, checked before anything is published
 - Docker: each release publishes `mbootgithub/whoisdomain:<version>` and `:latest` (amd64 + arm64) to Docker Hub
+
+## next release (not yet published)
+- requires whodap >= 0.2.0 (was declared as >= 0.1.16, which does not work); redis as extra: `pip install whoisdomain[redis]`
+- `from whoisdomain import *` works without redis installed
+- `.cf`: domain name pattern added (every `.cf` lookup returned no data); `.iq`: whois server name fixed
+- a whois date in an unknown format no longer fails the whole query: that date is None and a warning is logged;
+  new option `strictDates=True` raises `UnknownDateFormatError` as before (the `whoisdomain` cli keeps raising).
+  More formats parse: a trailing ` UTC` / ` GMT`, more than 6 fraction digits; `.ml` falls back to the general formats
+- cache: quota, rate limit and error answers are no longer cached (they hid the real answer for 48 h);
+  `DBMCache` and `RedisCache` entries now expire (`cache_max_age`, default 48 h; old dbm entries count as expired)
+- a `ParameterContext` reused for several queries is no longer changed by a query
+  (the whois server of the first TLD was used for the next domain)
+- `parse_partial_response` works without `ignore_returncode` (the killed whois process counted as a failure)

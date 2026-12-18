@@ -21,8 +21,11 @@ if HAS_REDIS:
             host: str = "localhost",
             port: int = 6379,
             db: int = 0,
+            cache_max_age: int = (60 * 60 * 48),
         ) -> None:
+            # entries expire in redis after cache_max_age seconds (default 48 h)
             self.verbose = verbose
+            self.cache_max_age = cache_max_age
 
             self.pool = redis.ConnectionPool(host=host, port=port, db=db, decode_responses=True)
             self.redis = redis.Redis(
@@ -46,6 +49,7 @@ if HAS_REDIS:
             self.redis.set(
                 keyString,
                 bytes(data, "utf-8"),
+                ex=self.cache_max_age,
             )
 
             return data

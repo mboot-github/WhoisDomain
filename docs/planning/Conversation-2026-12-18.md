@@ -91,3 +91,12 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
 - R12: iq server leading space removed (whois.cmc.iq does not resolve today). cf: whois.dot.cf refuses
   connections; added Freenom-style `Domain name:` pattern + `extend: com` (without it: KeyError 'status').
 - tests/ci_package.py (T47-T50): master fails 6 checks, branch all ok. Clean venv: all offline CI tests pass.
+
+## R4-R7 (branch review-r4-r7)
+- #94 (R13, R8, R12) merged; CI green on 3.11-3.14 with `pip install .` only.
+- User chose for R4: unknown date -> None + warning, option `strictDates=True` keeps the exception (cli sets it).
+- R5: quota/error/empty answers not cached, also ignored when found in cache; DBM json [time, data] with expiry
+  (old entries = expired), Redis `ex`. R6: `dataclasses.replace(pc)` in q2. R7: flag `partialAfterTimeout`.
+- tests/ci_lookup.py (T51-T54): every section fails on master, all ok on branch; testdata parse identical (T55).
+- User asked: add the README to Docker Hub on publish -> Plan item (dockerhub-description, token scope), own PR.
+- Found: `WhoisExceptionError` not exported from the package (test imports it from whoisdomain.exceptions).

@@ -258,6 +258,7 @@ def testItem1(
         whoisOnly=WhoisOnly,
         rdapOnly=RdapOnly,
         useTruststore=UseTruststore,
+        strictDates=True,  # test runs report new date formats as UnknownDateFormat
     )
 
     # use the new query (can also simply use q2()

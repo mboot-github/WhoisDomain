@@ -100,6 +100,17 @@ _CUSTOM_DATE_FORMATS = {
 }
 
 
+def _tryFormats(text: str) -> dt.datetime | None:
+    for f in _DATE_FORMATS:
+        try:
+            z = dt.datetime.strptime(text, f)  # ruff: ignore[call-datetime-strptime-without-zone]
+        except ValueError as v:
+            _ = v
+        else:
+            return _toNaiveUtc(z)
+    return None
+
+
 def str_to_date(
     text: str,
     *,
@@ -139,19 +150,28 @@ def str_to_date(
     # Remove consecutive whitespace
     text = re.sub(r"\s\s+", r" ", text)
 
+    # %f takes at most 6 digits: 2025-01-01t10:00:00.1234567z -> .123456
+    text = re.sub(r"(\.\d{6})\d+", r"\1", text)
+
     # 07 january 2020 at 23:38:30.772
     # %d %B %Y at %H:%M %S.%f
     if tld and tld in _CUSTOM_DATE_FORMATS:
         # naive on purpose: _toNaiveUtc handles both (formats with and without %z)
-        return _toNaiveUtc(dt.datetime.strptime(text, _CUSTOM_DATE_FORMATS[tld]))  # ruff: ignore[call-datetime-strptime-without-zone]
-
-    for f in _DATE_FORMATS:
         try:
-            z = dt.datetime.strptime(text, f)  # ruff: ignore[call-datetime-strptime-without-zone]
-        except ValueError as v:
+            return _toNaiveUtc(dt.datetime.strptime(text, _CUSTOM_DATE_FORMATS[tld]))  # ruff: ignore[call-datetime-strptime-without-zone]
+        except ValueError as v:  # registry changed its format: try the general ones
             _ = v
-        else:
-            return _toNaiveUtc(z)
+
+    # a trailing " utc" / " gmt" (2025-01-01 10:00:00 utc) means no offset; try without it as well
+    candidates = [text]
+    stripped = re.sub(r"\s+(utc|gmt)$", "", text)
+    if stripped != text:
+        candidates.append(stripped)
+
+    for candidate in candidates:
+        z = _tryFormats(candidate)
+        if z is not None:
+            return z
 
     msg = f"Unknown date format: '{text}'"
     raise UnknownDateFormatError(msg)

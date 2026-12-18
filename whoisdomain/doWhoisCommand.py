@@ -6,6 +6,7 @@ from typing import (
 from .cache.simpleCacheWithFile import SimpleCacheWithFile
 from .context.dataContext import DataContext
 from .context.parameterContext import ParameterContext
+from .strings.quotaStrings import QuotaStrings
 from .whoisCliInterface import WhoisCliInterface
 
 log = logging.getLogger(__name__)
@@ -54,6 +55,17 @@ def _initDefaultCache(
     return CACHE_STUB
 
 
+def _isCacheable(whoisStr: str | None) -> bool:
+    # quota / rate limit / error answers are temporary: caching them would hide the real answer for cache_age
+    #   (same tests as the parser: an "error" or quota text gives no data there)
+    if not whoisStr or not whoisStr.strip():
+        return False
+    s = whoisStr.lower()
+    if "error" in s:
+        return False
+    return not any(q in s for q in QuotaStrings())
+
+
 def doWhoisAndReturnString(
     pc: ParameterContext,
     dc: DataContext,
@@ -67,16 +79,17 @@ def doWhoisAndReturnString(
 
     if pc.force is False:
         oldData: str | None = cache.get(keyString)
-        if oldData:
+        if oldData and _isCacheable(oldData):  # also skips quota answers cached by older versions
             return str(oldData)
 
     wci.init()
-    return str(
-        cache.put(
-            keyString,
-            wci.executeWhoisQueryOrReturnFileData(),
-        ),
-    )
+    whoisStr = wci.executeWhoisQueryOrReturnFileData()
+    if not _isCacheable(whoisStr):
+        msg = f"not caching the whois answer for {keyString}: empty, error or quota"
+        log.debug(msg)
+        return str(whoisStr)
+
+    return str(cache.put(keyString, whoisStr))
 
 
 setMyCache(None)

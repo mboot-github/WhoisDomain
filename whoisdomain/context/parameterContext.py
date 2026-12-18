@@ -90,6 +90,9 @@ class ParameterContext:
     #   instead of the strict default; use behind TLS-inspecting proxies whose CA fails Python >= 3.13 checks
     useTruststore: bool = False
 
+    # a whois date in an unknown format: False = that date becomes None (log warning), True = UnknownDateFormatError
+    strictDates: bool = False
+
     def to_json(self) -> str:
         return json.dumps(asdict(self))
 
