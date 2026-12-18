@@ -23,6 +23,29 @@ from .strings.quotaStrings import QuotaStrings
 log = logging.getLogger(__name__)
 
 
+def _ignorePattern(item: str) -> str:
+    # a word at the start or end of the item must be a whole word: "hidden" does not match "hidden-valley.com"
+    # or "ns.hidden.net" (dots and dashes count as part of a name)
+    start = r"(?<![\w.-])" if re.match(r"\w", item) else ""
+    end = r"(?![\w.-])" if re.search(r"\w$", item) else ""
+    return start + re.escape(item) + end
+
+
+def _hasIgnoreString(line: str) -> bool:
+    """
+    Check if a whois line carries a privacy / redaction placeholder.
+
+    Only the value is checked (the text after the first ":"), so a key or a domain name or name server
+    that merely contains such a word is kept. Case-sensitive, as before.
+
+    Returns:
+        True if the line should be dropped
+
+    """
+    value = line.split(":", 1)[1] if ":" in line else line
+    return any(re.search(_ignorePattern(item), value) for item in IgnoreStrings())
+
+
 NN2 = 2
 
 
@@ -231,7 +254,7 @@ class WhoisParser:
 
         return []
 
-    def _cleanupWhoisResponse(  # ruff: ignore[complex-structure]
+    def _cleanupWhoisResponse(
         self,
     ) -> str:
         tmp2: list[str] = []
@@ -250,13 +273,7 @@ class WhoisParser:
                 continue
 
             if self.pc.withRedacted is False:
-                skip = False
-                for item in IgnoreStrings():
-                    if item in line:  # note we do not use ignorecase currently here
-                        skip = True
-                        break
-
-                if skip:
+                if _hasIgnoreString(line):
                     continue
 
                 if "REDACTED FOR PRIVACY" in line:  # these lines contibute nothing so ignore

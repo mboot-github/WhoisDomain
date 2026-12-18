@@ -52,13 +52,13 @@
 - [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR
 - [ ] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS)
 
-## Repo review 2026-12-18 (not fixed yet; R-ids for reference)
+## Repo review 2026-12-18 (R-ids for reference; R1-R3 fixed on branch `review-fixes`, S11)
 Library (HA = Home Assistant path `query(domain, whoisOnly=True)`):
-- [ ] R1 high, HA: IgnoreStrings ("hidden", "None") drop any whois line containing them, incl. `Domain Name:` /
+- [x] R1 high, HA: IgnoreStrings ("hidden", "None") drop any whois line containing them, incl. `Domain Name:` /
       `Name Server:` (hidden-valley.com -> None). Match only the value, whole word. (whoisParser.py ~254)
-- [ ] R2 high, HA: dates with offset converted to host local time then labelled UTC (TZ=America/New_York:
+- [x] R2 high, HA: dates with offset converted to host local time then labelled UTC (TZ=America/New_York:
       +03:00 date 4 h off). Use `astimezone(dt.UTC)`. (handleDateStrings.py ~140) — verified
-- [ ] R3 medium, HA: domain starting with "-" goes to whois as an option (`-hevil.com` = `-h evil.com`);
+- [x] R3 medium, HA: domain starting with "-" goes to whois as an option (`-hevil.com` = `-h evil.com`);
       no check for whitespace, "/", ":", empty labels. Reject + pass `--`. — verified
 - [ ] R4 medium: unknown date format ("... UTC", >6 fraction digits, bad "ml" custom) fails the whole query
 - [ ] R5 medium: cache stores quota/error answers (48 h); redis/dbm caches never expire
