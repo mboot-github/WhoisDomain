@@ -63,6 +63,9 @@ jobs:
       - name: Offline package checks (dependencies, __all__, tld database)
         run: python tests/ci_package.py
 
+      - name: Offline lookup checks (unknown dates, cache, reused ParameterContext, partial answers)
+        run: python tests/ci_lookup.py
+
       - name: Offline rdap registrar parsing
         run: python tests/ci_rdap_registrar.py
 

@@ -31,6 +31,7 @@ class WhoisCliInterface:
     ):
         self.dc = dc
         self.pc = pc
+        self.partialAfterTimeout: bool = False
 
     @classmethod
     def _tryInstallMissingWhoisOnWindows(cls) -> None:
@@ -99,7 +100,8 @@ class WhoisCliInterface:
         msg = f"{self.rawWhoisResultString}"
         log.debug(msg)
 
-        if self.pc.ignore_returncode is False and self.processHandle.returncode not in {0, 1}:
+        # a child killed after a timeout (parse_partial_response) has returncode -9: not a failure of whois
+        if self.pc.ignore_returncode is False and not self.partialAfterTimeout and self.processHandle.returncode not in {0, 1}:
             if "fgets: Connection reset by peer" in self.rawWhoisResultString:
                 return self.rawWhoisResultString.replace("fgets: Connection reset by peer", "")
 
@@ -131,6 +133,7 @@ class WhoisCliInterface:
         ) as self.processHandle:
             msg = f"timout: {self.pc.timeout}"
             log.debug(msg)
+            self.partialAfterTimeout = False
 
             try:
                 self.rawWhoisResultString = self.processHandle.communicate(
@@ -146,6 +149,7 @@ class WhoisCliInterface:
                 if not self.pc.parse_partial_response or not self.rawWhoisResultString:
                     msg = f"timeout: query took more then {self.pc.timeout} seconds"
                     raise WhoisCommandTimeoutError(msg) from ex
+                self.partialAfterTimeout = True
 
             return self._postProcessingResult()
 

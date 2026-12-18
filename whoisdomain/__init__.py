@@ -9,6 +9,7 @@ Module providing all public accessible functions and data for the whoisdomain pa
 All public data is vizible via the __all__ List
 """
 
+import dataclasses
 import logging
 import os
 import sys
@@ -206,6 +207,10 @@ def q2(
     domain: str,
     pc: ParameterContext,
 ) -> Domain | None:
+    # the lookup fills in per-TLD values (server, slow_down, raw flags, cmd): work on a copy,
+    #   so a ParameterContext reused by the caller does not carry them into the next query
+    pc = dataclasses.replace(pc)
+
     # one form for every lookup: bidi controls removed, normalized, punycode (IDNA2008)
     try:
         asciiDomain = domainToAscii(domain)
@@ -306,6 +311,7 @@ def query(
     #    rdapOnly: bool = false,
     #    whoisOnly: bool = false,
     #    useTruststore: bool = False,
+    #    strictDates: bool = False,
 ) -> Domain | None:
     assert isinstance(domain, str), Exception("`domain` - must be <str>")
     _ = verbose  # ha_ck

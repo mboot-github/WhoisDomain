@@ -1,27 +1,29 @@
-# Handover (snapshot 2026-12-18, after release 2.20261218.1)
+# Handover (snapshot 2026-12-18, R4-R7 branch)
 
 ## State
-- master = 4010a26 "Dockerfile: retry pip install while PyPI CDN lags behind a new release (#93)". CI green.
+- master = 22c0fd3 "Pkg deps fixes (#94)" (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
 - #92 = README branch merged a second time, empty diff.
 - `whoisdomain/version.py` = 2.20261218.1. A next release needs a new version (bin/build.sh bumps to the date).
 - CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
-- Branch `pkg-deps-fixes` (from master 4010a26): R13, R8, R12 + tests/ci_package.py (S12, T47-T50) + docs.
-  Includes the handover commit of the local, never-pushed `docs-after-release` (delete that branch).
+- Branch `review-r4-r7` (from master 22c0fd3): R4 unknown dates -> None + warning (`strictDates` option, cli sets it),
+  R5 cache (no quota/error answers, dbm/redis expiry), R6 pc copy in q2, R7 partial answer after timeout;
+  tests/ci_lookup.py (S13, T51-T55), README "next release" section, docs.
 - Remote leftovers the user may delete: branches work-version, review-fixes, readme-release-notes,
-  docker-pypi-retry, docs-handover (all on master).
+  docker-pypi-retry, docs-handover, pkg-deps-fixes (all on master).
 
 ## Where work stopped
-- pkg-deps-fixes ready for push + PR. Repo review R4-R7, R9-R11, R14-R18 open (Plan.md "Repo review").
+- review-r4-r7 committed, ready for push + PR. Open: R9-R11, R14-R18 (Plan.md "Repo review"), Docker Hub README.
 
 ## Next steps
-1. Merge pkg-deps-fixes, check CI test job (now `pip install .` only, plus tests/ci_package.py).
-   Then R4-R7 (library, medium), R14-R15 (CI/pyproject), R16-R18 (cleanup: user decides per file).
-2. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
-3. Parser regression in CI: regenerate testdata/*/output with `--whoisOnly`, bin/test.sh fail on diff.
-4. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
+1. Merge review-r4-r7, check CI runs tests/ci_lookup.py on 3.11-3.14.
+2. Docker Hub README (user request): release step `peter-evans/dockerhub-description`; token needs Read, Write, Delete.
+3. R14-R15 (CI/pyproject), R9-R11 (low), R16-R18 (cleanup: user decides per file).
+4. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
+5. Parser regression in CI: regenerate testdata/*/output with `--whoisOnly`, bin/test.sh fail on diff.
+6. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
 
 ## Open decisions (user)
 - Telling Home Assistant maintainers (they pin 2.20260806.3) about 2.20261218.1.
@@ -33,7 +35,7 @@
   The system ruff is 0.17.2 and reports different rules: use the venv / pinned version.
 - CI tests (offline unless noted), from the repo root with the package importable (`PYTHONPATH=.` or installed):
   `tests/ci_rdap_registrar.py`, `tests/ci_idn.py`, `tests/ci_cli.py` (needs `whoisdomain` on PATH),
-  `tests/ci_parse.py`, `tests/ci_package.py`, live: `tests/ci_live_lookup.py`.
+  `tests/ci_parse.py`, `tests/ci_package.py`, `tests/ci_lookup.py` (fake whois via `cmd=`), live: `tests/ci_live_lookup.py`.
 - Offline whois parse: `TEST_WHOIS_PYTHON=testdata ./test2.py --whoisOnly -d google.com`.
   Compare branches: run that for every testdata domain on master (git archive) and the branch, also with
   `TZ=America/New_York`, and diff.
@@ -49,6 +51,8 @@
   (simpler) give each PR master as base and rebase with `git rebase --onto origin/master <old-base>`.
 - docs/planning Spec/Tests numbers collide between parallel branches: renumber on rebase.
 - Company proxy CA lacks critical basicConstraints: Python >= 3.13 rejects it (rdap, pip in containers, apk).
+- Tests that query offline must reset the global cache (`doWhoisCommand.CACHE_STUB`), else an earlier answer is used.
+- `WhoisExceptionError` is not exported from `whoisdomain`; import it from `whoisdomain.exceptions`.
 - Invalid domains now raise `WhoisInvalidDomainError` (base WhoisExceptionError) also for HA (simplistic=False).
 
 ## Files to read first

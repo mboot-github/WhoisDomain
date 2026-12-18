@@ -99,6 +99,18 @@ The whois (cli) path is out of scope unless stated.
   `.cf` uses a Freenom-style `Domain name:` pattern (whois.dot.cf refused connections on 2026-12-18:
   pattern checked against a synthetic answer only).
 
+## S13 Lookup robustness (review fixes R4-R7, 2026-12-18)
+- S13.1 A whois date in an unknown format sets only that field to None and logs a warning;
+  `ParameterContext.strictDates=True` raises `UnknownDateFormatError` (the cli `main.py` sets it, so test runs
+  still report new formats). str_to_date also accepts a trailing ` utc`/` gmt`, > 6 fraction digits (truncated),
+  and falls back to the general formats when a TLD custom format (`.ml`) does not match.
+- S13.2 The whois answer is cached only when it is not empty and contains no quota string and no "error"
+  (same tests as the parser); such an answer found in the cache is ignored. DBMCache stores json [time, data]
+  and expires after `cache_max_age` (old plain entries = expired); RedisCache sets `ex=cache_max_age`. Default 48 h.
+- S13.3 `q2()` works on a copy of the ParameterContext: the caller's object is never changed by a lookup.
+- S13.4 With `parse_partial_response`, a whois process killed after the timeout is not a failed command:
+  the partial answer is parsed without `ignore_returncode`.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

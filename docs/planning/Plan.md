@@ -28,12 +28,18 @@
       re-run ok: T25 pass, Docker Hub :2.20261218.1 = :latest, amd64 + arm64
 - [x] #93 Dockerfile retries pip install (S8.10, T46)
 - [x] CI rule check after release: 7 releases, 4 artifacts, none > 14 days -> no cleanup
-- [x] Branch pkg-deps-fixes: R13 whodap>=0.2.0 + redis extra, CI installs declared deps only; R8 __all__;
+- [x] #94 pkg-deps-fixes: R13 whodap>=0.2.0 + redis extra, CI installs declared deps only; R8 __all__;
       R12 iq server, cf domain_name; tests/ci_package.py (S12, T47-T50)
+- [x] Branch review-r4-r7: R4 unknown dates -> None (strictDates), R5 cache, R6 pc copy, R7 partial answer;
+      tests/ci_lookup.py (S13, T51-T55); README "next release" notes
 
 ## Next
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve)
-- [ ] Repo review R4-R7 (library, medium), then R14-R15, R16-R18 (user decides per file)
+- [ ] Docker Hub: show README.md on the repository page (user, 2026-12-18): release job step
+      `peter-evans/dockerhub-description` (pinned sha); needs a Docker Hub token with Read, Write, Delete scope
+      (check DOCKERHUB_TOKEN scope or add a separate secret); Docker Hub limits the text to 25 kB, relative links break
+- [ ] Repo review R9-R11 (low), R14-R15 (CI/pyproject), R16-R18 (user decides per file)
+- [ ] Export `WhoisExceptionError` (base of all exceptions) from `whoisdomain`: not exported now
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
 - [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
 - [ ] ZZ updates found by the fresh analyzer run, new branch: `.jo` -> whois.nic.net.jo,
@@ -62,7 +68,7 @@
 - [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR
 - [ ] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS)
 
-## Repo review 2026-12-18 (R-ids for reference; R1-R3 fixed in #89, S11; R8, R12, R13 branch pkg-deps-fixes, S12)
+## Repo review 2026-12-18 (R-ids for reference; R1-R3 fixed in #89, S11; R8, R12, R13 #94, S12; R4-R7 branch review-r4-r7, S13)
 Library (HA = Home Assistant path `query(domain, whoisOnly=True)`):
 - [x] R1 high, HA: IgnoreStrings ("hidden", "None") drop any whois line containing them, incl. `Domain Name:` /
       `Name Server:` (hidden-valley.com -> None). Match only the value, whole word. (whoisParser.py ~254)
@@ -70,11 +76,11 @@ Library (HA = Home Assistant path `query(domain, whoisOnly=True)`):
       +03:00 date 4 h off). Use `astimezone(dt.UTC)`. (handleDateStrings.py ~140) — verified
 - [x] R3 medium, HA: domain starting with "-" goes to whois as an option (`-hevil.com` = `-h evil.com`);
       no check for whitespace, "/", ":", empty labels. Reject + pass `--`. — verified
-- [ ] R4 medium: unknown date format ("... UTC", >6 fraction digits, bad "ml" custom) fails the whole query
-- [ ] R5 medium: cache stores quota/error answers (48 h); redis/dbm caches never expire
-- [ ] R6 medium: ParameterContext mutated per query (server, slow_down, raw flags): reused pc leaks the
+- [x] R4 medium: unknown date format ("... UTC", >6 fraction digits, bad "ml" custom) fails the whole query
+- [x] R5 medium: cache stores quota/error answers (48 h); redis/dbm caches never expire
+- [x] R6 medium: ParameterContext mutated per query (server, slow_down, raw flags): reused pc leaks the
       first TLD's server to the next query. Copy pc in q2().
-- [ ] R7 medium: parse_partial_response only works with ignore_returncode (killed child -> returncode -9)
+- [x] R7 medium: parse_partial_response only works with ignore_returncode (killed child -> returncode -9)
 - [x] R8 medium: `__all__` lists RedisCache without redis -> `from whoisdomain import *` fails — verified
 - [ ] R9 low: in-memory cache never evicts; CACHE_STUB fixed by first pc; file cache not atomic
 - [ ] R10 low: rdap `registrant` prefers email over organization; rdap result has no `tld`; rdap datetimes

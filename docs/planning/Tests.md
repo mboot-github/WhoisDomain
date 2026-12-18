@@ -54,6 +54,11 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T48 | S12.2 | `from whoisdomain import *` and every `__all__` name exists, without redis | CI `tests/ci_package.py` | pass; master fails (RedisCache) |
 | T49 | S12.3 | no ZZ server with surrounding whitespace, no `domain_name` None | CI `tests/ci_package.py` | pass; master fails (iq, cf) |
 | T50 | S12.3 | synthetic Freenom-style .cf answer parses: name, name servers | CI `tests/ci_package.py` (offline) | pass; master returns None |
+| T51 | S13.1 | ` UTC`/` GMT` suffix, 7 fraction digits, .ml fallback parse; unknown text still raises in str_to_date; google.com with a bad creation date -> result, creation None, expiration kept; strictDates raises | CI `tests/ci_lookup.py` | pass; master raises |
+| T52 | S13.2 | quota answer not cached; cached quota answer ignored; dbm fresh/expired/old-format; redis put `ex` (when redis installed) | CI `tests/ci_lookup.py` | pass; master caches quota |
+| T53 | S13.3 | fake whois logs args: dns.lu then google.com with one pc -> google.com without `-h whois.dns.lu`, pc unchanged | CI `tests/ci_lookup.py` | pass; master leaks the server |
+| T54 | S13.4 | fake whois prints answer then hangs; timeout 1 s + parse_partial_response -> parsed; without -> WhoisCommandTimeoutError | CI `tests/ci_lookup.py` | pass; master WhoisCommandFailedError |
+| T55 | S13 | offline whois parse of all testdata domains, master vs branch | local diff | identical |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field
