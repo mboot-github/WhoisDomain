@@ -13,6 +13,22 @@ from .exceptions import UnknownDateFormatError
 log = logging.getLogger(__name__)
 
 
+def _toNaiveUtc(d: dt.datetime) -> dt.datetime:
+    """
+    Return the date as naive UTC.
+
+    A date with an offset is converted to UTC; a date without one is taken as UTC already.
+    Never use the local zone of the host (astimezone() without argument): the result would depend on TZ.
+
+    Returns:
+        the same moment as a naive datetime in UTC
+
+    """
+    if d.tzinfo is None:
+        return d
+    return d.astimezone(dt.UTC).replace(tzinfo=None)
+
+
 # http://docs.python.org/library/datetime.html#strftime-strptime-behavior
 _DATE_FORMATS = [
     "%d-%b-%Y",  # 02-jan-2000
@@ -126,25 +142,16 @@ def str_to_date(
     # 07 january 2020 at 23:38:30.772
     # %d %B %Y at %H:%M %S.%f
     if tld and tld in _CUSTOM_DATE_FORMATS:
-        return (
-            dt.datetime.strptime(
-                text,
-                _CUSTOM_DATE_FORMATS[tld],
-            )
-            .astimezone()
-            .replace(tzinfo=None)
-        )
+        # naive on purpose: _toNaiveUtc handles both (formats with and without %z)
+        return _toNaiveUtc(dt.datetime.strptime(text, _CUSTOM_DATE_FORMATS[tld]))  # ruff: ignore[call-datetime-strptime-without-zone]
 
     for f in _DATE_FORMATS:
         try:
-            z = dt.datetime.strptime(text, f).astimezone().replace(tzinfo=None)
-            if z.tzinfo is None:
-                z = z.replace(tzinfo=dt.UTC)
+            z = dt.datetime.strptime(text, f)  # ruff: ignore[call-datetime-strptime-without-zone]
         except ValueError as v:
             _ = v
         else:
-            # CLAUDE FIX
-            return z.astimezone(dt.UTC).replace(tzinfo=None)
+            return _toNaiveUtc(z)
 
     msg = f"Unknown date format: '{text}'"
     raise UnknownDateFormatError(msg)

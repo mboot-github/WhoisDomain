@@ -77,6 +77,16 @@ The whois (cli) path is out of scope unless stated.
 - S9.3 `-I` / `--IgnoreReturncode` sets `ignore_returncode`: a whois exit code other than 0/1 is not an error
   (was accepted but had no effect). Only visible in non-simplistic mode (test2.py); `whoisdomain` is simplistic.
 
+## S11 Whois parsing and input (review fixes R1-R3, 2026-12-18)
+- S11.1 Privacy placeholders (IgnoreStrings) are matched only in the value of a whois line (after the first ":"),
+  case-sensitive, and a word at the start/end of a placeholder must be a whole word (".", "-" count as part
+  of a name). `hidden-valley.com`, `ns1.hidden.net` are kept; `Registrant Organization: hidden` is dropped.
+- S11.2 Dates are naive UTC, independent of the host time zone: a date with an offset is converted with
+  `astimezone(UTC)`, a date without one is taken as UTC as-is.
+- S11.3 Every domain (rdap and whois) must consist of labels `[a-z0-9_]` with inner `-`, max 63 characters,
+  no empty label, no hyphen at start or end (RFC 952/1123; IANA TLDs and xn-- labels comply); otherwise
+  `WhoisInvalidDomainError`. A domain can no longer reach the whois cli as an option (`-hevil.com`).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.
