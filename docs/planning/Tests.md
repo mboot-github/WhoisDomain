@@ -1,0 +1,25 @@
+# Tests
+
+Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
+
+| Id | Spec | What | How | Status |
+|----|------|------|-----|--------|
+| T1 | S1.1, S1.2 | package installs and imports on 3.11-3.14 | CI smoke test (`getVersion()`) | pass (run 50284831167) |
+| T2 | S1.3 | Home Assistant call path unaffected | `whoisOnly=True` never creates WhoisRdap (code read, `q2()`) | verified |
+| T3 | S2.1, S2.2 | ruff clean with pinned version | CI lint job; local `ruff check whoisdomain/` | pass |
+| T4 | — | type check | `mypy --strict whoisdomain/` (needs types-redis) | pass, local only |
+| T5 | S2.3, S4.1, S4.3 | live lookup google.com: registrar name + IANA id | CI `tests/ci_live_lookup.py` on 3.14 | pass |
+| T6 | S2.4, S4.2, S4.3 | registrar from raw: fn, org, structured org, JSContact, nested, missing, malformed | CI `tests/ci_rdap_registrar.py` (8 cases) | pass |
+| T7 | S2.4, S5.1-S5.3 | country: cc while redacted, registrar separate, name only, JSContact code/name, unknown, no entity | CI `tests/ci_rdap_registrar.py` (7 cases) | pass |
+| T8 | S5.2, S5.4 | `countryToCode`: alpha-2/3, names, accents, aliases, junk | CI `tests/ci_rdap_registrar.py` (17 cases) | pass |
+| T9 | S3.1 | rdap TLS failure returns None with rdapOnly, falls back to whois otherwise | local behind TLS-inspecting proxy, no truststore | pass, manual |
+| T10 | S3.2 | one `new_client()` for several queries | local, counting wrapper on `DNSClient.new_client` | pass, manual |
+| T11 | S3.3 | useTruststore works behind proxy | local query + CLI `--useTruststore -d google.com` | pass, manual |
+| T12 | S3.4 | repr shows message | local, SSL failure and 429 visible in log | pass, manual |
+| T13 | — | whois parsing unchanged | offline `TEST_WHOIS_PYTHON=testdata test2.py --whoisOnly -d <dom>`, diff vs master | identical, manual |
+| T14 | S4.2, S5.1-S5.3 | live survey registrar/country over ~40 domains | `tmp/rdap-registrar/*.py` (not committed) | done 2026-12-18 |
+| T15 | S5.4 | generator is stable | `bin/make_country_codes.py \| diff - whoisdomain/strings/countryCodes.py` | pass |
+
+## Not covered yet
+- T9-T13 are manual; could become CI with mocked HTTP (no network).
+- No test for thread-safety of the client cache (S3.2).
