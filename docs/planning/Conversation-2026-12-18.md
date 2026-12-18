@@ -45,6 +45,9 @@
     (both pass); removed Makefile.pypi, Dockerfile-test, bin/testTestPyPiUpload.sh, bin/OLD/upload_*,
     testdocker / testdockerTestdata (used images make never built) and dockerPush. bin/test.sh found
     stale (45/48 diffs, does rdap): not added to CI.
+18. #80, #81 (squash), #82 merged, master CI green. Branch `makefile-toplevel`: make check/format/mypy
+    use pinned ruff 0.17.8 / mypy 2.5.0 in venv, scope whoisdomain/ only (as CI), Makefile.inc picks
+    lowest python3 >= 3.11 (line from analizer/Makefile); t2 target and rl-secure cleanup removed.
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).

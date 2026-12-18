@@ -22,6 +22,9 @@
       DOCKERHUB_USERNAME / DOCKERHUB_TOKEN, push branch, PR, merge before next tag
 - [x] Makefile cleanup (branch `makefile-cleanup`, stacked on `analyzer-fixes`): mypy + ruff format in CI,
       Makefile.pypi / Dockerfile-test / testpypi scripts / dockerPush removed
+- [x] Top-level Makefile (branch `makefile-toplevel`): pinned ruff/mypy, whoisdomain/ only, python >= 3.11 pick,
+      t2 target and rl-secure cleanup removed
+- [ ] `make build` runs stale bin/test.sh and live testLocalWhl.sh (decide after parser regression fix)
 - [ ] CI parser regression: regenerate testdata/*/output with `--whoisOnly`, make bin/test.sh fail on diff, add to CI
 - [ ] bin/build.sh does `git add .` + commit + tag + push: commits any loose file in the repo root
 

@@ -14,6 +14,8 @@ The whois (cli) path is out of scope unless stated.
 - S2.3 One live lookup (google.com, rdap) on Python 3.14 only, 3 tries, 10 s apart.
 - S2.4 Offline rdap parsing test on all Python versions (no network).
 - S2.5 Lint job also runs `ruff format --check` and `mypy==2.5.0 --strict` on whoisdomain/ (Python 3.11).
+- S2.6 Local `make check` / `format` / `mypy` use the same scope (whoisdomain/) and pinned versions
+  (`RUFF_VERSION`, `MYPY_VERSION` in Makefile.inc) in a venv with the lowest installed python3 >= 3.11.
 
 ## S3 rdap client
 - S3.1 Any failure while creating the rdap client or querying (network, TLS, rate limit) returns
