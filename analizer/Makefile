@@ -22,8 +22,7 @@ PY_FILES := *.py
 
 MYPY_INSTALL := \
 	types-requests \
-	types-python-dateutil \
-	types-beautifulsoup4
+	types-python-dateutil
 
 COMMON_VENV := rm -rf $(VENV); \
 	$(MIN_PYTHON_VERSION) -m venv $(VENV); \

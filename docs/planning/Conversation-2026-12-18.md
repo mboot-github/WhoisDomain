@@ -27,15 +27,20 @@
 12. Branch `analyzer-fixes`: review fixes. While testing found that IANA changed its site layout (list
     columns, detail pages): the crawler could not build a db any more; parsing now by header name / label,
     old and new layout. Full rebuild tested in a scratch dir (TLS workaround only in the test wrapper).
-13. Analyzer branch pushed, CI green (run 50301218040). Makefiles reviewed: PyPI + GitHub release
+13. User found the IANA json export (data.iana.org/TLD/v1/tlds.json) and the txt list. Compared with the
+    scraped db: identical data (rdap urls keep their trailing `/`). Crawler rewritten to use the json
+    (one download instead of ~1600 pages), txt as cross-check; beautifulsoup4 dropped.
+14. Analyzer branch pushed, CI green (run 50301218040). Makefiles reviewed: PyPI + GitHub release
    already on tag; Docker push still manual (Docker Hub has only `:latest`, 2026-08-05; the
    `whoisdomain-VERSION` tag of make was a separate repo name, never pushed). Branch
    `ci-docker-release`: docker job (wait PyPI, smoke test, multi-arch push :TAG + :latest).
    Local docker build blocked by TLS proxy (alpine CDN), so untested locally.
-14. actionlint clean. Proxy workaround: BuildKit secret `cacert` (optional, not in image),
+15. actionlint clean. Proxy workaround: BuildKit secret `cacert` (optional, not in image),
     `CACERT=` in Makefile.docker. Local smoke test found bug: `-j` crashed on `updated_date`
     (datetime) -> `json.dumps(default=str)`. Published 2.20260806.3 image also fails behind proxy
     (rdap client outside try, fixed in #75). Smoke test would have blocked the release.
+16. Docker PR #80 rebased (Spec/Tests numbering clash with #78/#79), merged, master CI green.
+    analyzer-fixes rebased on master: analyzer Spec S8 -> S10, Tests T25-T32 -> T28-T35.
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).

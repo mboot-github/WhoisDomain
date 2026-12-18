@@ -11,8 +11,9 @@ run make
 - The database stores plain values and real NULL. A database made by an older version
   (values in quotes, NULL as the text 'NULL') is still read correctly; to rebuild: `rm IanaDb.sqlite; make IanaDb.sqlite`.
 - The IANA pages are cached for `CacheTime` (`.iana_cache/`, `.psl_cache/`; `make clean` removes them).
-- The crawler understands the old and the 2026 layout of the IANA root zone pages.
-  `RegistrationUrl` holds the IANA "Website" on the new pages.
+- TLD data comes from the IANA json export https://data.iana.org/TLD/v1/tlds.json (one download instead of
+  scraping every TLD page); the list of active TLDs is cross-checked with https://data.iana.org/TLD/tlds-alpha-by-domain.txt.
+  Only the whois server names are looked up in DNS, to see whether they exist.
 - Names are checked with the library itself (`whoisdomain.idnDomain`, IDNA2008), so suggestions are only
   printed for the punycode name: the library converts every unicode lookup to punycode.
 - Behind a TLS-inspecting proxy with a non RFC 5280 strict CA, Python >= 3.13 refuses the IANA certificate.

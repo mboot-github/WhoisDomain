@@ -35,7 +35,7 @@
 - [ ] Repo root has loose files (t1.py, test*.py, test.db, myapp.log, mypy.out, pylint.txt, tmp, vtmp, work)
 - [ ] mypy is not in CI
 - [ ] analyzer: `make` needs the TLS workaround behind the company proxy (requests uses certifi; Python >= 3.13 strict X.509)
-- [ ] analyzer: RegistrationUrl now holds the IANA "Website" (the 2026 pages no longer have "URL for registration services")
+- [x] analyzer: TLD data from the IANA json export instead of scraping ~1600 pages (registration_url is exact again)
 - [ ] analyzer: not in CI (ruff/mypy on analizer/ only run locally)
 - [ ] ZZ updates found by the fresh analyzer run (2026-12-18), new branch: `.jo` -> whois.nic.net.jo,
       `xn--mgbcpq6gpa1a` (البحرين) and `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan retired at IANA

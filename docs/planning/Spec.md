@@ -52,6 +52,7 @@ The whois (cli) path is out of scope unless stated.
 - S7.1 No duplicate ZZ keys (a later assignment silently replaced the earlier one).
 - S7.2 No keys that are not a real TLD form (the analyzer's vowel-stripped Indic keys).
 - S7.3 Servers match IANA: `.in` and Indian IDN TLDs use whois.nixiregistry.in.
+
 ## S8 Release automation (tag push `2.YYYYMMDD.N`)
 - S8.1 Workflow `create-release-from-tag.yml`: build sdist+wheel, PyPI (trusted publishing), GitHub release.
 - S8.2 Docker job after PyPI: waits until PyPI serves `whoisdomain==TAG` (max 10 min), builds `Dockerfile`.
@@ -71,8 +72,9 @@ The whois (cli) path is out of scope unless stated.
 - S10.2 Suggestions are only printed for the link (punycode) name; ZZ needs no unicode alias keys (S6.4).
 - S10.3 The database stores plain values and real NULL, always through sql parameters; old databases
   (quoted text, 'NULL' text) are still read correctly.
-- S10.4 The crawler reads the IANA list by column header name and works with the old and the 2026 layout;
-  only Active TLDs are kept, the others are deleted from the db.
+- S10.4 TLD data comes from the IANA json export https://data.iana.org/TLD/v1/tlds.json (specversion 1,
+  anything else stops the run); no HTML scraping. Only `active` TLDs are kept, the others are deleted from the db.
+  The active set is cross-checked against https://data.iana.org/TLD/tlds-alpha-by-domain.txt (warning on difference).
 - S10.5 HTTP: responses expire after `CacheTime`; HTTP errors are retried and then raise; no endless or silent failure.
 - S10.6 DNS: the configured resolver is used; NXDOMAIN / no answer is not retried.
 - S10.7 PSL `Level` is the number of labels (com = 1, co.uk = 2).
