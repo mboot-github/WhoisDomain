@@ -1,5 +1,6 @@
 import logging
-from typing import Any
+import threading
+from typing import Any, cast
 
 # import tld
 import whodap
@@ -10,21 +11,63 @@ from .data_response import DataResponse
 
 logger = logging.getLogger(__name__)
 
+# One DNSClient per trust mode, created on first use and reused:
+# new_client() downloads the IANA rdap bootstrap file, so do that once per process, not per query.
+_CLIENTS: dict[bool, whodap.DNSClient] = {}
+_CLIENTS_LOCK = threading.Lock()
+
+
+def _makeClient(*, useTruststore: bool) -> whodap.DNSClient:
+    if not useTruststore:
+        return cast("whodap.DNSClient", whodap.DNSClient.new_client())
+
+    # Verify with the OS trust store (truststore is a dependency of httpcore2, so it is always present).
+    # Needed behind TLS-inspecting proxies whose CA certificates fail the strict X.509 checks of Python >= 3.13.
+    import ssl  # ruff: ignore[import-outside-top-level]
+
+    import httpx2  # ruff: ignore[import-outside-top-level]
+    import truststore  # ruff: ignore[import-outside-top-level]
+
+    httpxClient = httpx2.Client(
+        verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),
+        follow_redirects=True,
+        timeout=10,
+    )
+    try:
+        client = cast("whodap.DNSClient", whodap.DNSClient.new_client(httpx_client=httpxClient))
+    except Exception:
+        httpxClient.close()
+        raise
+    return client
+
+
+def _getClient(*, useTruststore: bool) -> whodap.DNSClient:
+    with _CLIENTS_LOCK:
+        client = _CLIENTS.get(useTruststore)
+        if client is None:
+            # on failure nothing is cached, so the next query tries again
+            client = _makeClient(useTruststore=useTruststore)
+            _CLIENTS[useTruststore] = client
+        return client
+
 
 class WhoisRdap:
-    def __init__(self) -> None:
-        self.dnsc = whodap.DNSClient.new_client()  # make sure we cache the primary looup for the tld rdap servers
+    def __init__(self, *, useTruststore: bool = False) -> None:
+        self.useTruststore = useTruststore
 
     @classmethod
     def fld(cls, domain: str) -> str | None:
         return str(domain).split(".")[-1]
 
     def do_one_domain(self, domain: str) -> DataResponse:
+        # any failure, including setting up the client (network, TLS), returns status False
+        # so the caller can fall back to whois
         try:
+            dnsc = _getClient(useTruststore=self.useTruststore)
             a = str(domain).split(".")
             dom = ".".join(a[:-1])
             xtld = a[-1]
-            resp = self.dnsc.lookup(dom, xtld)
+            resp = dnsc.lookup(dom, xtld)
             return DataResponse(status=True, data=resp.to_whois_dict())
         except NotImplementedError as e:
             msg = f"Exception: {e}"

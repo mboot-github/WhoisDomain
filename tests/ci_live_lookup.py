@@ -15,7 +15,7 @@ def main() -> int:
     for attempt in range(1, TRIES + 1):
         try:
             d = whoisdomain.query(DOMAIN, timeout=30)
-        except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
+        except Exception as e:
             print(f"attempt {attempt}: {type(e).__name__}: {e}")
         else:
             if d and d.name == DOMAIN and d.expiration_date and d.registrar:

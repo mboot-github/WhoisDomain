@@ -86,6 +86,10 @@ class ParameterContext:
     # if set to true we only consult whois
     whoisOnly: bool = False
 
+    # if set to true rdap (https) verifies certificates with the OS trust store (truststore)
+    #   instead of the strict default; use behind TLS-inspecting proxies whose CA fails Python >= 3.13 checks
+    useTruststore: bool = False
+
     def to_json(self) -> str:
         return json.dumps(asdict(self))
 

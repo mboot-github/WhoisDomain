@@ -203,7 +203,7 @@ def q2(
     )
 
     if pc.whoisOnly is False:
-        wr = WhoisRdap()
+        wr = WhoisRdap(useTruststore=pc.useTruststore)
         dd = wr.do_one_domain(domain)
         if dd.status:
             with_rdap_whois = True
@@ -279,6 +279,7 @@ def query(
     #    noIgnoreWww: bool = False,
     #    rdapOnly: bool = false,
     #    whoisOnly: bool = false,
+    #    useTruststore: bool = False,
 ) -> Domain | None:
     assert isinstance(domain, str), Exception("`domain` - must be <str>")
     _ = verbose  # ha_ck
