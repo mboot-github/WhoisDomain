@@ -53,3 +53,10 @@ jobs:
 
       - name: Smoke test
         run: python -c "import whoisdomain; print(whoisdomain.getVersion())"
+
+      # one live lookup of a stable domain; only on the newest Python to keep requests low
+      - name: Live lookup (google.com)
+        if: matrix.python-version == '3.14'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq whois >/dev/null
+          python tests/ci_live_lookup.py
