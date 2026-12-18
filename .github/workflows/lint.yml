@@ -69,6 +69,9 @@ jobs:
       - name: Command line options
         run: python tests/ci_cli.py
 
+      - name: Offline parsing (privacy filter, date offsets, domain validation)
+        run: python tests/ci_parse.py
+
       # one live lookup of a stable domain; only on the newest Python to keep requests low
       - name: Live lookup (google.com)
         if: matrix.python-version == '3.14'

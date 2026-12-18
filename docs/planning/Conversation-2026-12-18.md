@@ -60,6 +60,10 @@
 22. #86 merged. Branch `work-version`: work/version untracked, version.py single source (build.sh,
     testLocalWhl.sh, Makefile.docker via PKG_VERSION); build.sh writes version.py in ruff format.
     Repo-wide review started (library code; hygiene/packaging/docs).
+23. Repo review (2 agents): 18 findings R1-R18 in Plan.md. User: fix privacy filter, date offset; asked if
+    a leading "-" is permitted: no (RFC 952/1123, IDNA2008; IANA TLDs letters or xn--). Branch
+    `review-fixes` (on work-version): S11.1-S11.3, tests/ci_parse.py in CI. Found: on non-UTC hosts master
+    shifts offset dates (incl. google.com) by the host offset.
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).

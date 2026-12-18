@@ -10,6 +10,7 @@ Used for every lookup (rdap and whois) and for the tld table, so one name always
 """
 
 import logging
+import re
 import unicodedata
 
 import idna
@@ -65,10 +66,29 @@ def labelToAscii(label: str) -> str:
         raise WhoisInvalidDomainError(msg) from e
 
 
+# letters, digits, hyphen (LDH, RFC 952/1123) plus "_" (service labels like _dmarc); no hyphen at start or end
+_MAX_LABEL_LENGTH = 63  # DNS limit
+_ASCII_LABEL = re.compile(r"[a-z0-9_](?:[a-z0-9_-]*[a-z0-9_])?")
+
+
+def checkAsciiDomain(domain: str) -> None:
+    # a domain goes to the whois cli as a command line argument: a label starting with "-" would be read as an
+    # option ("-hevil.com" = "-h evil.com"); also reject empty labels, spaces, "/", ":" and other characters
+    # that no TLD or registrable domain can contain
+    if not domain:
+        msg = "empty domain"
+        raise WhoisInvalidDomainError(msg)
+    for label in domain.split("."):
+        if len(label) > _MAX_LABEL_LENGTH or not _ASCII_LABEL.fullmatch(label):
+            msg = f"invalid domain {domain!r}: label {label!r} is not a valid hostname label"
+            raise WhoisInvalidDomainError(msg)
+
+
 def domainToAscii(domain: str) -> str:
     # the cleaned ASCII (punycode) form of a domain name;
-    # raises WhoisInvalidDomainError when a label cannot be converted under IDNA2008
+    # raises WhoisInvalidDomainError when a label cannot be converted under IDNA2008 or is not a valid label
     d = cleanDomainString(domain)
-    if d.isascii():
-        return d
-    return ".".join(labelToAscii(label) if label else label for label in d.split("."))
+    if not d.isascii():
+        d = ".".join(labelToAscii(label) if label else label for label in d.split("."))
+    checkAsciiDomain(d)
+    return d
