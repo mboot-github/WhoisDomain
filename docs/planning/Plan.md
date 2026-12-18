@@ -17,6 +17,11 @@
 - [ ] After release: check CI artifacts / release count (global rule: warn if > 2 releases and artifacts > 14 days)
 - [ ] Optional: tell Home Assistant whois integration maintainers about 2.20261218.1 (they pin 2.20260806.3)
 
+- [ ] Branch `ci-docker-release`: docker publish job in tag workflow (S8). User: add secrets
+      DOCKERHUB_USERNAME / DOCKERHUB_TOKEN, push branch, PR, merge before next tag
+- [ ] Candidates to move from Makefiles to CI: mypy --strict job; `ruff format --check`;
+      drop Makefile.pypi testpypi flow (obsolete with trusted publishing); Dockerfile-test unused
+
 ## Open questions / follow-ups
 - [ ] whois `registrant_country` to ISO codes: decided NOT now (2026-12-18)
 - [ ] `.fi` / `.br` / `.is`: rdap has no registrar entity; whois has it for .fi. Whois fallback when

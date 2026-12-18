@@ -52,3 +52,15 @@ The whois (cli) path is out of scope unless stated.
 - S7.1 No duplicate ZZ keys (a later assignment silently replaced the earlier one).
 - S7.2 No keys that are not a real TLD form (the analyzer's vowel-stripped Indic keys).
 - S7.3 Servers match IANA: `.in` and Indian IDN TLDs use whois.nixiregistry.in.
+## S8 Release automation (tag push `2.YYYYMMDD.N`)
+- S8.1 Workflow `create-release-from-tag.yml`: build sdist+wheel, PyPI (trusted publishing), GitHub release.
+- S8.2 Docker job after PyPI: waits until PyPI serves `whoisdomain==TAG` (max 10 min), builds `Dockerfile`.
+- S8.3 Smoke test before push: `-V` equals tag, `-d google.com -j` has `.name`.
+- S8.4 Push multi-arch (amd64, arm64) `mbootgithub/whoisdomain:TAG` and `:latest`.
+- S8.5 Needs repo secrets `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN` (Docker Hub access token, read/write).
+- S8.6 Makefile `dockerPush` / `pypi` stay as manual fallback only.
+- S8.7 Dockerfile: optional BuildKit secret `cacert` (CA bundle) mounted only for apk/pip step, not
+  stored in image. Local: `make -f Makefile.docker docker_build CACERT=/etc/ssl/certs/ca-certificates.crt`.
+
+## S9 CLI json output
+- S9.1 `-j` serializes all datetime fields (incl. `updated_date`) as `str()`; was TypeError on master.

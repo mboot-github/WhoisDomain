@@ -19,6 +19,15 @@
    `registrar_country`, generated name table. User bumped version to 2.20261218.1 and started README entry.
 7. All three PRs merged. Whois country codes: not now.
 8. Created docs/planning on branch `docs-planning`.
+9. Analyzer branch pushed, CI green (run 50301218040). Makefiles reviewed: PyPI + GitHub release
+   already on tag; Docker push still manual (Docker Hub has only `:latest`, 2026-08-05; the
+   `whoisdomain-VERSION` tag of make was a separate repo name, never pushed). Branch
+   `ci-docker-release`: docker job (wait PyPI, smoke test, multi-arch push :TAG + :latest).
+   Local docker build blocked by TLS proxy (alpine CDN), so untested locally.
+10. actionlint clean. Proxy workaround: BuildKit secret `cacert` (optional, not in image),
+    `CACERT=` in Makefile.docker. Local smoke test found bug: `-j` crashed on `updated_date`
+    (datetime) -> `json.dumps(default=str)`. Published 2.20260806.3 image also fails behind proxy
+    (rdap client outside try, fixed in #75). Smoke test would have blocked the release.
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).
