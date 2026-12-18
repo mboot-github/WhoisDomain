@@ -12,7 +12,8 @@
 
 ## Next
 - [x] branch zz-cleanup: duplicates + mangled keys removed, .in servers fixed (2026-12-18)
-- [ ] analyzer review fixes: oneTld `\w` stripping, quoted/'NULL' db values, cache expiry, retry loop, resolver, vtmp/ in git, Makefile
+- [x] branch analyzer-fixes: IDN names, real NULL in db, sql parameters, cache expiry, retry/status, resolver,
+      IANA 2026 site layout, PSL level, types, Makefile, vtmp/ untracked (2026-12-18)
 - [ ] Release: push tag `2.20261218.1` on master -> PyPI + GitHub release workflow
 - [ ] After release: check CI artifacts / release count (global rule: warn if > 2 releases and artifacts > 14 days)
 - [ ] Optional: tell Home Assistant whois integration maintainers about 2.20261218.1 (they pin 2.20260806.3)
@@ -33,3 +34,8 @@
 - [ ] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS)
 - [ ] Repo root has loose files (t1.py, test*.py, test.db, myapp.log, mypy.out, pylint.txt, tmp, vtmp, work)
 - [ ] mypy is not in CI
+- [ ] analyzer: `make` needs the TLS workaround behind the company proxy (requests uses certifi; Python >= 3.13 strict X.509)
+- [x] analyzer: TLD data from the IANA json export instead of scraping ~1600 pages (registration_url is exact again)
+- [ ] analyzer: not in CI (ruff/mypy on analizer/ only run locally)
+- [ ] ZZ updates found by the fresh analyzer run (2026-12-18), new branch: `.jo` -> whois.nic.net.jo,
+      `xn--mgbcpq6gpa1a` (البحرين) and `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan retired at IANA

@@ -2,24 +2,25 @@
 
 # should run after a valid database is created with analizeIanaTld.py
 
+import pathlib
 import sys
 from typing import (
     Any,
 )
 
-import idna as idna2
-
 from ianaDatabase import IanaDatabase
 from oneTld import OneTld
 
-# the next 2 belong together
-sys.path.append("..")
+# the next 2 belong together: use the library from the parent directory
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from whoisdomain.exceptions import WhoisInvalidDomainError
+from whoisdomain.idnDomain import domainToAscii
 from whoisdomain.tldDb import tld_regexpr
 
 
-def extract_server_hints(aDict: dict[str, Any]) -> dict[str, Any]:
+def extract_server_hints(aDict: dict[str, Any]) -> dict[str, list[str]]:
     # key will be the whois server, data will be the list of tld's using this server
-    servers: dict[str, Any] = {}
+    servers: dict[str, list[str]] = {}
     k = "_server"
 
     for key, value in aDict.items():
@@ -40,8 +41,8 @@ def look_for_missing_in_iana_web(allTld: list[str], tld: str):
         return
 
     try:
-        tld2 = idna2.encode(tld).decode() or tld
-    except Exception as e:
+        tld2 = domainToAscii(tld)  # same conversion as the library uses for lookups
+    except WhoisInvalidDomainError as e:
         print(f"{tld} {e} ", file=sys.stderr)
         tld2 = tld
 
@@ -60,17 +61,9 @@ def xMain() -> None:
     iad.connectDb(dbFileName)
     _, cur = iad.getAllDataTld()
 
-    forest: dict[str, Any] = {}
     for row in cur:
         ot = OneTld(tld_regexpr.ZZ, verbose=verbose)
         ot.processRow(row, allTld, server_hints)
-        tld = ot.tld
-        forest[tld] = ot
-
-    if 0:
-        for tld, data in forest.items():
-            if data.rdap_info != "NULL":
-                print("RDAP", tld, data.rdap_info)
 
     allTld = sorted(allTld)
     for tld in tld_regexpr.ZZ:

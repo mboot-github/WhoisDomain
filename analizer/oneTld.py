@@ -1,14 +1,13 @@
-import re
+import pathlib
 import sys
 from typing import (
     Any,
 )
 
-import idna as idna2
-
-# the next 2 belong together
-sys.path.append("..")
-from whoisdomain.idnDomain import removeBidiControls
+# the next 2 belong together: use the library from the parent directory
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from whoisdomain.exceptions import WhoisInvalidDomainError
+from whoisdomain.idnDomain import domainToAscii, removeBidiControls
 
 MM = {
     "com": [
@@ -40,20 +39,19 @@ class OneTld:
     allKnownTldDict: dict[str, Any] = {}
 
     row: Any = None
-    allTld: dict[str, Any] = {}
-    server_hints: list[str] = []
+    allTld: list[str]
+    server_hints: dict[str, list[str]]
 
-    tld = None
-    tld2 = None
-    tld3 = None
-    tld4 = None
+    tld: str = ""  # iana link name: ascii / punycode (xn--...)
+    tld2: str = ""  # iana display name without dot and bidi controls (unicode for IDN)
+    tld3: str = ""  # tld2 converted to punycode with the library (IDNA2008); must equal tld
 
     manager: str = ""
     whois_hint: str = ""
     resolved_whois_servers: str = ""
     registration_url: str = ""
     rdap_info: str = ""
-    thisTld: dict[str, Any] = {}
+    thisTld: dict[str, Any]
 
     def __init__(
         self,
@@ -62,6 +60,9 @@ class OneTld:
     ):
         self.verbose = verbose
         self.allKnownTldDict = allKnownTldDict
+        self.allTld = []
+        self.server_hints = {}
+        self.thisTld = {}
 
     def _normalizeRow(self) -> None:
         # print("row:", self.row, file=sys.stderr)
@@ -75,9 +76,10 @@ class OneTld:
         # 6: RDap
         # 7: whois resolved
         self.tld = self.row[0]
-        self.tld2 = "".join(map(lambda s: s and re.sub(r"[^\w\s]", "", s), self.row[1]))  # noqa: C417
-        self.tld3 = removeBidiControls(self.row[1]).replace(".", "")  # same bidi cleanup as the library
-        self.tld4 = self.tld3
+        # keep combining marks (vowel signs, viramas): stripping them gave wrong names like "भरत" for "भारत"
+        # the dot can be on either side (rtl names on the 2026 iana pages have it at the end)
+        self.tld2 = removeBidiControls(self.row[1]).strip(" .")
+        self.tld3 = self.tld2
 
         self.manager = self.row[3]
         self.registration_url = self.row[4]
@@ -119,10 +121,10 @@ class OneTld:
         return True
 
     def _doUnknownTld(self):
-        if not self.whois_hint or self.whois_hint == "NULL":  # no whois server defined
+        if not self.whois_hint:  # no whois server defined
             print(f'# ZZ["{self.tld}"] = ' + '{"_privateRegistry": True} # no whois server found in iana')
         else:
-            print(f"# unknown tld {self.tld}, {self.tld2}, {self.tld3}, {self.tld4}, {self.whois_hint},")
+            print(f"# unknown tld {self.tld}, {self.tld2}, {self.tld3}, {self.whois_hint},")
 
     def _getServerHint(self):
         k = "_server"
@@ -139,16 +141,16 @@ class OneTld:
         ):
             return True
 
-        return "whois.donuts.co" in self.resolved_whois_servers and self._doCentralNic(serverHint, self.thisTld)
+        return "whois.donuts.co" in self.resolved_whois_servers and self._doDonuts(serverHint, self.thisTld)
 
     def _doUtf8Preparations(self):
+        # the display name must convert to the link name, as the library converts every lookup (IDNA2008)
         try:
-            self.tld3 = idna2.encode(self.tld3).decode() or self.tld3
-        except Exception as e:
-            print(f"## {self.tld} {self.tld2} {self.tld3} {e}")
+            self.tld3 = domainToAscii(self.tld2)
+        except WhoisInvalidDomainError as e:
+            print(f"## {self.tld} {self.tld2} {e}")
             return None
 
-        self.tld4 = self.tld4.encode("idna").decode()
         if self.tld != self.tld3:
             print(f"#SKIP {self.tld} {self.tld2} {self.tld3}")
             return True
@@ -156,24 +158,18 @@ class OneTld:
         return False
 
     def _skipKnowTld(self):
+        # lookups are always punycode, so only the link name (tld) matters; unicode alias keys are not needed
         z = self.allKnownTldDict.get(self.tld, {}).get("_privateRegistry")
         if z is not None:
             return False
 
-        if self.tld2 == self.tld and self.tld in self.allKnownTldDict:
-            return True
-
-        return self.tld2 in self.allKnownTldDict and self.tld in self.allKnownTldDict
+        return self.tld in self.allKnownTldDict
 
     def _doNoManagerTld(self):
-        if self.manager == "NULL":
+        if not self.manager:
             print(f"no manager for tld: {self.tld}")
             if self.tld not in self.allKnownTldDict:
                 print(f'# ZZ["{self.tld}"] = ' + '{"_privateRegistry": True} # no manager')
-
-            if self.tld2 != self.tld:
-                if self.tld2 not in self.allKnownTldDict:
-                    print(f'# ZZ["{self.tld2}"] = ' + '{"_privateRegistry": True} # no manager')
 
             return True
 
@@ -185,51 +181,51 @@ class OneTld:
                 if n in self.resolved_whois_servers:
                     if self.tld not in self.allKnownTldDict:
                         print(f'ZZ["{self.tld}"] = ' + '{"_server": "' + n + '", "extend": "' + key + '"}')
-                    if self.tld2 != self.tld:
-                        if self.tld2 not in self.allKnownTldDict:
-                            print(f'ZZ["{self.tld2}"] = ' + '{"_server": "' + n + '", "extend": "' + key + '"}')
                     return True
         return False
 
     def _doNoWhois(self):
-        if self.registration_url == "NULL" and self.whois_hint == "NULL":
+        if not self.registration_url and not self.whois_hint:
             print(f"{self.tld} has no whois and no reg server", file=sys.stderr)
             return True
 
-        if self.whois_hint == "NULL":
+        if not self.whois_hint:
             if self.tld not in self.allKnownTldDict:
                 print(f'# ZZ["{self.tld}"] = ' + '{"_privateRegistry": True} # noWhois ')
 
-        return self.whois_hint == "NULL"
+        return not self.whois_hint
 
     def _do_cleanup_whois_info(self):
-        def xx(zz):
-            if zz not in self.allKnownTldDict:
-                x = '{"_server": "' + self.whois_hint + f'", "extend": {self.server_hints[self.whois_hint][0]}' + '"}'
-                y = f"# {self.whois_hint} {self.server_hints[self.whois_hint]}"
-                print(f'ZZ["{zz}"] = ', x, y)
-
-        self.whois_hint = self.whois_hint.replace("'", "")
+        # a tld whose iana whois server is already used by other ZZ entries: suggest extending the first of them
         if self.whois_hint in self.server_hints:
-            xx(self.tld)
-            if self.tld2 != self.tld:
-                xx(self.tld2)
+            if self.tld not in self.allKnownTldDict:
+                users = self.server_hints[self.whois_hint]
+                x = f'{{"_server": "{self.whois_hint}", "extend": "{users[0]}"}}'
+                print(f'ZZ["{self.tld}"] = {x}  # {self.whois_hint} {users}')
             return True
         return False
+
+    @staticmethod
+    def _fromDb(value: Any) -> str:
+        # NULL -> ""; also reads databases made before the ianaDatabase fix,
+        # where every text was stored with surrounding quotes and NULL as the text 'NULL'
+        if value is None:
+            return ""
+        s = str(value)
+        if len(s) > 1 and s[0] == "'" and s[-1] == "'":
+            s = s[1:-1]
+        return "" if s == "NULL" else s
 
     def processRow(
         self,
         row: Any,
-        allTld: dict[str, Any],
-        server_hints: list[str],
+        allTld: list[str],
+        server_hints: dict[str, list[str]],
     ):
         self.allTld = allTld
         self.server_hints = server_hints
 
-        self.row = list(row)  # from tuple to list and cleanup the strings
-        for index, data in enumerate(self.row):
-            data = data.replace("'", "")
-            self.row[index] = data
+        self.row = [self._fromDb(v) for v in row]
 
         # ---------------------------------
         self._normalizeRow()

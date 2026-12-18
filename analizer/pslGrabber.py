@@ -20,6 +20,7 @@ class PslGrabber:
         self.Session = requests_cache.CachedSession(
             self.cacheName,
             backend=self.cacheBackend,
+            expire_after=self.CacheTime,  # without it requests_cache keeps responses forever
         )
 
     def getUrl(self) -> str:
@@ -29,7 +30,9 @@ class PslGrabber:
         self,
         url: str,
     ) -> Any:
-        return self.Session.get(url)
+        response = self.Session.get(url, timeout=60)
+        response.raise_for_status()
+        return response
 
     def ColumnsPsl(self) -> list[str]:
         return [

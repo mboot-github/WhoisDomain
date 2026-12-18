@@ -31,6 +31,14 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T25 | S8.2-S8.4 | docker image built, smoke tested, pushed on tag | release workflow job `publish-docker-image`; check Docker Hub tags | open (needs secrets + first tag) |
 | T26 | S8.3, S8.7 | local docker build behind proxy with `cacert` secret; `-V` = version; company CA absent in image | manual, 2.20260806.3 from PyPI | pass |
 | T27 | S9.1 | `-d google.com -j` gives valid json with name, registrar, dates | docker image built from master + fix, behind proxy (whois fallback) | pass, manual |
+| T28 | S10.1, S10.2 | investigateTld on the existing db: the 15 mangled-key suggestions and the broken `"extend": in"` lines are gone | `make test` / compare `tmp/analyzer/before.out` with `after.out` | pass |
+| T29 | S10.3 | prepData round trip (quote in text, NULL, json list), delete with parameter, `_fromDb` on old values | `tmp/analyzer/check_db.py` | pass |
+| T30 | S10.3 | same analyzer output from an old-format db and a converted new-format db | `tmp/analyzer/check_db.py` + investigateTld on both | identical |
+| T31 | S10.5, S10.6 | HTML crawler (first version) on com, web, arpa, abarth, 2 Indian IDNs; 404 raises; NXDOMAIN without retry | `tmp/analyzer/check_crawler_live.py` | pass (superseded by T34) |
+| T32 | S10.4, S10.7 | full rebuild of the db from IANA + PSL, then investigateTld | analizeIanaTld.py in scratch dir (`tmp/analyzer/fresh-db.*`) | pass: 1435 TLD, 6953 PSL, no quoted values, level 1-4 |
+| T34 | S10.4 | json export == scraped HTML db: whois, manager, type, unicode name equal for all 1435; rdap differs only by trailing `/` (141) | compare script, session 2026-12-18 | pass |
+| T35 | S10.4 | full rebuild from json, then investigateTld: same findings as the HTML-scraped db | `tmp/analyzer/json-db.*` vs `fresh-db.*` | pass: same findings; ~2 min instead of ~15; rtl names without bidi marks; txt cross-check silent |
+| T33 | S10.8 | `ruff check` / `ruff format --check` / `mypy` on analizer/*.py | local venv | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
