@@ -104,13 +104,14 @@ class WhoisRdap:
 
     @classmethod
     def get_registrar(cls, data: dict[str, Any]) -> str:
+        # prefer the name; email/phone only as a last resort identifier
         ll = [
-            "registrar_email",
             "registrar_name",
+            "registrar_email",
             "registrar_phone",
         ]
         for k in ll:
-            if data[k]:
+            if data.get(k):
                 return str(data[k])
 
         return ""
