@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-18, after #96)
+# Handover (snapshot 2026-12-18, R14-R15 branch)
 
 ## State
-- master = 6ed8784 (#96 Docker Hub README), after #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 3609b56 (#98 docs), after #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -9,15 +9,16 @@
 - `whoisdomain/version.py` = 2.20261218.1. A next release needs a new version (bin/build.sh bumps to the date).
 - CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
-- Branch `docs-t56`: this snapshot. No code.
-- Remote leftovers the user may delete: branches work-version, review-fixes, readme-release-notes,
-  docker-pypi-retry, docs-handover, pkg-deps-fixes, review-r4-r7, dockerhub-readme (all on master).
+- Branch `ci-packaging`: R14 (CI concurrency, package job, release timeouts / twine / after PyPI / notes from README
+  section, pinned Docker base), R15 (classifiers, dead excludes), dependabot docker + analyzer (S8.12-S8.16).
+- Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
 
 ## Where work stopped
-- Docs PR docs-t56. Open: R9-R11, R14-R18 (Plan.md "Repo review").
+- ci-packaging ready for push + PR. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
 
 ## Next steps
-1. R14-R15 (CI concurrency, timeouts, twine check, pinned python:alpine, classifiers) as one PR.
+1. Merge ci-packaging. CI now runs on PRs (not on branch pushes): check the PR's run, incl. job `package`.
+   Next release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Optional: export `WhoisExceptionError` from the package.
 3. R14-R15 (CI/pyproject), R9-R11 (low), R16-R18 (cleanup: user decides per file).
 4. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
@@ -42,6 +43,7 @@
 - Workflows: `actionlint`.
 
 ## Gotchas
+- CI runs on pull_request and master pushes only: a pushed branch without PR has no CI run.
 - Release: right after PyPI publish some CDN nodes serve an old index; Dockerfile retries (#93).
   `gh run rerun` by the user did not always take: check `attempt` in `gh run view`.
 - Claude's gh is read-only, no GitHub SSH key: user pushes; PR via compare URL. Check remote head after push.

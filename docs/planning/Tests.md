@@ -61,6 +61,11 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T55 | S13 | offline whois parse of all testdata domains, master vs branch | local diff | identical |
 | T56 | S8.11 | run "Docker Hub description" by hand: job green, Docker Hub overview = README.md, links absolute, short description set | Actions -> Run workflow (user) | pass 2026-12-18: run 50387192526 green; Docker Hub short description set, overview 9352 bytes, GitHub links absolute |
 | T57 | S8.11 | `actionlint` on both workflows; README size check | local | pass |
+| T58 | S8.12 | release notes awk: 2.20261218.1 gives its 36-line section; unknown version -> fallback | local, same command | pass |
+| T59 | S8.13 | `docker build` with the pinned base (cacert secret), VERSION=2.20261218.1: `-V` ok, Python 3.14.11, whodap 0.2.1 | local | pass |
+| T60 | S8.14, S8.15 | build sdist + wheel: file lists identical to before (excludes removed); `twine check --strict` pass; wheel checks; classifiers in METADATA | local + CI job `package` | pass local |
+| T61 | S8.12-S8.16 | `actionlint` on all workflows | local | pass |
+| T62 | S8.12 | next release: GitHub release created after PyPI, notes = README section | real tag | open |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field

@@ -32,11 +32,14 @@
       R12 iq server, cf domain_name; tests/ci_package.py (S12, T47-T50)
 - [x] Branch review-r4-r7: R4 unknown dates -> None (strictDates), R5 cache, R6 pc copy, R7 partial answer;
       tests/ci_lookup.py (S13, T51-T55); README "next release" notes (merged as #95)
+- [x] Branch ci-packaging: R14 (concurrency, timeouts, twine check, release after PyPI, notes = README section,
+      pinned base image), R15 (classifiers, dead excludes), dependabot docker + analyzer (S8.12-S8.16, T58-T62)
 - [x] #96 README.md on Docker Hub, workflow dockerhub-description.yml, called by release (S8.11); T56 pass (manual run)
 
 ## Next
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve)
-- [ ] Repo review R9-R11 (low), R14-R15 (CI/pyproject), R16-R18 (user decides per file)
+- [ ] Repo review R9-R11 (low), R16-R17, R18 rest (bug_report template) (user decides per file)
+- [ ] Next release: rename README `## next release (not yet published)` to `## <version>` before tagging (S8.12); T62
 - [ ] Export `WhoisExceptionError` (base of all exceptions) from `whoisdomain`: not exported now
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
 - [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
@@ -88,10 +91,10 @@ Library (HA = Home Assistant path `query(domain, whoisOnly=True)`):
 Packaging / CI:
 - [x] R13 pyproject `whodap>=0.1.16` but code needs whodap >= 0.2.0 (httpx2; 0.1.x uses httpx) — verified on PyPI.
       redis not an optional extra. CI test job pre-installs tld/whodap, hiding missing declared deps.
-- [ ] R14 CI: no concurrency group (push + pull_request double runs); release jobs without timeout-minutes;
+- [x] R14 CI: no concurrency group (push + pull_request double runs); release jobs without timeout-minutes;
       GitHub release does not wait for PyPI; release notes = whole README; Dockerfile `python:alpine` unpinned;
       no `twine check`; lint installs unused dateutil/requests stubs
-- [ ] R15 pyproject: no Python 3.11-3.14 / Typing :: Typed classifiers; dead hatch excludes
+- [x] R15 pyproject: no Python 3.11-3.14 / Typing :: Typed classifiers; dead hatch excludes
 Repo hygiene (user decision):
 - [ ] R16 tracked junk: test.db, sqlitekvstore.py-xx, pylint.txt (ignored but tracked), Future.txt, bin/jj.sh,
       bin/test.py, bin/test_adjust.py, root test*.py / t*.py / testProc.py, TODO, CLAUDE_TODO,
@@ -99,4 +102,4 @@ Repo hygiene (user decision):
 - [ ] R17 docs: Features.md (Python >= 3.9, command `domainwhois`), whoisdomain-cli.md missing options and
       examples on non-existent tests/ok-domains.txt, usage() lacks several options, index.html old query()
       signature, Updates.md stops at v1, Authors.md broken link to Historical.txt, README "v2 will use whodap"
-- [ ] R18 GitHub: dependabot misses analizer/requirements.txt and docker; bug_report template is boilerplate
+- [ ] R18 GitHub: ~~dependabot misses analizer/requirements.txt and docker~~ (done with R14, S8.16); bug_report template is boilerplate

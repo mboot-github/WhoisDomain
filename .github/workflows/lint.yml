@@ -1,11 +1,16 @@
 name: "CI"
 on:
+  # branches are tested through their pull request; push only for master (after a merge)
   push:
-    branches: ["**"]
+    branches: [master]
   pull_request:
-    branches: ["**"]
+  workflow_dispatch:
 permissions:
   contents: read
+# a newer push to the same pull request / branch cancels the run still going; master runs are never cancelled
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 jobs:
   lint:
     name: Lint and type-check
@@ -23,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install ruff==0.17.8 mypy==2.5.0 tld redis types-redis types-requests types-python-dateutil python-dateutil whodap
+          pip install ruff==0.17.8 mypy==2.5.0 tld redis types-redis whodap
 
       - name: Run ruff lint
         run: ruff check whoisdomain/
@@ -33,6 +38,37 @@ jobs:
 
       - name: Run mypy (strict)
         run: mypy --strict --no-incremental whoisdomain/
+
+  # the same build as the release (S8): finds metadata / README problems before a tag is pushed
+  package:
+    name: Build and check package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+          python -m build
+          ls -l dist/
+
+      - name: Check package metadata (twine)
+        run: twine check --strict dist/*
+
+      - name: Check wheel contents
+        run: |
+          python -m zipfile -l dist/*.whl > wheel.txt
+          grep -q "whoisdomain/py.typed" wheel.txt
+          grep -q "whoisdomain/tldDb/tld_regexpr.py" wheel.txt
+          ! grep -E "^(tests|testdata|bin|analizer)/" wheel.txt
 
   test:
     name: Test on Python ${{ matrix.python-version }}

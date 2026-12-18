@@ -45,6 +45,9 @@ Pypi releases can be installed with:
 
   * `pip install whoisdomain`
 
+The release notes of a version are its section `## <version>` under Updates below
+(before tagging, rename `## next release (not yet published)` to the version).
+
 ---
 
 ## Features

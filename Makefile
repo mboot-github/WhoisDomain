@@ -3,8 +3,7 @@ include Makefile.inc
 # ==========================================================
 
 MYPY_INSTALL := \
-	types-requests \
-	types-python-dateutil redis
+	redis types-redis
 
 prep: clean format check mypy
 
