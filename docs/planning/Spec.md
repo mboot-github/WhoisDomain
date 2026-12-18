@@ -47,3 +47,8 @@ The whois (cli) path is out of scope unless stated.
 - S6.4 TLD detection works on the punycode form; unicode ZZ keys are also registered under punycode.
 - S6.5 rdap receives the cleaned punycode domain, with the same `www.` rule as the whois path.
 - S6.6 A domain that cannot be converted raises `WhoisInvalidDomainError` (with `simplistic`: Domain with `_exception`).
+
+## S7 TLD table (tld_regexpr.ZZ)
+- S7.1 No duplicate ZZ keys (a later assignment silently replaced the earlier one).
+- S7.2 No keys that are not a real TLD form (the analyzer's vowel-stripped Indic keys).
+- S7.3 Servers match IANA: `.in` and Indian IDN TLDs use whois.nixiregistry.in.
