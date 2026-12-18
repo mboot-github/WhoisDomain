@@ -72,6 +72,10 @@ The whois (cli) path is out of scope unless stated.
   (`PKG_VERSION` in Makefile.inc) read it; build.sh writes it in ruff-format style without `noqa`. `work/` is untracked.
 - S8.10 Dockerfile retries `pip install` up to 6 times, 30 s apart: right after a release some PyPI CDN nodes still
   serve an index without the new version, even when the wait step (S8.2) already saw it (2.20261218.1 failed so).
+- S8.11 After the image is pushed, the release calls `dockerhub-description.yml` (also `workflow_dispatch`):
+  README.md (max 25,000 bytes, checked first; relative links made absolute) and a short description go to the
+  Docker Hub page of mbootgithub/whoisdomain. Token: `DOCKERHUB_DESCRIPTION_TOKEN`, else `DOCKERHUB_TOKEN`
+  (Read, Write, Delete scope). A failure there does not affect the published image.
 
 ## S9 CLI
 - S9.1 `-j` serializes all datetime fields (incl. `updated_date`) as `str()`; was TypeError on master.

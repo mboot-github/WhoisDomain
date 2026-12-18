@@ -31,13 +31,13 @@
 - [x] #94 pkg-deps-fixes: R13 whodap>=0.2.0 + redis extra, CI installs declared deps only; R8 __all__;
       R12 iq server, cf domain_name; tests/ci_package.py (S12, T47-T50)
 - [x] Branch review-r4-r7: R4 unknown dates -> None (strictDates), R5 cache, R6 pc copy, R7 partial answer;
-      tests/ci_lookup.py (S13, T51-T55); README "next release" notes
+      tests/ci_lookup.py (S13, T51-T55); README "next release" notes (merged as #95)
+- [x] Branch dockerhub-readme: README.md on Docker Hub, workflow dockerhub-description.yml, called by release (S8.11)
 
 ## Next
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve)
-- [ ] Docker Hub: show README.md on the repository page (user, 2026-12-18): release job step
-      `peter-evans/dockerhub-description` (pinned sha); needs a Docker Hub token with Read, Write, Delete scope
-      (check DOCKERHUB_TOKEN scope or add a separate secret); Docker Hub limits the text to 25 kB, relative links break
+- [ ] T56: after merge of dockerhub-readme, user runs "Docker Hub description" by hand; if 401/403, add a token with
+      Read, Write, Delete scope as secret DOCKERHUB_DESCRIPTION_TOKEN
 - [ ] Repo review R9-R11 (low), R14-R15 (CI/pyproject), R16-R18 (user decides per file)
 - [ ] Export `WhoisExceptionError` (base of all exceptions) from `whoisdomain`: not exported now
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
@@ -68,7 +68,7 @@
 - [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR
 - [ ] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS)
 
-## Repo review 2026-12-18 (R-ids for reference; R1-R3 fixed in #89, S11; R8, R12, R13 #94, S12; R4-R7 branch review-r4-r7, S13)
+## Repo review 2026-12-18 (R-ids for reference; R1-R3 fixed in #89, S11; R8, R12, R13 #94, S12; R4-R7 #95, S13)
 Library (HA = Home Assistant path `query(domain, whoisOnly=True)`):
 - [x] R1 high, HA: IgnoreStrings ("hidden", "None") drop any whois line containing them, incl. `Domain Name:` /
       `Name Server:` (hidden-valley.com -> None). Match only the value, whole word. (whoisParser.py ~254)

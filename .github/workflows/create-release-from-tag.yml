@@ -151,3 +151,10 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:${{ env.VERSION }}
             ${{ env.IMAGE }}:latest
+
+  # README.md -> Docker Hub repository page; the image is already published, a failure here does not undo it
+  update-dockerhub-description:
+    name: Update Docker Hub description
+    needs: publish-docker-image
+    uses: ./.github/workflows/dockerhub-description.yml
+    secrets: inherit
