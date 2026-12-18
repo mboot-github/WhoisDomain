@@ -50,6 +50,10 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T44 | S11.1-S11.3 | offline whois parse of all testdata domains, master vs branch, TZ=UTC and America/New_York | local diff | UTC identical; NY: master off by 4-5 h on 8 domains, branch = UTC |
 | T45 | S11.3 | all ZZ keys and `_test` domains, testdata/DOMAINS.txt pass the validation | local script | 0 rejected |
 | T46 | S8.10 | local `docker build` (cacert secret): VERSION=2.20261218.1 builds, `-V` = 2.20261218.1; VERSION=9.9.9 fails after 6 tries, no sleep after the last | local | pass; real run on next tag |
+| T47 | S12.1 | clean venv, `pip install .` only: whodap >= 0.2.0 installed, all offline CI tests pass; `.[redis]` installs redis | CI `tests/ci_package.py` + local venv | pass local |
+| T48 | S12.2 | `from whoisdomain import *` and every `__all__` name exists, without redis | CI `tests/ci_package.py` | pass; master fails (RedisCache) |
+| T49 | S12.3 | no ZZ server with surrounding whitespace, no `domain_name` None | CI `tests/ci_package.py` | pass; master fails (iq, cf) |
+| T50 | S12.3 | synthetic Freenom-style .cf answer parses: name, name servers | CI `tests/ci_package.py` (offline) | pass; master returns None |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field
