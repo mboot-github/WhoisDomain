@@ -19,8 +19,14 @@
 - [x] #83 top-level Makefile: pinned ruff/mypy in venv, whoisdomain/ only, python >= 3.11 pick,
       t2 target and rl-secure cleanup removed
 - [x] Crosscheck Spec / Plan / code (2026-12-18): code matches Spec S1-S10; findings below
+- [x] #84 docs crosscheck; #85 tag == version.py check, --Version / --SupportedTld; #86 -I fix
+- [x] #87 work/version removed (version.py single source), review list R1-R18
+- [x] #89 R1-R3: privacy filter on values, dates UTC on any host, domain validation (#88 went into the
+      work-version branch after #87 was merged; redone as #89)
 
 ## Next
+- [ ] README entry for 2.20261218.1: add today's user-visible fixes (Docker image per release, -j json,
+      --Version / --SupportedTld / -I, privacy filter, UTC dates on non-UTC hosts, invalid domain error)
 - [ ] Release: tag `2.20261218.1` on master (= whoisdomain/version.py) -> PyPI, GitHub release, Docker Hub.
       Check T25: Docker Hub has `mbootgithub/whoisdomain:2.20261218.1` and `:latest`, arm64 + amd64
 - [ ] After release: check CI artifacts / release count (global rule: warn if > 2 releases and artifacts > 14 days;
@@ -52,7 +58,7 @@
 - [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR
 - [ ] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS)
 
-## Repo review 2026-12-18 (R-ids for reference; R1-R3 fixed on branch `review-fixes`, S11)
+## Repo review 2026-12-18 (R-ids for reference; R1-R3 fixed in #89, S11)
 Library (HA = Home Assistant path `query(domain, whoisOnly=True)`):
 - [x] R1 high, HA: IgnoreStrings ("hidden", "None") drop any whois line containing them, incl. `Domain Name:` /
       `Name Server:` (hidden-valley.com -> None). Match only the value, whole word. (whoisParser.py ~254)

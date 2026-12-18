@@ -1,49 +1,54 @@
-# Handover (snapshot 2026-12-18, after #83)
+# Handover (snapshot 2026-12-18, after #89)
 
 ## State
-- master = 5df5f2b "Makefile: same tools and scope as CI; safe python pick (#83)"; contains #74-#83. CI green.
-- Version in `whoisdomain/version.py` = 2.20261218.1, README has the entry. Not tagged yet (latest tag 2.20260806.3).
-- Branch `docs-crosscheck` (this snapshot): Plan.md, Handover.md, conversation log, docs/Docker.md. No code.
-- Repo secrets DOCKERHUB_USERNAME / DOCKERHUB_TOKEN added by the user (Claude cannot see them).
+- master = 8eff422 "Parsing: privacy filter on values only, dates UTC on any host, reject invalid domains (#89)";
+  contains #74-#89 (#88 merged into a side branch only; its content is #89). CI green.
+- Version `whoisdomain/version.py` = 2.20261218.1 (single source; work/version is gone). Not tagged
+  (latest tag 2.20260806.3). README has a 2.20261218.1 entry, but without today's later fixes.
+- Branch `docs-handover`: this snapshot (Plan.md, Handover.md, log). No code.
+- Repo secrets DOCKERHUB_USERNAME / DOCKERHUB_TOKEN added by the user (not visible to Claude).
+- Remote leftovers the user may delete: branches work-version, review-fixes (content is on master).
 
 ## Where work stopped
-- Crosscheck done, code matches Spec S1-S10. Docs committed on `docs-crosscheck`; user pushes, PR, merge.
+- R1-R3 of the repo review are fixed and merged. R4-R18 open (Plan.md "Repo review" section).
 
 ## Next steps
-1. Release when the user says so: tag `2.20261218.1` on master (`bin/build.sh` or `git tag -m ... 2.20261218.1`;
-   tag must equal version.py). Watch "Publish and Release": build, PyPI, GitHub release, Docker job.
-   Verify T25: Docker Hub tags `2.20261218.1` and `latest`, amd64 + arm64. If the Docker login fails: secrets.
-2. After the release: global CI rule (6 releases, 0 artifacts now) -> propose keeping newest 2 releases if asked.
-3. Branch `version-checks` (tag == version.py check, `--Version` / `--SupportedTld`): push, PR, merge.
-   Merged as #85, #86. Branch `work-version` (version.py single source + review list) then `review-fixes`
-   (R1-R3, stacked on work-version): push both, PR, merge in that order.
-4. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan), new branch.
-5. Parser regression test for CI (regenerate testdata outputs with `--whoisOnly`, fail on diff).
+1. README entry 2.20261218.1: add today's user-visible fixes (list in Plan.md "Next").
+2. Release when the user says so: tag `2.20261218.1` on master (must equal version.py; bin/build.sh on
+   another day would bump to that day's date). Watch "Publish and Release": tag check, build, PyPI,
+   GitHub release, Docker job. Verify T25: Docker Hub `2.20261218.1` + `latest`, amd64 + arm64.
+3. After the release: global CI rule (6 releases, 0 artifacts) -> propose keeping the newest 2 only if asked.
+4. Repo review R4-R8, R12 (library, medium), then R13-R15 (packaging/CI), R16-R18 (cleanup: user decides per file).
+5. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
+6. Parser regression in CI: regenerate testdata/*/output with `--whoisOnly`, bin/test.sh fail on diff.
 
 ## Open decisions (user)
 - Release timing; telling Home Assistant maintainers (they pin 2.20260806.3).
-- Loose files in repo root; whether `make build` keeps running bin/test.sh / testLocalWhl.sh.
+- Which loose/legacy files to delete (R16); keep GitHub Pages docs (R17)?
+- `make test` (live, 20+ min) stays out of CI (user, 2026-12-18).
 
 ## How to run / test
 - Local lint = CI lint: `make check`, `make format`, `make mypy` (venv, ruff 0.17.8, mypy 2.5.0, whoisdomain/ only).
-- CI offline tests: `python tests/ci_rdap_registrar.py`, `python tests/ci_idn.py`; live: `tests/ci_live_lookup.py`.
-- Offline whois parse of one domain: `TEST_WHOIS_PYTHON=testdata ./test2.py --whoisOnly -d google.com`.
-- Docker locally behind the company proxy:
-  `docker build --secret id=cacert,src=/etc/ssl/certs/ca-certificates.crt --build-arg VERSION=<v> -t x .`
-  (or `make -f Makefile.docker docker_build CACERT=...`; note Makefile.docker reads stale `work/version`).
-- Workflows: `actionlint` is installed locally.
+  The system ruff is 0.17.2 and reports different rules: use the venv / pinned version.
+- CI tests (offline unless noted), from the repo root with the package importable (`PYTHONPATH=.` or installed):
+  `tests/ci_rdap_registrar.py`, `tests/ci_idn.py`, `tests/ci_cli.py` (needs `whoisdomain` on PATH),
+  `tests/ci_parse.py`, live: `tests/ci_live_lookup.py`.
+- Offline whois parse: `TEST_WHOIS_PYTHON=testdata ./test2.py --whoisOnly -d google.com`.
+  Compare branches: run that for every testdata domain on master (git archive) and the branch, also with
+  `TZ=America/New_York`, and diff.
+- Docker behind the company proxy: `make -f Makefile.docker docker_build CACERT=/etc/ssl/certs/ca-certificates.crt`.
+- Workflows: `actionlint`.
 
 ## Gotchas
 - Claude's gh is read-only, no GitHub SSH key: user pushes; PR via compare URL. Check remote head after push.
 - `git fetch origin` (SSH) fails for Claude: `git fetch https://github.com/mboot-github/WhoisDomain.git master:refs/remotes/origin/master`.
-- User merges with squash: stacked branches must be moved with `git rebase --onto origin/master <old-base>`.
+- User squash-merges. Stacked PRs: merge the base PR only after the stacked one is merged into it, or
+  (simpler) give each PR master as base and rebase with `git rebase --onto origin/master <old-base>`.
 - docs/planning Spec/Tests numbers collide between parallel branches: renumber on rebase.
-- Company proxy CA lacks critical basicConstraints: Python >= 3.13 rejects it (rdap, pip in containers, alpine apk).
-  The library falls back to whois; `--useTruststore` for rdap on the host.
-- Published 2.20260806.3 has no rdap->whois fallback when client creation fails (fixed in #75).
-- Release Docker job installs whoisdomain==TAG from PyPI (waits up to 10 min), smoke test does one live lookup.
+- Company proxy CA lacks critical basicConstraints: Python >= 3.13 rejects it (rdap, pip in containers, apk).
+- Invalid domains now raise `WhoisInvalidDomainError` (base WhoisExceptionError) also for HA (simplistic=False).
 
 ## Files to read first
-- `docs/planning/Plan.md`, `Spec.md` (S8 release, S2 CI), `Tests.md` (T25 open)
+- `docs/planning/Plan.md` (Next, Repo review R4-R18), `Spec.md` (S8 release, S11 parsing), `Tests.md`
 - `.github/workflows/create-release-from-tag.yml`, `.github/workflows/lint.yml`
-- `Makefile`, `Makefile.inc`, `Makefile.docker`, `Dockerfile`, `bin/build.sh`
+- `whoisdomain/whoisParser.py`, `handleDateStrings.py`, `idnDomain.py`, `doWhoisCommand.py` (cache, R5)

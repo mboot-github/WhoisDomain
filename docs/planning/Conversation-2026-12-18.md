@@ -64,6 +64,8 @@
     a leading "-" is permitted: no (RFC 952/1123, IDNA2008; IANA TLDs letters or xn--). Branch
     `review-fixes` (on work-version): S11.1-S11.3, tests/ci_parse.py in CI. Found: on non-UTC hosts master
     shifts offset dates (incl. google.com) by the host offset.
+24. #87 merged before #88 (stacked PR) -> #88 landed on work-version only; cherry-picked as #89, merged,
+    master CI green (8eff422). Handover written for /clear.
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).
