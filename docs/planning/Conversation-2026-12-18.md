@@ -106,3 +106,4 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
 - New workflow dockerhub-description.yml (dispatch + call), peter-evans/dockerhub-description v5.0.0 pinned,
   README size check, url completion, short description; release calls it after the image push (S8.11, T56-T57).
 - Token scope of DOCKERHUB_TOKEN unknown: optional secret DOCKERHUB_DESCRIPTION_TOKEN takes precedence.
+- #96 merged; user ran "Docker Hub description" by hand: green, Docker Hub page shows README (T56 pass).

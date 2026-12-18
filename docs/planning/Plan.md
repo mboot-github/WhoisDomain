@@ -32,12 +32,10 @@
       R12 iq server, cf domain_name; tests/ci_package.py (S12, T47-T50)
 - [x] Branch review-r4-r7: R4 unknown dates -> None (strictDates), R5 cache, R6 pc copy, R7 partial answer;
       tests/ci_lookup.py (S13, T51-T55); README "next release" notes (merged as #95)
-- [x] Branch dockerhub-readme: README.md on Docker Hub, workflow dockerhub-description.yml, called by release (S8.11)
+- [x] #96 README.md on Docker Hub, workflow dockerhub-description.yml, called by release (S8.11); T56 pass (manual run)
 
 ## Next
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve)
-- [ ] T56: after merge of dockerhub-readme, user runs "Docker Hub description" by hand; if 401/403, add a token with
-      Read, Write, Delete scope as secret DOCKERHUB_DESCRIPTION_TOKEN
 - [ ] Repo review R9-R11 (low), R14-R15 (CI/pyproject), R16-R18 (user decides per file)
 - [ ] Export `WhoisExceptionError` (base of all exceptions) from `whoisdomain`: not exported now
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)

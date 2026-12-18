@@ -1,24 +1,23 @@
-# Handover (snapshot 2026-12-18, Docker Hub README branch)
+# Handover (snapshot 2026-12-18, after #96)
 
 ## State
-- master = 81c0901 (#95, R4-R7), after #94 (R13, R8, R12). CI green.
+- master = 6ed8784 (#96 Docker Hub README), after #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
 - #92 = README branch merged a second time, empty diff.
 - `whoisdomain/version.py` = 2.20261218.1. A next release needs a new version (bin/build.sh bumps to the date).
 - CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
-- Branch `dockerhub-readme` (from 81c0901): workflow dockerhub-description.yml copies README.md to Docker Hub,
-  called by the release after the image push; runnable by hand (S8.11, T56-T57).
+- Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
+- Branch `docs-t56`: this snapshot. No code.
 - Remote leftovers the user may delete: branches work-version, review-fixes, readme-release-notes,
-  docker-pypi-retry, docs-handover, pkg-deps-fixes, review-r4-r7 (all on master).
+  docker-pypi-retry, docs-handover, pkg-deps-fixes, review-r4-r7, dockerhub-readme (all on master).
 
 ## Where work stopped
-- dockerhub-readme ready for push + PR. Open: R9-R11, R14-R18 (Plan.md "Repo review"), T56.
+- Docs PR docs-t56. Open: R9-R11, R14-R18 (Plan.md "Repo review").
 
 ## Next steps
-1. Merge dockerhub-readme; user runs Actions -> "Docker Hub description" (T56). 401/403 -> secret
-   DOCKERHUB_DESCRIPTION_TOKEN with Read, Write, Delete scope. A manual run from master shows "next release" notes.
+1. R14-R15 (CI concurrency, timeouts, twine check, pinned python:alpine, classifiers) as one PR.
 2. Optional: export `WhoisExceptionError` from the package.
 3. R14-R15 (CI/pyproject), R9-R11 (low), R16-R18 (cleanup: user decides per file).
 4. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
