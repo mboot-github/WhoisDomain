@@ -140,3 +140,13 @@ see the Analizer directory and `make suggest`.
   15 broken Indic IDN keys (generated with the vowel signs stripped, never matched a real domain)
 - `.in` and 8 Indian IDN TLDs (e.g. `.भारत`, `.بھارت`) pointed to `whois.registry.in`, which no longer exists;
   now `whois.nixiregistry.in` (as listed by IANA), so whois lookups for these work again
+- whois parser: privacy strings ("hidden", "None", ...) are matched only in the value of a line and as whole words;
+  before, `hidden-valley.com` or a name server `ns1.hidden.net` was dropped and the query returned None
+- dates with a timezone offset are now converted to UTC correctly; on a non-UTC host they were off by the host offset
+- invalid domain names (leading/trailing `-`, empty label, spaces, `/`, `:`) raise `WhoisInvalidDomainError`
+  before any lookup; `-hevil.com` was passed to the whois cli as the option `-h evil.com`
+- cli: `-j` no longer crashes on datetime fields such as `updated_date`
+- cli: the long options `--Version` and `--SupportedTld` work (only `-V` / `-S` did)
+- cli: `-I` / `--IgnoreReturncode` now has effect (was accepted but ignored)
+- release: a tag must equal `whoisdomain/version.py`, checked before anything is published
+- Docker: each release publishes `mbootgithub/whoisdomain:<version>` and `:latest` (amd64 + arm64) to Docker Hub
