@@ -48,6 +48,10 @@
 18. #80, #81 (squash), #82 merged, master CI green. Branch `makefile-toplevel`: make check/format/mypy
     use pinned ruff 0.17.8 / mypy 2.5.0 in venv, scope whoisdomain/ only (as CI), Makefile.inc picks
     lowest python3 >= 3.11 (line from analizer/Makefile); t2 target and rl-secure cleanup removed.
+19. #83 merged, master CI green. Crosscheck Spec/Plan/code: code matches S1-S10. Found: tracked
+    work/version is stale (2.20260805.2), release workflow has no tag == version.py check before PyPI,
+    `--Version` / `--SupportedTld` long options never match. Plan.md rewritten, docs/Docker.md updated
+    (version tags, arm64, local CACERT build), Handover.md rewritten.
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).
