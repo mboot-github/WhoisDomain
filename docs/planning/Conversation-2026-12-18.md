@@ -100,3 +100,9 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
 - tests/ci_lookup.py (T51-T54): every section fails on master, all ok on branch; testdata parse identical (T55).
 - User asked: add the README to Docker Hub on publish -> Plan item (dockerhub-description, token scope), own PR.
 - Found: `WhoisExceptionError` not exported from the package (test imports it from whoisdomain.exceptions).
+
+## Docker Hub README (branch dockerhub-readme)
+- #95 merged (R4-R7). Branch dockerhub-readme rebased onto it.
+- New workflow dockerhub-description.yml (dispatch + call), peter-evans/dockerhub-description v5.0.0 pinned,
+  README size check, url completion, short description; release calls it after the image push (S8.11, T56-T57).
+- Token scope of DOCKERHUB_TOKEN unknown: optional secret DOCKERHUB_DESCRIPTION_TOKEN takes precedence.

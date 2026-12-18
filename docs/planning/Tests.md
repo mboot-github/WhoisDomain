@@ -59,6 +59,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T53 | S13.3 | fake whois logs args: dns.lu then google.com with one pc -> google.com without `-h whois.dns.lu`, pc unchanged | CI `tests/ci_lookup.py` | pass; master leaks the server |
 | T54 | S13.4 | fake whois prints answer then hangs; timeout 1 s + parse_partial_response -> parsed; without -> WhoisCommandTimeoutError | CI `tests/ci_lookup.py` | pass; master WhoisCommandFailedError |
 | T55 | S13 | offline whois parse of all testdata domains, master vs branch | local diff | identical |
+| T56 | S8.11 | run "Docker Hub description" by hand: job green, Docker Hub overview = README.md, links absolute, short description set | Actions -> Run workflow (user) | open |
+| T57 | S8.11 | `actionlint` on both workflows; README size check | local | pass |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field

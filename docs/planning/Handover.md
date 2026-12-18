@@ -1,25 +1,25 @@
-# Handover (snapshot 2026-12-18, R4-R7 branch)
+# Handover (snapshot 2026-12-18, Docker Hub README branch)
 
 ## State
-- master = 22c0fd3 "Pkg deps fixes (#94)" (R13, R8, R12). CI green.
+- master = 81c0901 (#95, R4-R7), after #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
 - #92 = README branch merged a second time, empty diff.
 - `whoisdomain/version.py` = 2.20261218.1. A next release needs a new version (bin/build.sh bumps to the date).
 - CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
-- Branch `review-r4-r7` (from master 22c0fd3): R4 unknown dates -> None + warning (`strictDates` option, cli sets it),
-  R5 cache (no quota/error answers, dbm/redis expiry), R6 pc copy in q2, R7 partial answer after timeout;
-  tests/ci_lookup.py (S13, T51-T55), README "next release" section, docs.
+- Branch `dockerhub-readme` (from 81c0901): workflow dockerhub-description.yml copies README.md to Docker Hub,
+  called by the release after the image push; runnable by hand (S8.11, T56-T57).
 - Remote leftovers the user may delete: branches work-version, review-fixes, readme-release-notes,
-  docker-pypi-retry, docs-handover, pkg-deps-fixes (all on master).
+  docker-pypi-retry, docs-handover, pkg-deps-fixes, review-r4-r7 (all on master).
 
 ## Where work stopped
-- review-r4-r7 committed, ready for push + PR. Open: R9-R11, R14-R18 (Plan.md "Repo review"), Docker Hub README.
+- dockerhub-readme ready for push + PR. Open: R9-R11, R14-R18 (Plan.md "Repo review"), T56.
 
 ## Next steps
-1. Merge review-r4-r7, check CI runs tests/ci_lookup.py on 3.11-3.14.
-2. Docker Hub README (user request): release step `peter-evans/dockerhub-description`; token needs Read, Write, Delete.
+1. Merge dockerhub-readme; user runs Actions -> "Docker Hub description" (T56). 401/403 -> secret
+   DOCKERHUB_DESCRIPTION_TOKEN with Read, Write, Delete scope. A manual run from master shows "next release" notes.
+2. Optional: export `WhoisExceptionError` from the package.
 3. R14-R15 (CI/pyproject), R9-R11 (low), R16-R18 (cleanup: user decides per file).
 4. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
 5. Parser regression in CI: regenerate testdata/*/output with `--whoisOnly`, bin/test.sh fail on diff.
