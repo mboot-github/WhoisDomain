@@ -1,0 +1,42 @@
+name: Docker Hub description
+
+# Copies README.md to the Docker Hub repository page (overview + short description).
+# Runs after each release (called by create-release-from-tag.yml) and by hand (Actions -> Run workflow).
+# Needs a Docker Hub personal access token with Read, Write, Delete scope: secret DOCKERHUB_DESCRIPTION_TOKEN,
+# or DOCKERHUB_TOKEN when that one has the scope. Docker Hub limits the text to 25,000 bytes.
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  update-description:
+    name: Update Docker Hub description
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check README size
+        run: |
+          n=$(wc -c < README.md)
+          echo "README.md: $n bytes"
+          if [ "$n" -gt 25000 ]; then
+            echo "::error::README.md is $n bytes, Docker Hub allows 25000"
+            exit 1
+          fi
+
+      - name: Update Docker Hub description
+        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_DESCRIPTION_TOKEN || secrets.DOCKERHUB_TOKEN }}
+          repository: mbootgithub/whoisdomain
+          short-description: "Whois and rdap lookup of domain names: the whoisdomain cli from PyPI"
+          readme-filepath: ./README.md
+          # relative links (docs/Docker.md, ...) become absolute GitHub links
+          enable-url-completion: true

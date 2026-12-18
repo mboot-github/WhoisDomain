@@ -4,6 +4,9 @@
 
  * Images are built and pushed by the release workflow for every version tag:
    `mbootgithub/whoisdomain:<version>` and `:latest`, for linux/amd64 and linux/arm64.
+ * The Docker Hub page shows README.md: the release workflow updates it after each push
+   (workflow `dockerhub-description.yml`, also runnable by hand). Needs a Docker Hub token with
+   Read, Write, Delete scope (secret `DOCKERHUB_DESCRIPTION_TOKEN`, else `DOCKERHUB_TOKEN`).
  * docker pull mbootgithub/whoisdomain:latest
  * docker pull mbootgithub/whoisdomain:2.20261218.1 # a fixed version
  * docker run mbootgithub/whoisdomain -V # show version
