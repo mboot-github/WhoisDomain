@@ -11,18 +11,20 @@ prep: clean format check mypy
 clean:
 	rm -rf tmp/* 1 2 out *.out *.1 *.2
 	rm -rf $(VENV)
-	rm -f ./rl-secure-list-*.txt
-	rm -f ./rl-secure-status-*.txt
 
 format:
+	$(COMMON_VENV) \
+	$(PIP_INSTALL) ruff==$(RUFF_VERSION); \
 	ruff format $(PY_FILES)
 
 check:
+	$(COMMON_VENV) \
+	$(PIP_INSTALL) ruff==$(RUFF_VERSION); \
 	ruff check $(PY_FILES)
 
 mypy:
 	$(COMMON_VENV) \
-	$(PIP_INSTALL) -r requirements.txt mypy $(MYPY_INSTALL); \
+	$(PIP_INSTALL) -r requirements.txt mypy==$(MYPY_VERSION) $(MYPY_INSTALL); \
 	mypy \
 		--strict \
 		--no-incremental \
@@ -36,8 +38,3 @@ build:
 
 test:
 	make -f Makefile.tests
-
-t2:
-	$(COMMON_VENV) \
-	$(PIP_INSTALL) -r requirements.txt; \
-	$(MIN_PYTHON_VERSION) t2.py 2>$@.2 | tee $@.1

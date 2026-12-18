@@ -39,6 +39,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T34 | S10.4 | json export == scraped HTML db: whois, manager, type, unicode name equal for all 1435; rdap differs only by trailing `/` (141) | compare script, session 2026-12-18 | pass |
 | T35 | S10.4 | full rebuild from json, then investigateTld: same findings as the HTML-scraped db | `tmp/analyzer/json-db.*` vs `fresh-db.*` | pass: same findings; ~2 min instead of ~15; rtl names without bidi marks; txt cross-check silent |
 | T33 | S10.8 | `ruff check` / `ruff format --check` / `mypy` on analizer/*.py | local venv | pass |
+| T36 | S2.6 | `make check`, `make format`, `make mypy` pass with pinned versions; python pick with 3.9/3.10/3.11/3.12 listed gives 3.11 | local | pass |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field
