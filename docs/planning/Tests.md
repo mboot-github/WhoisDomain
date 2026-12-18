@@ -66,6 +66,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T60 | S8.14, S8.15 | build sdist + wheel: file lists identical to before (excludes removed); `twine check --strict` pass; wheel checks; classifiers in METADATA | local + CI job `package` | pass local |
 | T61 | S8.12-S8.16 | `actionlint` on all workflows | local | pass |
 | T62 | S8.12 | next release: GitHub release created after PyPI, notes = README section | real tag | open |
+| T63 | S7.4 | ZZ servers for bh / البحرين / jo, not private; helsinki / juniper / xihuan -> UnknownTldError; real register.bh answer (testdata) parses: name, registrar, expiry, name servers | CI `tests/ci_package.py` | pass; master fails 7 |
+| T64 | S7.4 | live .jo lookup (whois.nic.net.jo) parses | manual, from a host where port 43 to 193.188.64.228 works | open |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field

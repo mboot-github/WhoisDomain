@@ -116,3 +116,10 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
 - Release: timeouts, twine check, GitHub release needs PyPI, notes = README `## <version>` section.
 - Dockerfile: python:3.14.11-alpine3.25@sha256 (= 3.14-alpine today), installs only whoisdomain==VERSION; local build ok.
 - pyproject: classifiers; excludes removed, sdist/wheel lists identical. dependabot: docker + /analizer.
+
+## ZZ updates (branch zz-updates)
+- #99 merged (R14-R15). IANA rechecked: jo whois.nic.net.jo (2026-08-17), bh + xn--mgbcpq6gpa1a whois.bhregistry.bh
+  (2026-09-28), helsinki / juniper / xihuan status FORMER.
+- whois.bhregistry.bh answers ICANN format (Tucows): extend com parses all fields; saved as testdata/register.bh.
+- whois.nic.net.jo resolves but port 43 times out from here: set with extend com, unverified (T64).
+- tests/ci_package.py checkIanaUpdates (T63): master fails 7, branch ok.
