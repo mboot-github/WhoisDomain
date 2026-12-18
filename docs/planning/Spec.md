@@ -66,9 +66,12 @@ The whois (cli) path is out of scope unless stated.
   (2026-12-18). Makefile.docker only builds and runs the image locally.
 - S8.7 Dockerfile: optional BuildKit secret `cacert` (CA bundle) mounted only for apk/pip step, not
   stored in image. Local: `make -f Makefile.docker docker_build CACERT=/etc/ssl/certs/ca-certificates.crt`.
+- S8.8 The build job first checks tag == `whoisdomain/version.py` VERSION and fails before anything is
+  published; after the build the wheel and sdist for exactly that version must exist.
 
-## S9 CLI json output
+## S9 CLI
 - S9.1 `-j` serializes all datetime fields (incl. `updated_date`) as `str()`; was TypeError on master.
+- S9.2 Long options `--Version` and `--SupportedTld` work like `-V` and `-S` (were never matched).
 
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
