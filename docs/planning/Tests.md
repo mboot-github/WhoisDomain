@@ -68,6 +68,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T62 | S8.12 | next release: GitHub release created after PyPI, notes = README section | real tag | open |
 | T63 | S7.4 | ZZ servers for bh / البحرين / jo, not private; helsinki / juniper / xihuan -> UnknownTldError; real register.bh answer (testdata) parses: name, registrar, expiry, name servers | CI `tests/ci_package.py` | pass; master fails 7 |
 | T64 | S7.4 | live .jo lookup (whois.nic.net.jo) parses | manual, from a host where port 43 to 193.188.64.228 works | open |
+| T65 | S8.17 | offline CI tests in python:3.15.2-alpine3.25 (image of dependabot #100), package installed with pip | local docker | pass |
+| T66 | S8.17 | CI matrix 3.15 green, live lookup on 3.15 | CI on the PR | open |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field

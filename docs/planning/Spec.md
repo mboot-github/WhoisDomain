@@ -90,6 +90,8 @@ The whois (cli) path is out of scope unless stated.
 - S8.15 (R15) pyproject classifiers: Python 3 only, 3.11-3.14, Typing :: Typed. Build config: include whoisdomain/ only
   (the old excludes had no effect: same sdist and wheel file lists).
 - S8.16 (R18 part) dependabot: pip (/ and /analizer), github-actions, docker.
+- S8.17 CI tests Python 3.11-3.15 (live lookup on the newest); the Docker image Python must be in that matrix
+  before a dependabot bump of the base image is merged.
 
 ## S9 CLI
 - S9.1 `-j` serializes all datetime fields (incl. `updated_date`) as `str()`; was TypeError on master.

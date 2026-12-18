@@ -123,3 +123,9 @@ opens PRs in the browser. Files for the user go in ./tmp (gitignored).
 - whois.bhregistry.bh answers ICANN format (Tucows): extend com parses all fields; saved as testdata/register.bh.
 - whois.nic.net.jo resolves but port 43 times out from here: set with extend com, unverified (T64).
 - tests/ci_package.py checkIanaUpdates (T63): master fails 7, branch ok.
+
+## Python 3.15 (branch ci-python315)
+- #101 merged. Dependabot #100: Docker base python 3.14.11 -> 3.15.2-alpine3.25 (first docker dependabot PR).
+- User: test 3.15 and if it works add it to CI. Offline CI tests in the #100 image: all ok (T65).
+- Branch ci-python315: matrix 3.11-3.15, live lookup on 3.15, classifier. Merge #100 after this one.
+- Dependabot #100 and #102 (same bump) merged before this branch; first push of ci-python315 did not reach GitHub.
