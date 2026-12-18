@@ -136,3 +136,7 @@ see the Analizer directory and `make suggest`.
   The `internationalized` option has no effect any more (always on); `tld` is now returned in punycode
   for internationalized TLDs (e.g. `xn--kprw13d` instead of `台湾`).
 - new exception `WhoisInvalidDomainError` when a domain cannot be converted (with `simplistic` the Domain carries the message)
+- tld table cleanup: removed 18 overridden duplicate entries (no effect, the last one was always used) and
+  15 broken Indic IDN keys (generated with the vowel signs stripped, never matched a real domain)
+- `.in` and 8 Indian IDN TLDs (e.g. `.भारत`, `.بھارت`) pointed to `whois.registry.in`, which no longer exists;
+  now `whois.nixiregistry.in` (as listed by IANA), so whois lookups for these work again

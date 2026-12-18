@@ -24,6 +24,10 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T18 | S6.3, S6.6 | whois receives punycode (via TEST_WHOIS_PYTHON error text); simplistic invalid domain | CI `tests/ci_idn.py` | pass |
 | T19 | S6.5 | rdap with unicode / marked input (nic.شبكة, nic.موقع, nic.онлайн, www.google.com) | local live, useTruststore | pass, manual |
 | T20 | S6.3 | whois testdata regression vs master: only `tld` of google.台湾/台灣 now punycode | offline TEST_WHOIS_PYTHON diff | expected change |
+| T21 | S7.1, S7.2 | new ZZ == old effective ZZ minus the 15 mangled keys (closures compared by content); no dangling extend | `tmp/zz/zz_compare.py` (not committed) | pass |
+| T22 | S7.1 | no duplicate assignments left | `tmp/zz/zz_dups.py` | pass |
+| T23 | S7.3 | real whois.nixiregistry.in answer for google.in parses (name, registrar, expiry, ns) | offline TEST_WHOIS_PYTHON with captured answer | pass, manual |
+| T24 | S7 | whois testdata regression vs master | offline diff | identical |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

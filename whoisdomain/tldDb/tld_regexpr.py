@@ -1083,17 +1083,6 @@ ZZ["cf"] = {
     "_slowdown": 5,
 }
 
-ZZ["re"] = {
-    "extend": "ac",
-    "domain_name": R(r"domain:\s+(.+)"),
-    "registrar": R(r"registrar:\s+(.+)"),
-    "name_servers": R(r"nserver:\s+(.+)"),
-    "status": R(r"status:\s(.+)"),
-    "creation_date": R(r"created:\s+(.+)"),
-    "expiration_date": R(r"Expiry Date:\s+(.+)"),
-    "updated_date": R(r"last-update:\s+(.*)"),
-    "registrant_country": None,
-}
 
 ZZ["ro"] = {
     "domain_name": R(r"\s+Domain name:\s+(.+)"),
@@ -1244,18 +1233,6 @@ ZZ["sn"] = {
     ),
 }
 
-ZZ["si"] = {
-    "_server": "whois.register.si",
-    "domain_name": R(r"domain:\s+(.+)"),
-    "status": R(r"status:\s+(.+)"),
-    "registrar": R(r"registrar:\s+(.+)"),
-    "name_servers": R(r"nameserver:\s*(.+)"),
-    "creation_date": R(r"created:\s+(.+)"),
-    "expiration_date": R(r"expire:\s+(.+)"),
-    "updated_date": None,
-    "registrant_country": None,
-    "_test": "register.si",
-}
 
 ZZ["st"] = {
     # .ST domains can now be registered with many different competing registrars. and hence different formats
@@ -1384,17 +1361,6 @@ ZZ["sm"] = {
     "_test": "nic.sm",
 }
 
-ZZ["tg"] = {
-    "extend": "com",
-    "_server": "whois.nic.tg",
-    "domain_name": R(r"domain:\.+\s?(.+)"),
-    "registrar": R(r"registrar:\.+\s?(.+)"),
-    "creation_date": R(r"Activation:\.+\s?(.+)"),
-    "expiration_date": R(r"Expiration:\.+\s?(.+)"),
-    "status": R(r"Status:\.+\s?(.+)"),
-    "name_servers": R(r"Name Server \(DB\):\.+(.+)"),
-    "_test": "nic.tg",
-}
 
 ZZ["md"] = {
     "extend": "com",
@@ -1940,7 +1906,7 @@ ZZ["immobilien"] = {"extend": "_donuts", "_server": "whois.donuts.co"}
 ZZ["immo"] = {"extend": "_donuts", "_server": "whois.donuts.co"}
 ZZ["inc"] = {"extend": "_centralnic", "_server": "whois.centralnic.com"}
 ZZ["industries"] = {"extend": "_donuts", "_server": "whois.donuts.co"}
-ZZ["in"] = {"extend": "com", "_server": "whois.registry.in"}
+ZZ["in"] = {"extend": "com", "_server": "whois.nixiregistry.in"}
 ZZ["infiniti"] = {"_server": "whois.nic.gmo", "extend": "com"}
 ZZ["info.ke"] = {"extend": "ke"}
 ZZ["info.ve"] = {"extend": "ve"}
@@ -2082,7 +2048,6 @@ ZZ["mitsubishi"] = {"_server": "whois.nic.gmo", "extend": "com"}
 ZZ["mls"] = {"_server": "whois.nic.mls", "extend": "com", "_test": "nic.mls"}
 ZZ["mma"] = {"_server": "whois.nic.mma", "extend": "com", "_test": "nic.mma"}
 ZZ["mm"] = {"_server": "whois.registry.gov.mm", "_test": "registry.gov.mm", "extend": "com"}
-ZZ["mn"] = {"extend": "com"}
 ZZ["mn"] = {"extend": "com", "_server": "whois.nic.mn", "_test": "nic.mn"}
 ZZ["mobi.ke"] = {"extend": "ke"}
 ZZ["mobile"] = {"_server": "whois.nic.mobile", "extend": "com", "_test": "nic.mobile"}
@@ -2103,7 +2068,6 @@ ZZ["mq"] = {"extend": "si", "_server": "whois.mediaserv.net"}
 ZZ["mr"] = {"_server": "whois.nic.mr", "extend": "com", "_test": "nic.mr"}
 ZZ["mtn"] = {"_server": "whois.nic.mtn", "extend": "com", "_test": "nic.mtn"}
 ZZ["mtr"] = {"_server": "whois.nic.mtr", "extend": "com", "_test": "nic.mtr"}
-ZZ["mu"] = {"extend": "bank"}
 ZZ["mu"] = {"extend": "bank"}
 ZZ["museum"] = {"_server": "whois.nic.museum", "extend": "com", "_test": "nic.museum"}
 ZZ["music"] = {"_server": "whois.nic.music", "extend": "com", "_test": "nic.music"}
@@ -2461,7 +2425,6 @@ ZZ["vet"] = {"extend": "_donuts", "_server": "whois.donuts.co"}
 ZZ["vg"] = {"_server": "whois.nic.vg", "extend": "com", "_test": "nic.vg"}
 ZZ["viajes"] = {"extend": "_donuts", "_server": "whois.donuts.co"}
 ZZ["video"] = {"extend": "_donuts", "_server": "whois.donuts.co"}
-ZZ["vig"] = {"extend": "com", "_server": "whois.afilias-srs.net"}
 ZZ["vig"] = {"_server": "whois.nic.vig", "extend": "com", "_test": "nic.vig"}
 ZZ["viking"] = {"_server": "whois.afilias-srs.net", "extend": "com"}
 ZZ["villas"] = {"extend": "_donuts", "_server": "whois.donuts.co"}
@@ -2511,16 +2474,12 @@ ZZ["xin"] = {"extend": "com", "_server": "whois.nic.xin", "_test": "nic.xin"}
 ZZ["xn--11b4c3d"] = {"_server": "whois.nic.xn--11b4c3d", "extend": "com", "_test": "nic.xn--11b4c3d"}
 ZZ["xn--1ck2e1b"] = {"_server": "whois.nic.xn--1ck2e1b", "_test": "nic.xn--1ck2e1b", "extend": "com"}
 ZZ["xn--1qqw23a"] = {"_server": "whois.ngtld.cn", "extend": "com"}
-ZZ["xn--2scrj9c"] = {"_server": "whois.registry.in", "extend": "com"}
 ZZ["xn--30rr7y"] = {"_server": "whois.gtld.knet.cn", "extend": "com", "_test": None}
 ZZ["xn--3bst00m"] = {"_server": "whois.gtld.knet.cn", "extend": "com", "_test": None}
 ZZ["xn--3ds443g"] = {"extend": "_teleinfo", "_server": "whois.teleinfo.cn"}
 ZZ["xn--3e0b707e"] = {"_server": "whois.kr", "extend": "kr"}
-ZZ["xn--3hcrj9c"] = {"_server": "whois.registry.in", "extend": "com"}
 ZZ["xn--3pxu8k"] = {"_server": "whois.nic.xn--3pxu8k", "extend": "com", "_test": "nic.xn--3pxu8k"}
 ZZ["xn--42c2d9a"] = {"_server": "whois.nic.xn--42c2d9a", "extend": "com", "_test": "nic.xn--42c2d9a"}
-ZZ["xn--45br5cyl"] = {"_server": "whois.registry.in", "extend": "com"}
-ZZ["xn--45brj9c"] = {"_server": "whois.registry.in", "extend": "com"}
 ZZ["xn--45q11c"] = {"extend": "_gtldKnet", "_server": "whois.gtld.knet.cn", "_test": None}
 ZZ["xn--4gbrim"] = {"_server": "whois.nic.xn--4gbrim", "extend": "com", "_test": "nic.xn--4gbrim"}
 ZZ["xn--55qx5d"] = {"_server": "whois.ngtld.cn", "extend": "com"}
@@ -2530,7 +2489,6 @@ ZZ["xn--6frz82g"] = {"_server": "whois.nic.xn--6frz82g", "extend": "com", "_test
 ZZ["xn--6qq986b3xl"] = {"_server": "whois.gtld.knet.cn", "extend": "com", "_test": None}
 ZZ["xn--80adxhks"] = {"_server": "whois.nic.xn--80adxhks", "extend": "com", "_test": "nic.xn--80adxhks"}
 ZZ["xn--80aqecdr1a"] = {"_server": "whois.nic.xn--80aqecdr1a", "extend": "com", "_test": "nic.xn--80aqecdr1a"}
-ZZ["xn--80asehdb"] = {"extend": "com"}
 ZZ["xn--80asehdb"] = {"_server": "whois.nic.xn--80asehdb", "extend": "com", "_test": "nic.xn--80asehdb"}
 ZZ["xn--80aswg"] = {"_server": "whois.nic.xn--80aswg", "extend": "com", "_test": "nic.xn--80aswg"}
 ZZ["xn--8y0a063a"] = {"_server": "whois.nic.xn--8y0a063a", "extend": "com", "_test": "nic.xn--8y0a063a"}
@@ -2544,7 +2502,6 @@ ZZ["xn--c2br7g"] = {"_server": "whois.nic.xn--c2br7g", "extend": "com", "_test":
 ZZ["xn--cck2b3b"] = {"_server": "whois.nic.xn--cck2b3b", "_test": "nic.xn--cck2b3b", "extend": "com"}
 ZZ["xn--cckwcxetd"] = {"_server": "whois.nic.xn--cckwcxetd", "extend": "com", "_test": "nic.xn--cckwcxetd"}
 ZZ["xn--cg4bki"] = {"_server": "whois.kr", "extend": "kr"}
-ZZ["xn--clchc0ea0b2g2a9gcd"] = {"_server": "whois.sgnic.sg", "extend": "sg"}
 ZZ["xn--czrs0t"] = {"_server": "whois.nic.xn--czrs0t", "extend": "com", "_test": "nic.xn--czrs0t"}
 ZZ["xn--czru2d"] = {"extend": "_gtldKnet", "_server": "whois.gtld.knet.cn", "_test": None}
 ZZ["xn--d1alf"] = {"_server": "whois.marnet.mk", "extend": "mk"}
@@ -2559,15 +2516,12 @@ ZZ["xn--fiqs8s"] = {"_server": "whois.cnnic.cn", "extend": "com"}
 ZZ["xn--fiqz9s"] = {"_server": "whois.cnnic.cn", "extend": "com"}
 ZZ["xn--fjq720a"] = {"_server": "whois.nic.xn--fjq720a", "extend": "com", "_test": "nic.xn--fjq720a"}
 ZZ["xn--flw351e"] = {"_server": "whois.nic.google", "extend": "com"}
-ZZ["xn--fpcrj9c3d"] = {"_server": "whois.registry.in", "extend": "com"}
 ZZ["xn--fzys8d69uvgm"] = {"_server": "whois.nic.xn--fzys8d69uvgm", "extend": "com", "_test": "nic.xn--fzys8d69uvgm"}
 ZZ["xn--g2xx48c"] = {"_server": "whois.nic.xn--g2xx48c", "_test": "nic.xn--g2xx48c", "extend": "com"}
 ZZ["xn--gckr3f0f"] = {"_server": "whois.nic.xn--gckr3f0f", "_test": "nic.xn--gckr3f0f", "extend": "com"}
-ZZ["xn--gecrj9c"] = {"_server": "whois.registry.in", "extend": "com"}
 ZZ["xn--gk3at1e"] = {"_server": "whois.nic.xn--gk3at1e", "_test": "nic.xn--gk3at1e", "extend": "com"}
-ZZ["xn--h2breg3eve"] = {"_server": "whois.registry.in", "extend": "com"}
-ZZ["xn--h2brj9c8c"] = {"_server": "whois.registry.in", "extend": "com"}
-ZZ["xn--h2brj9c"] = {"_server": "whois.registry.in", "extend": "com"}
+ZZ["xn--h2brj9c8c"] = {"_server": "whois.nixiregistry.in", "extend": "com"}
+ZZ["xn--h2brj9c"] = {"_server": "whois.nixiregistry.in", "extend": "com"}
 ZZ["xn--hxt814e"] = {"extend": "_gtldKnet", "_server": "whois.gtld.knet.cn", "_test": None}
 ZZ["xn--i1b6b1a6a2e"] = {"_server": "whois.nic.xn--i1b6b1a6a2e", "extend": "com", "_test": "nic.xn--i1b6b1a6a2e"}
 ZZ["xn--io0a7i"] = {"_server": "whois.ngtld.cn", "extend": "com"}
@@ -2584,10 +2538,10 @@ ZZ["xn--mgb9awbf"] = {"_server": "whois.registry.om", "extend": "om"}
 ZZ["xn--mgba7c0bbn0a"] = {"_server": "whois.nic.xn--mgba7c0bbn0a", "extend": "com", "_test": "nic.xn--mgba7c0bbn0a"}
 ZZ["xn--mgbab2bd"] = {"_server": "whois.nic.xn--mgbab2bd", "extend": "com", "_test": "nic.xn--mgbab2bd"}
 ZZ["xn--mgbah1a3hjkrd"] = {"_server": "whois.nic.mr", "extend": "mr"}
-ZZ["xn--mgbbh1a71e"] = {"_server": "whois.registry.in", "extend": "com"}
-ZZ["xn--mgbbh1a"] = {"_server": "whois.registry.in", "extend": "com"}
+ZZ["xn--mgbbh1a71e"] = {"_server": "whois.nixiregistry.in", "extend": "com"}
+ZZ["xn--mgbbh1a"] = {"_server": "whois.nixiregistry.in", "extend": "com"}
 ZZ["xn--mgbca7dzdo"] = {"_server": "whois.nic.xn--mgbca7dzdo", "extend": "com", "_test": "nic.xn--mgbca7dzdo"}
-ZZ["xn--mgbgu82a"] = {"_server": "whois.registry.in", "extend": "com"}
+ZZ["xn--mgbgu82a"] = {"_server": "whois.nixiregistry.in", "extend": "com"}
 ZZ["xn--mgbi4ecexp"] = {"_server": "whois.nic.xn--mgbi4ecexp", "extend": "com", "_test": "nic.xn--mgbi4ecexp"}
 ZZ["xn--mgbt3dhd"] = {"_server": "whois.nic.xn--mgbt3dhd", "extend": "com", "_test": "nic.xn--mgbt3dhd"}
 ZZ["xn--mix891f"] = {"_server": "whois.monic.mo", "extend": "mo"}
@@ -2608,8 +2562,6 @@ ZZ["xn--q9jyb4c"] = {"_server": "whois.nic.google", "extend": "com"}
 ZZ["xn--qcka1pmc"] = {"_server": "whois.nic.google", "extend": "com"}
 ZZ["xn--qxa6a"] = {"_server": "whois.eu", "extend": "eu"}
 ZZ["xn--rovu88b"] = {"_server": "whois.nic.xn--rovu88b", "_test": "nic.xn--rovu88b", "extend": "com"}
-ZZ["xn--rvc1e0am3e"] = {"_server": "whois.registry.in", "extend": "com"}
-ZZ["xn--s9brj9c"] = {"_server": "whois.registry.in", "extend": "com"}
 ZZ["xn--ses554g"] = {"_server": "whois.nic.xn--ses554g", "extend": "com", "_test": "nic.xn--ses554g"}
 ZZ["xn--t60b56a"] = {"_server": "whois.nic.xn--t60b56a", "extend": "com", "_test": "nic.xn--t60b56a"}
 ZZ["xn--tckwe"] = {"_server": "whois.nic.xn--tckwe", "extend": "com", "_test": "nic.xn--tckwe"}
@@ -2623,7 +2575,6 @@ ZZ["xn--w4r85el8fhu5dnra"] = {"_server": "whois.nic.xn--w4r85el8fhu5dnra", "exte
 ZZ["xn--w4rs40l"] = {"_server": "whois.nic.xn--w4rs40l", "extend": "com", "_test": "nic.xn--w4rs40l"}
 ZZ["xn--wgbl6a"] = {"_server": "whois.registry.qa", "extend": "qa", "_test": "registry.qa"}
 ZZ["xn--xhq521b"] = {"_server": "whois.ngtld.cn", "extend": "com"}
-ZZ["xn--xkc2dl3a5ee0h"] = {"_server": "whois.registry.in", "extend": "com"}
 ZZ["xn--yfro4i67o"] = {"_server": "whois.sgnic.sg", "extend": "sg"}
 ZZ["xxx"] = {"_server": "whois.nic.xxx", "extend": "com", "_test": "nic.xxx"}
 ZZ["xyz"] = {"extend": "_centralnic", "_server": "whois.nic.xyz", "_test": "nic.xyz"}
@@ -2757,11 +2708,11 @@ ZZ["السعودية"] = {"_server": "whois.nic.net.sa", "extend": "xn--mgberp4a
 ZZ["العليان"] = {"_server": "whois.nic.xn--mgba7c0bbn0a", "extend": "xn--mgba7c0bbn0a"}
 ZZ["امارات"] = {"_server": "whois.aeda.net.ae", "extend": "ae"}  # whois.aeda.net.ae ['ae', 'xn--mgbaam7a8h']
 ZZ["ایران"] = {"_server": "whois.nic.ir", "extend": "ir"}  # whois.nic.ir ['ir', 'xn--mgba3a4f16a']
-ZZ["بارت"] = {"_server": "whois.registry.in", "extend": "com"}
+ZZ["بارت"] = {"_server": "whois.nixiregistry.in", "extend": "com"}
 ZZ["بازار"] = {"_server": "whois.nic.xn--mgbab2bd", "extend": "xn--mgbab2bd"}
-ZZ["بھارت"] = {"_server": "whois.registry.in", "extend": "com"}
+ZZ["بھارت"] = {"_server": "whois.nixiregistry.in", "extend": "com"}
 ZZ["بيتك"] = {"_server": "whois.nic.xn--ngbe9e0a", "extend": "xn--ngbe9e0a"}
-ZZ["ڀارت"] = {"_server": "whois.registry.in", "extend": "com"}
+ZZ["ڀارت"] = {"_server": "whois.nixiregistry.in", "extend": "com"}
 ZZ["تونس"] = {"_server": "whois.ati.tn", "extend": "xn--pgbs0dh"}  # whois.ati.tn ['xn--pgbs0dh']
 ZZ["سورية"] = {"_server": "whois.tld.sy", "extend": "sy"}
 ZZ["شبكة"] = {"_server": "whois.nic.xn--ngbc5azd", "extend": "xn--ngbc5azd"}
@@ -3005,56 +2956,4 @@ ZZ["xn--xkc2al3hye2a"] = {"_privateRegistry": True}  # no whois server found in 
 ZZ["zw"] = {"_privateRegistry": True}  # no whois server found in iana
 
 # ZZ["web"] = {"_privateRegistry": True} # no whois server found in iana
-ZZ["कम"] = {"_server": "whois.nic.xn--11b4c3d", "extend": "xn--11b4c3d"}  # whois.nic.xn--11b4c3d ['xn--11b4c3d']
-ZZ["ಭರತ"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["ଭରତ"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["ভৰত"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["ভরত"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["नट"] = {"_server": "whois.nic.xn--c2br7g", "extend": "xn--c2br7g"}  # whois.nic.xn--c2br7g ['xn--c2br7g']
-ZZ["சஙகபபர"] = {"_server": "whois.ta.sgnic.sg", "extend": "xn--clchc0ea0b2g2a9gcd"}  # whois.ta.sgnic.sg ['xn--clchc0ea0b2g2a9gcd']
-ZZ["భరత"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["ભરત"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["भरतम"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["भरत"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["भरत"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["सगठन"] = {"_server": "whois.nic.xn--i1b6b1a6a2e", "extend": "xn--i1b6b1a6a2e"}  # whois.nic.xn--i1b6b1a6a2e ['xn--i1b6b1a6a2e']
-ZZ["ഭരത"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["ਭਰਤ"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
-ZZ["இநதய"] = {
-    "_server": "whois.nixiregistry.in",
-    "extend": "xn--2scrj9c",
-}  # whois.nixiregistry.in
 # currently defined in ZZ but missing in iana: onion, onion
