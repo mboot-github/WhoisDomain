@@ -3,6 +3,9 @@ import time
 
 log = logging.getLogger(__name__)
 
+# expired entries are dropped on every PRUNE_EVERY-th put (a long-running process would otherwise only grow)
+PRUNE_EVERY = 100
+
 
 class SimpleCacheBase:
     def __init__(
@@ -14,6 +17,15 @@ class SimpleCacheBase:
         self.verbose = verbose
         self.memCache: dict[str, tuple[float, str]] = {}
         self.cache_max_age: int = cache_max_age
+        self._puts: int = 0
+
+    def _isExpired(self, stored: float) -> bool:
+        return stored < (time.time() - self.cache_max_age)
+
+    def prune(self) -> None:
+        # remove every expired entry
+        for k in [k for k, v in self.memCache.items() if self._isExpired(v[0])]:
+            del self.memCache[k]
 
     def put(
         self,
@@ -25,6 +37,9 @@ class SimpleCacheBase:
             int(time.time()),
             data,
         )
+        self._puts += 1
+        if self._puts % PRUNE_EVERY == 0:
+            self.prune()
         return data
 
     def get(
@@ -35,9 +50,8 @@ class SimpleCacheBase:
         if cData is None:
             return None
 
-        t = time.time()
-        hasExpired = cData[0] < (t - self.cache_max_age)
-        if hasExpired is True:
+        if self._isExpired(cData[0]):
+            del self.memCache[keyString]
             return None
 
         return cData[1]

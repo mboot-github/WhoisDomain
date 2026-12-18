@@ -131,6 +131,19 @@ The whois (cli) path is out of scope unless stated.
 - S13.4 With `parse_partial_response`, a whois process killed after the timeout is not a failed command:
   the partial answer is parsed without `ignore_returncode`.
 
+## S14 Small fixes (R9-R11, 2026-12-18)
+- S14.1 `WhoisExceptionError` is exported (base of all library exceptions).
+- S14.2 SimpleCacheBase drops an expired entry on get and prunes all expired entries every 100th put.
+  SimpleCacheWithFile writes a temporary file in the same folder and renames it. The default cache is recreated
+  when `cache_file` / `cache_age` differ from the ones it was made with; a cache from `setMyCache()` is always kept.
+- S14.3 rdap mapping: `name` and `name_servers` lower case (name servers sorted, unique), `tld` = supported pattern
+  or last label (as whois), dates naive UTC (aware -> UTC; string -> str_to_date, unknown -> None + warning),
+  `registrant` = organization, else name, else email.
+- S14.4 `get_last_raw_whois_data()` is per thread (threading.local).
+- S14.5 ProcFunc restarts the child on EOFError, BrokenPipeError and ConnectionResetError (joins the old one);
+  remoteQ2 uses the caller's ParameterContext (`from_json` result) and returns None for a domain without result.
+- Not changed: ambiguous dd/mm vs mm/dd dates (`%d/%m/%Y` wins); needs per-TLD knowledge.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

@@ -1,3 +1,4 @@
+import datetime as dt
 import logging
 import threading
 from typing import Any, cast
@@ -8,6 +9,9 @@ import whodap
 # as rdap has no concept of second level domains we will drop the import tld
 # and just take the last item of the domain: domain.split('.')[-1]
 from .data_response import DataResponse
+from .exceptions import UnknownDateFormatError
+from .handleDateStrings import str_to_date
+from .helpers import filterTldToSupportedPattern
 from .strings.countryCodes import ALPHA2, ALPHA3_TO_ALPHA2, NAME_TO_ALPHA2
 
 logger = logging.getLogger(__name__)
@@ -235,13 +239,14 @@ class WhoisRdap:
     def get_registrant(cls, data: dict[str, Any]) -> tuple[str, str]:
         registrant = ""
 
+        # same preference as whois (registrant_organization first); the email only as a last resort
         ll = [
-            "registrant_email",
             "registrant_organization",
             "registrant_name",
+            "registrant_email",
         ]
         for k in ll:
-            if not registrant and data[k]:
+            if not registrant and data.get(k):
                 registrant = data[k]
                 break
 
@@ -283,15 +288,39 @@ class WhoisRdap:
 
         return r
 
+    @staticmethod
+    def _toNaiveUtc(value: Any) -> dt.datetime | None:
+        # whodap returns a naive datetime ("...Z"), an aware one ("+02:00") or the string when no format matched;
+        #   whois results are naive UTC: make rdap the same, so the two can be compared and sorted
+        if isinstance(value, dt.datetime):
+            if value.tzinfo is None:
+                return value
+            return value.astimezone(dt.UTC).replace(tzinfo=None)
+        if isinstance(value, str) and value:
+            try:
+                return str_to_date(value)
+            except UnknownDateFormatError as e:
+                msg = f"rdap date set to None: {e}"
+                logger.warning(msg)
+        return None
+
+    @staticmethod
+    def _tld(name: str) -> str:
+        # same as whois: the supported pattern (co.uk, com.tr), else the last label
+        labels = name.split(".")
+        return filterTldToSupportedPattern(labels) or labels[-1]
+
     @classmethod
-    def map_data_to_whoisdomain(  # ruff: ignore[complex-structure] # is too complex
+    def map_data_to_whoisdomain(
         cls,
         data: dict[str, Any],
         *,
         with_rdap_whois: bool = False,
     ) -> dict[str, Any]:
         rr: dict[str, Any] = {}
-        rr["name"] = data["domain_name"]
+        # registries send ldhName as they store it (Verisign: GOOGLE.COM); whois results are lower case
+        rr["name"] = str(data["domain_name"] or "").lower()
+        rr["tld"] = cls._tld(rr["name"]) if rr["name"] else ""
 
         rr["dnssec"] = False
         if data.get("dnssec"):
@@ -304,16 +333,11 @@ class WhoisRdap:
             rr["admin"] = data["admin_email"]
 
         if data["nameservers"]:
-            rr["name_servers"] = data["nameservers"]
+            rr["name_servers"] = sorted({str(ns).lower() for ns in data["nameservers"]})
 
-        if data["created_date"]:
-            rr["creation_date"] = data["created_date"]
-
-        if data["updated_date"]:
-            rr["updated_date"] = data["updated_date"]
-
-        if data["expires_date"]:
-            rr["expiration_date"] = data["expires_date"]
+        for src, dst in (("created_date", "creation_date"), ("updated_date", "updated_date"), ("expires_date", "expiration_date")):
+            if data[src]:
+                rr[dst] = cls._toNaiveUtc(data[src])
 
         rr["statuses"] = []
         rr["status"] = ""
