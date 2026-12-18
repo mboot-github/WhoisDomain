@@ -8,7 +8,11 @@
       version 2.20261218.1, README entry
 - [x] Verified Home Assistant impact: none (uses `whoisOnly=True`, Python >= 3.14.2)
 
+- [x] branch idn-rtl: IDNA2008 + bidi cleanup for all lookups, punycode to whois, rdap for unicode domains (2026-12-18)
+
 ## Next
+- [ ] analyzer review fixes (separate branches): mangled Indic keys + 19 duplicate ZZ keys (library);
+      oneTld `\w` stripping, quoted/'NULL' db values, cache expiry, retry loop, resolver, vtmp/ in git, Makefile
 - [ ] Release: push tag `2.20261218.1` on master -> PyPI + GitHub release workflow
 - [ ] After release: check CI artifacts / release count (global rule: warn if > 2 releases and artifacts > 14 days)
 - [ ] Optional: tell Home Assistant whois integration maintainers about 2.20261218.1 (they pin 2.20260806.3)
