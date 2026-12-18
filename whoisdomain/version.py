@@ -1,2 +1,2 @@
 # This module only makes the version available for dynamic versioning
-VERSION = "2.20260806.3"
+VERSION = "2.20261218.1"

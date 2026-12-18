@@ -113,3 +113,18 @@ see the Analizer directory and `make suggest`.
 
 ## 2.20260806.3
 - in 2 the pipy publish worded but the release already exists so one more time
+
+## 2.20261218.1
+- python 3.11 is now the minimal version (3.10 is end of life)
+- CI: ruff pinned and run without `--fix`; test matrix 3.11 - 3.14; basic live lookup of google.com
+- rdap: a network or TLS error while setting up rdap now falls back to whois instead of raising
+- rdap: the rdap client is created once per process instead of on every query
+- new option `useTruststore` / `--useTruststore`: rdap verifies certificates with the OS trust store (truststore),
+  for TLS-inspecting proxies whose CA certificates fail the strict checks of Python >= 3.13
+- rdap registrar: prefer the registrar name over email/phone;
+  fall back to the raw response (vCard fn/org, JSContact as used by .kr) when whodap finds no name
+- new field `registrar_iana_id` (rdap only): IANA Registrar ID, "" when not published (most ccTLDs);
+  registries use 9999 / 0000 for their own or local registrars
+- rdap `registrant_country` is now an ISO 3166-1 alpha-2 code or "" (was the full, often redacted, address or a phone number);
+  taken from the vCard `cc` parameter, JSContact `countryCode`, or the country name mapped to a code
+- new field `registrar_country` (rdap only): ISO 3166-1 alpha-2 code of the registrar, "" when not published
