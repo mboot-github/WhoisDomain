@@ -20,8 +20,10 @@
 
 - [ ] Branch `ci-docker-release`: docker publish job in tag workflow (S8). User: add secrets
       DOCKERHUB_USERNAME / DOCKERHUB_TOKEN, push branch, PR, merge before next tag
-- [ ] Candidates to move from Makefiles to CI: mypy --strict job; `ruff format --check`;
-      drop Makefile.pypi testpypi flow (obsolete with trusted publishing); Dockerfile-test unused
+- [x] Makefile cleanup (branch `makefile-cleanup`, stacked on `analyzer-fixes`): mypy + ruff format in CI,
+      Makefile.pypi / Dockerfile-test / testpypi scripts / dockerPush removed
+- [ ] CI parser regression: regenerate testdata/*/output with `--whoisOnly`, make bin/test.sh fail on diff, add to CI
+- [ ] bin/build.sh does `git add .` + commit + tag + push: commits any loose file in the repo root
 
 ## Open questions / follow-ups
 - [ ] whois `registrant_country` to ISO codes: decided NOT now (2026-12-18)

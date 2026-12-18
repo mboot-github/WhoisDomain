@@ -13,6 +13,7 @@ The whois (cli) path is out of scope unless stated.
 - S2.2 Code uses `# ruff: ignore[...]` / `# ruff: file-ignore[...]`, not `# noqa`.
 - S2.3 One live lookup (google.com, rdap) on Python 3.14 only, 3 tries, 10 s apart.
 - S2.4 Offline rdap parsing test on all Python versions (no network).
+- S2.5 Lint job also runs `ruff format --check` and `mypy==2.5.0 --strict` on whoisdomain/ (Python 3.11).
 
 ## S3 rdap client
 - S3.1 Any failure while creating the rdap client or querying (network, TLS, rate limit) returns
@@ -59,7 +60,8 @@ The whois (cli) path is out of scope unless stated.
 - S8.3 Smoke test before push: `-V` equals tag, `-d google.com -j` has `.name`.
 - S8.4 Push multi-arch (amd64, arm64) `mbootgithub/whoisdomain:TAG` and `:latest`.
 - S8.5 Needs repo secrets `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN` (Docker Hub access token, read/write).
-- S8.6 Makefile `dockerPush` / `pypi` stay as manual fallback only.
+- S8.6 No manual release path: Makefile.pypi, Dockerfile-test, testpypi/twine scripts and `dockerPush` removed
+  (2026-12-18). Makefile.docker only builds and runs the image locally.
 - S8.7 Dockerfile: optional BuildKit secret `cacert` (CA bundle) mounted only for apk/pip step, not
   stored in image. Local: `make -f Makefile.docker docker_build CACERT=/etc/ssl/certs/ca-certificates.crt`.
 

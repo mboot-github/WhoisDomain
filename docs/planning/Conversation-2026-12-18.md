@@ -41,6 +41,10 @@
     (rdap client outside try, fixed in #75). Smoke test would have blocked the release.
 16. Docker PR #80 rebased (Spec/Tests numbering clash with #78/#79), merged, master CI green.
     analyzer-fixes rebased on master: analyzer Spec S8 -> S10, Tests T25-T32 -> T28-T35.
+17. Branch `makefile-cleanup` (on analyzer-fixes): CI lint job adds ruff format --check and mypy --strict
+    (both pass); removed Makefile.pypi, Dockerfile-test, bin/testTestPyPiUpload.sh, bin/OLD/upload_*,
+    testdocker / testdockerTestdata (used images make never built) and dockerPush. bin/test.sh found
+    stale (45/48 diffs, does rdap): not added to CI.
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).
