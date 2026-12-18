@@ -19,7 +19,7 @@ def main() -> int:
             print(f"attempt {attempt}: {type(e).__name__}: {e}")
         else:
             if d and d.name == DOMAIN and d.expiration_date and d.registrar:
-                print(f"ok: {d.name} registrar={d.registrar} expires={d.expiration_date} via={d.__lookup__}")
+                print(f"ok: {d.name} registrar={d.registrar} iana_id={d.registrar_iana_id} expires={d.expiration_date} via={d.__lookup__}")
                 return 0
             print(f"attempt {attempt}: unexpected result: {d and d.__dict__}")
         if attempt < TRIES:
