@@ -15,11 +15,11 @@ CACERT ?=
 , := ,
 CACERT_SECRET := $(if $(CACERT),--secret id=cacert$(,)src=$(CACERT))
 
+# local check of the image only; the release image is built, tested and pushed by
+# .github/workflows/create-release-from-tag.yml on each version tag
 docker: docker_build \
-		testdocker \
 		dockerRunLocal \
-		dockerTestdata \
-		testdockerTestdata
+		dockerTestdata
 
 docker_build:
 	export VERSION=$(shell cat work/version) && \
@@ -31,11 +31,6 @@ docker_build:
 		--tag $(WHAT)-$${VERSION} \
 		--tag $(WHAT) \
 		-f Dockerfile .
-
-testdocker:
-	docker image ls
-	docker container ls
-	docker run whoisdomain-test -t $(TEST_OPTIONS_ALL)
 
 dockerRunLocal:
 	export VERSION=$(shell cat work/version) && \
@@ -51,19 +46,3 @@ dockerTestdata:
 		$(WHAT)-$${VERSION} \
 		-f /testdata/DOMAINS.txt $(TEST_OPTIONS_ALL) 2>tmp/$@-2 | \
 		tee tmp/$@-1
-
-testdockerTestdata:
-	@export VERSION=$(shell cat work/version) && \
-	docker run \
-		-v ./testdata:/testdata \
-		$(WHAT)-$${VERSION}-test \
-		-f /testdata/DOMAINS.txt $(TEST_OPTIONS_ALL) 2>tmp/$@-2 | \
-		tee tmp/$@-1
-
-# prod push: normally done by .github/workflows/create-release-from-tag.yml on each version tag
-# (multi-arch, tags :VERSION and :latest); keep this only as a manual fallback
-dockerPush:
-	export VERSION=$(shell cat work/version) && \
-	docker image push \
-		--all-tags $(DOCKER_WHO)/$(WHAT)
-	docker run mbootgithub/whoisdomain -d google.com

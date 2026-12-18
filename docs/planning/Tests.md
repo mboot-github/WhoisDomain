@@ -7,7 +7,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T1 | S1.1, S1.2 | package installs and imports on 3.11-3.14 | CI smoke test (`getVersion()`) | pass (run 50284831167) |
 | T2 | S1.3 | Home Assistant call path unaffected | `whoisOnly=True` never creates WhoisRdap (code read, `q2()`) | verified |
 | T3 | S2.1, S2.2 | ruff clean with pinned version | CI lint job; local `ruff check whoisdomain/` | pass |
-| T4 | — | type check | `mypy --strict whoisdomain/` (needs types-redis) | pass, local only |
+| T4 | S2.5 | type check + format | CI lint job: `mypy --strict`, `ruff format --check` | pass local (mypy 2.5.0, py 3.11 target, ruff 0.17.8) |
 | T5 | S2.3, S4.1, S4.3 | live lookup google.com: registrar name + IANA id | CI `tests/ci_live_lookup.py` on 3.14 | pass |
 | T6 | S2.4, S4.2, S4.3 | registrar from raw: fn, org, structured org, JSContact, nested, missing, malformed | CI `tests/ci_rdap_registrar.py` (8 cases) | pass |
 | T7 | S2.4, S5.1-S5.3 | country: cc while redacted, registrar separate, name only, JSContact code/name, unknown, no entity | CI `tests/ci_rdap_registrar.py` (7 cases) | pass |
@@ -41,5 +41,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T33 | S10.8 | `ruff check` / `ruff format --check` / `mypy` on analizer/*.py | local venv | pass |
 
 ## Not covered yet
+- `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field
+  set and order, 45 of 48 differ) and it does rdap lookups (no `--whoisOnly`), always exits 0. Not CI-ready.
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
 - No test for thread-safety of the client cache (S3.2).
