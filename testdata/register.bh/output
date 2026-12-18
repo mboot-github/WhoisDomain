@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< register.bh >>>>>>>>>>>>>>>>>>>>
+name               str               'register.bh'
+tld                str               'bh'
+registrar          str               'Telecommunications Regulatory Authority (TRA)'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'Telecommunications Regulatory Authority (TRA)'
+registrant_country str               'BH'
+status             str               'ok https://icann.org/epp#ok'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ok https://icann.org/epp#ok']
+emails             list              ['dn@tra.org.bh']
+name_servers       list              ['ns02.trs-dns.com', 'ns02.trs-dns.net']
+dnssec             bool              True
+updated_date       datetime.datetime 2026-07-28 07:39:18.584000
+expiration_date    datetime.datetime 2027-05-28 23:59:59
+creation_date      datetime.datetime 2021-05-28 08:45:01
+_rdap_             dict              {}
+__lookup__         str               'whois'

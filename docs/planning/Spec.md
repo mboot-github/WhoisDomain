@@ -55,6 +55,9 @@ The whois (cli) path is out of scope unless stated.
 - S7.1 No duplicate ZZ keys (a later assignment silently replaced the earlier one).
 - S7.2 No keys that are not a real TLD form (the analyzer's vowel-stripped Indic keys).
 - S7.3 Servers match IANA: `.in` and Indian IDN TLDs use whois.nixiregistry.in.
+- S7.4 (IANA 2026-12) `.bh` and `xn--mgbcpq6gpa1a` (البحرين) use whois.bhregistry.bh; `.jo` uses whois.nic.net.jo
+  (no longer `_privateRegistry`; answer format unverified, `extend: com`). helsinki, juniper, xihuan are FORMER at
+  IANA and removed: lookups raise UnknownTldError.
 
 ## S8 Release automation (tag push `2.YYYYMMDD.N`)
 - S8.1 Workflow `create-release-from-tag.yml`: build sdist+wheel, PyPI (trusted publishing), GitHub release.

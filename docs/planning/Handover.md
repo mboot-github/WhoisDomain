@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-18, R14-R15 branch)
+# Handover (snapshot 2026-12-18, ZZ updates branch)
 
 ## State
-- master = 3609b56 (#98 docs), after #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = d33f525 (#99 R14-R15), after #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -9,19 +9,18 @@
 - `whoisdomain/version.py` = 2.20261218.1. A next release needs a new version (bin/build.sh bumps to the date).
 - CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
-- Branch `ci-packaging`: R14 (CI concurrency, package job, release timeouts / twine / after PyPI / notes from README
-  section, pinned Docker base), R15 (classifiers, dead excludes), dependabot docker + analyzer (S8.12-S8.16).
+- Branch `zz-updates`: .bh / البحرين -> whois.bhregistry.bh, .jo -> whois.nic.net.jo (unverified, T64),
+  helsinki / juniper / xihuan removed; testdata/register.bh; tests/ci_package.py checkIanaUpdates (S7.4, T63).
 - Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
 
 ## Where work stopped
-- ci-packaging ready for push + PR. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
+- zz-updates ready for push + PR. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
 
 ## Next steps
-1. Merge ci-packaging. CI now runs on PRs (not on branch pushes): check the PR's run, incl. job `package`.
-   Next release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
+1. Merge zz-updates. Then a release is due (#94, #95, #99, zz-updates). Next release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Optional: export `WhoisExceptionError` from the package.
 3. R14-R15 (CI/pyproject), R9-R11 (low), R16-R18 (cleanup: user decides per file).
-4. ZZ updates from the analyzer run (.jo, .bh / البحرين, retired helsinki/juniper/xihuan).
+4. Rerun the analyzer for stale `_privateRegistry` entries; .jo format (T64).
 5. Parser regression in CI: regenerate testdata/*/output with `--whoisOnly`, bin/test.sh fail on diff.
 6. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
 

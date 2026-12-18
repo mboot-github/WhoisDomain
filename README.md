@@ -158,6 +158,8 @@ see the Analizer directory and `make suggest`.
 - requires whodap >= 0.2.0 (was declared as >= 0.1.16, which does not work); redis as extra: `pip install whoisdomain[redis]`
 - `from whoisdomain import *` works without redis installed
 - `.cf`: domain name pattern added (every `.cf` lookup returned no data); `.iq`: whois server name fixed
+- `.bh` and `.البحرين` use the new server whois.bhregistry.bh; `.jo` now has a whois server (whois.nic.net.jo);
+  `.helsinki`, `.juniper` and `.xihuan` were retired by IANA and removed
 - a whois date in an unknown format no longer fails the whole query: that date is None and a warning is logged;
   new option `strictDates=True` raises `UnknownDateFormatError` as before (the `whoisdomain` cli keeps raising).
   More formats parse: a trailing ` UTC` / ` GMT`, more than 6 fraction digits; `.ml` falls back to the general formats

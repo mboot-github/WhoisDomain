@@ -32,7 +32,7 @@
       R12 iq server, cf domain_name; tests/ci_package.py (S12, T47-T50)
 - [x] Branch review-r4-r7: R4 unknown dates -> None (strictDates), R5 cache, R6 pc copy, R7 partial answer;
       tests/ci_lookup.py (S13, T51-T55); README "next release" notes (merged as #95)
-- [x] Branch ci-packaging: R14 (concurrency, timeouts, twine check, release after PyPI, notes = README section,
+- [x] #99 ci-packaging: R14 (concurrency, timeouts, twine check, release after PyPI, notes = README section,
       pinned base image), R15 (classifiers, dead excludes), dependabot docker + analyzer (S8.12-S8.16, T58-T62)
 - [x] #96 README.md on Docker Hub, workflow dockerhub-description.yml, called by release (S8.11); T56 pass (manual run)
 
@@ -43,8 +43,11 @@
 - [ ] Export `WhoisExceptionError` (base of all exceptions) from `whoisdomain`: not exported now
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
 - [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
-- [ ] ZZ updates found by the fresh analyzer run, new branch: `.jo` -> whois.nic.net.jo,
-      `xn--mgbcpq6gpa1a` (البحرين) and `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan retired at IANA
+- [x] ZZ updates (branch zz-updates, S7.4, T63): `.jo` -> whois.nic.net.jo, `xn--mgbcpq6gpa1a` (البحرين) and
+      `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan removed; testdata/register.bh
+- [ ] T64: .jo answer format (port 43 timed out here); add patterns if `extend: com` does not parse it
+- [ ] Many `_privateRegistry` entries say "no whois server found in iana" (e.g. info, jm, kh): rerun the analyzer
+      and compare with IANA; some may have a server now
 
 ## Found in crosscheck
 - [x] `work/version` removed; version.py is the single source (S8.9, branch `work-version`).
