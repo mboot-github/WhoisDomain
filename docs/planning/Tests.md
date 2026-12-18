@@ -40,6 +40,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T35 | S10.4 | full rebuild from json, then investigateTld: same findings as the HTML-scraped db | `tmp/analyzer/json-db.*` vs `fresh-db.*` | pass: same findings; ~2 min instead of ~15; rtl names without bidi marks; txt cross-check silent |
 | T33 | S10.8 | `ruff check` / `ruff format --check` / `mypy` on analizer/*.py | local venv | pass |
 | T36 | S2.6 | `make check`, `make format`, `make mypy` pass with pinned versions; python pick with 3.9/3.10/3.11/3.12 listed gives 3.11 | local | pass |
+| T37 | S9.2 | `-V` == `--Version` == getVersion(); `-S` == `--SupportedTld`, contains com | CI `tests/ci_cli.py`; fails on the old code | pass local |
+| T38 | S8.8 | tag check passes for 2.20261218.1, fails for 2.20261218.2; local build gives the expected wheel/sdist names | local, same shell as the workflow step | pass; real run on next tag |
 
 ## Not covered yet
 - `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field

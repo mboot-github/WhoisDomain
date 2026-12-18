@@ -66,6 +66,9 @@ jobs:
       - name: Offline internationalized / right-to-left domains
         run: python tests/ci_idn.py
 
+      - name: Command line options
+        run: python tests/ci_cli.py
+
       # one live lookup of a stable domain; only on the newest Python to keep requests low
       - name: Live lookup (google.com)
         if: matrix.python-version == '3.14'

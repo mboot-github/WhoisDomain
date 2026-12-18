@@ -52,6 +52,9 @@
     work/version is stale (2.20260805.2), release workflow has no tag == version.py check before PyPI,
     `--Version` / `--SupportedTld` long options never match. Plan.md rewritten, docs/Docker.md updated
     (version tags, arm64, local CACERT build), Handover.md rewritten.
+20. #84 merged. Branch `version-checks`: release build job fails early when tag != version.py, checks
+    wheel/sdist names; `--Version` / `--SupportedTld` fixed; tests/ci_cli.py in CI (fails on old code).
+    Found: `-I` / `--IgnoreReturncode` has no handler.
 
 Working notes: Claude's gh is read-only and has no GitHub SSH key; user pushes via git SSH and
 opens PRs in the browser. Files for the user go in ./tmp (gitignored).

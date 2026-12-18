@@ -33,8 +33,9 @@
 - [ ] `work/version` (tracked) is 2.20260805.2, version.py is 2.20261218.1. Makefile.docker and
       bin/testLocalWhl.sh read work/version; bin/build.sh rewrites it. Running `make -f Makefile.docker`
       before the next build.sh builds an old version.
-- [ ] Release workflow does not check tag == version.py before PyPI upload; a mismatch is only caught by
-      the Docker smoke test, after PyPI is already published. Add an early check in the build job.
+- [x] Release workflow checks tag == version.py before anything is published (S8.8, branch `version-checks`)
+- [x] `--Version` / `--SupportedTld` fixed, CI test tests/ci_cli.py (S9.2, branch `version-checks`)
+- [ ] `-I` / `--IgnoreReturncode` is accepted but never handled: the option has no effect
 
 ## Open questions / follow-ups
 - [ ] CI parser regression: regenerate testdata/*/output with `--whoisOnly`, make bin/test.sh fail on diff, add to CI
@@ -51,4 +52,3 @@
 - [ ] Manual tests T9-T13 could become CI tests with mocked HTTP
 - [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR
 - [ ] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS)
-- [ ] CLI `--Version` long option: main.py tests `opt in {"-V", "Version"}` (no `--`), same for `SupportedTld`

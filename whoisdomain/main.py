@@ -615,12 +615,12 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
 
     # CLAUDE: Better still, migrate the CLI from getopt to argparse.
     for opt, arg in opts:
-        if opt in {"-S", "SupportedTld"}:
+        if opt in {"-S", "--SupportedTld"}:
             for tld in sorted(whois.validTlds()):
                 print(tld)
             sys.exit(0)
 
-        if opt in {"-V", "Version"}:
+        if opt in {"-V", "--Version"}:
             print(whois.getVersion())
             sys.exit(0)
 
