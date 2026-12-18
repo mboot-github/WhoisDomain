@@ -231,7 +231,7 @@ class WhoisParser:
 
         return []
 
-    def _cleanupWhoisResponse(  # noqa: C901
+    def _cleanupWhoisResponse(  # ruff: ignore[complex-structure]
         self,
     ) -> str:
         tmp2: list[str] = []

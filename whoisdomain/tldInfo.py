@@ -65,7 +65,7 @@ class TldInfo:
         # we inhert all except extend or _extend
         cleanResultDict: dict[str, Any] = {}
         for key, val in resultDict.items():
-            cleanResultDict[key] = val  # noqa: PERF403
+            cleanResultDict[key] = val  # ruff: ignore[manual-dict-comprehension]
 
         return cleanResultDict
 

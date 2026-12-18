@@ -1,5 +1,6 @@
 import logging
-from typing import Any
+import threading
+from typing import Any, cast
 
 # import tld
 import whodap
@@ -10,28 +11,148 @@ from .data_response import DataResponse
 
 logger = logging.getLogger(__name__)
 
+# One DNSClient per trust mode, created on first use and reused:
+# new_client() downloads the IANA rdap bootstrap file, so do that once per process, not per query.
+_CLIENTS: dict[bool, whodap.DNSClient] = {}
+_CLIENTS_LOCK = threading.Lock()
+
+# vcardArray is ["vcard", [items]]; each item is [name, params, type, value]
+_VCARD_ARRAY_LEN = 2
+_VCARD_ITEM_LEN = 4
+
+
+def _makeClient(*, useTruststore: bool) -> whodap.DNSClient:
+    if not useTruststore:
+        return cast("whodap.DNSClient", whodap.DNSClient.new_client())
+
+    # Verify with the OS trust store (truststore is a dependency of httpcore2, so it is always present).
+    # Needed behind TLS-inspecting proxies whose CA certificates fail the strict X.509 checks of Python >= 3.13.
+    import ssl  # ruff: ignore[import-outside-top-level]
+
+    import httpx2  # ruff: ignore[import-outside-top-level]
+    import truststore  # ruff: ignore[import-outside-top-level]
+
+    httpxClient = httpx2.Client(
+        verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),
+        follow_redirects=True,
+        timeout=10,
+    )
+    try:
+        client = cast("whodap.DNSClient", whodap.DNSClient.new_client(httpx_client=httpxClient))
+    except Exception:
+        httpxClient.close()
+        raise
+    return client
+
+
+def _getClient(*, useTruststore: bool) -> whodap.DNSClient:
+    with _CLIENTS_LOCK:
+        client = _CLIENTS.get(useTruststore)
+        if client is None:
+            # on failure nothing is cached, so the next query tries again
+            client = _makeClient(useTruststore=useTruststore)
+            _CLIENTS[useTruststore] = client
+        return client
+
 
 class WhoisRdap:
-    def __init__(self) -> None:
-        self.dnsc = whodap.DNSClient.new_client()  # make sure we cache the primary looup for the tld rdap servers
+    def __init__(self, *, useTruststore: bool = False) -> None:
+        self.useTruststore = useTruststore
 
     @classmethod
     def fld(cls, domain: str) -> str | None:
         return str(domain).split(".")[-1]
 
     def do_one_domain(self, domain: str) -> DataResponse:
+        # any failure, including setting up the client (network, TLS), returns status False
+        # so the caller can fall back to whois
         try:
+            dnsc = _getClient(useTruststore=self.useTruststore)
             a = str(domain).split(".")
             dom = ".".join(a[:-1])
             xtld = a[-1]
-            resp = self.dnsc.lookup(dom, xtld)
-            return DataResponse(status=True, data=resp.to_whois_dict())
+            resp = dnsc.lookup(dom, xtld)
+            # keys are WHOISKeys (a str Enum), so plain str keys address the same entries
+            data = cast("dict[str, Any]", resp.to_whois_dict())
+            self.add_registrar_from_raw(data, resp.to_dict())
+            return DataResponse(status=True, data=data)
         except NotImplementedError as e:
             msg = f"Exception: {e}"
             return DataResponse(status=False, message=msg)
         except Exception as e:
             msg = f"Exception: {e}"
             return DataResponse(status=False, message=msg)
+
+    # registries fill the registrar entity in different ways; whodap only reads the vCard "fn",
+    # so look at the raw response ourselves for what it misses.
+
+    @classmethod
+    def _registrar_entities(cls, entities: Any) -> list[dict[str, Any]]:
+        # registrar entities, also when nested inside another entity
+        found: list[dict[str, Any]] = []
+        if not isinstance(entities, list):
+            return found
+        for e in entities:
+            if not isinstance(e, dict):
+                continue
+            if "registrar" in (e.get("roles") or []):
+                found.append(e)
+            found.extend(cls._registrar_entities(e.get("entities")))
+        return found
+
+    @classmethod
+    def _name_from_vcard(cls, entity: dict[str, Any]) -> str:
+        # vcardArray: ["vcard", [[name, params, type, value], ...]]; prefer "fn", then "org"
+        vcard = entity.get("vcardArray")
+        if not (isinstance(vcard, list) and len(vcard) == _VCARD_ARRAY_LEN and isinstance(vcard[1], list)):
+            return ""
+        values: dict[str, str] = {}
+        for item in vcard[1]:
+            if not (isinstance(item, list) and len(item) >= _VCARD_ITEM_LEN and item[0] in {"fn", "org"}):
+                continue
+            v = item[3]
+            if isinstance(v, list):  # org can be structured: [org, unit, ...]
+                v = " ".join(str(x) for x in v if x)
+            if isinstance(v, str) and v.strip():
+                values.setdefault(item[0], v.strip())
+        return values.get("fn") or values.get("org") or ""
+
+    @classmethod
+    def _name_from_jscontact(cls, entity: dict[str, Any]) -> str:
+        # JSContact card (RFC 9553, rdap-jscontact), used e.g. by .kr instead of a vCard
+        card = entity.get("jscontact_card")
+        if not isinstance(card, dict):
+            return ""
+        name = card.get("name")
+        if isinstance(name, dict) and isinstance(name.get("full"), str) and name["full"].strip():
+            return str(name["full"]).strip()
+        orgs = card.get("organizations")
+        if isinstance(orgs, dict):
+            for org in orgs.values():
+                if isinstance(org, dict) and isinstance(org.get("name"), str) and org["name"].strip():
+                    return str(org["name"]).strip()
+        return ""
+
+    @classmethod
+    def _iana_id(cls, entity: dict[str, Any]) -> str:
+        for pid in entity.get("publicIds") or []:
+            if not isinstance(pid, dict):
+                continue
+            if str(pid.get("type", "")).strip().lower() == "iana registrar id" and pid.get("identifier"):
+                return str(pid["identifier"]).strip()
+        return ""
+
+    @classmethod
+    def add_registrar_from_raw(cls, data: dict[str, Any], raw: dict[str, Any]) -> None:
+        # fill registrar_name when whodap found none, and add registrar_iana_id ("" if not published)
+        data["registrar_iana_id"] = ""
+        for entity in cls._registrar_entities(raw.get("entities")):
+            if not data.get("registrar_name"):
+                name = cls._name_from_vcard(entity) or cls._name_from_jscontact(entity)
+                if name:
+                    data["registrar_name"] = name
+            if not data["registrar_iana_id"]:
+                data["registrar_iana_id"] = cls._iana_id(entity)
 
     @classmethod
     def get_registrant(cls, data: dict[str, Any]) -> tuple[str, str]:
@@ -61,13 +182,14 @@ class WhoisRdap:
 
     @classmethod
     def get_registrar(cls, data: dict[str, Any]) -> str:
+        # prefer the name; email/phone only as a last resort identifier
         ll = [
-            "registrar_email",
             "registrar_name",
+            "registrar_email",
             "registrar_phone",
         ]
         for k in ll:
-            if data[k]:
+            if data.get(k):
                 return str(data[k])
 
         return ""
@@ -92,7 +214,7 @@ class WhoisRdap:
         return r
 
     @classmethod
-    def map_data_to_whoisdomain(  # noqa: C901 # is too complex
+    def map_data_to_whoisdomain(  # ruff: ignore[complex-structure] # is too complex
         cls,
         data: dict[str, Any],
         *,
@@ -134,6 +256,7 @@ class WhoisRdap:
 
         rr["registrant"], rr["registrant_country"] = cls.get_registrant(data)
         rr["registrar"] = cls.get_registrar(data)
+        rr["registrar_iana_id"] = data.get("registrar_iana_id") or ""
 
         if with_rdap_whois:
             rr["_rdap_"] = data

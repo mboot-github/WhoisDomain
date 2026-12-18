@@ -37,6 +37,7 @@ WithNoIgnoreWww: bool = False
 
 RdapOnly: bool = False
 WhoisOnly: bool = False
+UseTruststore: bool = False
 
 
 class ResponseCleaner:
@@ -116,7 +117,7 @@ class ResponseCleaner:
 
         return sections2
 
-    def cleanupWhoisResponse(  # noqa: C901
+    def cleanupWhoisResponse(  # ruff: ignore[complex-structure]
         self,
         *,
         verbose: bool = False,
@@ -240,7 +241,8 @@ def testItem1(
         WithStripHttpStatus, \
         WithNoIgnoreWww, \
         RdapOnly, \
-        WhoisOnly
+        WhoisOnly, \
+        UseTruststore
 
     pc = whois.ParameterContext(
         ignore_returncode=IgnoreReturncode,
@@ -255,6 +257,7 @@ def testItem1(
         noIgnoreWww=WithNoIgnoreWww,
         whoisOnly=WhoisOnly,
         rdapOnly=RdapOnly,
+        useTruststore=UseTruststore,
     )
 
     # use the new query (can also simply use q2()
@@ -310,7 +313,7 @@ def errorItem(d: str, e: Any, what: str = "Generic") -> None:
     print(message)
 
 
-def testDomains(aList: list[str]) -> None:  # noqa: C901
+def testDomains(aList: list[str]) -> None:  # ruff: ignore[complex-structure]
     for d in aList:
         # skip empty lines
         if not d:
@@ -513,6 +516,13 @@ def usage() -> None:
         read the input file specified and run the same cleanup as in whois.query,
         then exit
 
+    [ --rdapOnly | --whoisOnly ]
+        only use rdap (https) or only use the whois cli; default: rdap first, whois as fallback
+
+    [ --useTruststore ]
+        rdap: verify certificates with the OS trust store (truststore),
+        for TLS-inspecting proxies whose CA fails the strict checks of Python >= 3.13
+
     # test two domains with verbose and IgnoreReturncode
     example: {name} -v -I -d meta.org -d meta.com
 
@@ -546,8 +556,8 @@ def showFailures() -> None:
                 print(i, j, Failures[i][j])
 
 
-def main() -> None:  # noqa: C901,PLR0915
-    global PrintJson, Verbose, IgnoreReturncode, PrintGetRawWhoisResult, Ruleset, SIMPLISTIC, WithRedacted, TestAllTld, TestRunOnly, WithPublicSuffix, WithExtractServers, WithStripHttpStatus, WithNoIgnoreWww, RdapOnly, WhoisOnly  # noqa: E501  # pylint: disable=line-too-long
+def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
+    global PrintJson, Verbose, IgnoreReturncode, PrintGetRawWhoisResult, Ruleset, SIMPLISTIC, WithRedacted, TestAllTld, TestRunOnly, WithPublicSuffix, WithExtractServers, WithStripHttpStatus, WithNoIgnoreWww, RdapOnly, WhoisOnly, UseTruststore  # ruff: ignore[line-too-long]  # pylint: disable=line-too-long
 
     name: str = pathlib.Path(sys.argv[0]).name
     SIMPLISTIC = True
@@ -582,6 +592,7 @@ def main() -> None:  # noqa: C901,PLR0915
                 "withNoIgnoreWww",
                 "rdapOnly",
                 "whoisOnly",
+                "useTruststore",
             ],
         )
     except getopt.GetoptError:
@@ -712,6 +723,9 @@ def main() -> None:  # noqa: C901,PLR0915
 
         if opt == "--whoisOnly":
             WhoisOnly = True
+
+        if opt == "--useTruststore":
+            UseTruststore = True
 
     msg = f"{name} SIMPLISTIC: {SIMPLISTIC}"
     log.debug(msg)

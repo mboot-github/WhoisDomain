@@ -4,7 +4,7 @@ Isolates all date parsing in one place.
 str_to_date() is the only entry point
 """
 
-import datetime
+import datetime as dt
 import logging
 import re
 
@@ -88,7 +88,7 @@ def str_to_date(
     text: str,
     *,
     tld: str | None = None,
-) -> datetime.datetime | None:
+) -> dt.datetime | None:
     text = text.strip().lower()
 
     noDate = [
@@ -127,7 +127,7 @@ def str_to_date(
     # %d %B %Y at %H:%M %S.%f
     if tld and tld in _CUSTOM_DATE_FORMATS:
         return (
-            datetime.datetime.strptime(
+            dt.datetime.strptime(
                 text,
                 _CUSTOM_DATE_FORMATS[tld],
             )
@@ -137,14 +137,14 @@ def str_to_date(
 
     for f in _DATE_FORMATS:
         try:
-            z = datetime.datetime.strptime(text, f).astimezone().replace(tzinfo=None)
+            z = dt.datetime.strptime(text, f).astimezone().replace(tzinfo=None)
             if z.tzinfo is None:
-                z = z.replace(tzinfo=datetime.timezone.utc)
-        except ValueError as v:  # noqa: PERF203
+                z = z.replace(tzinfo=dt.UTC)
+        except ValueError as v:
             _ = v
         else:
             # CLAUDE FIX
-            return z.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+            return z.astimezone(dt.UTC).replace(tzinfo=None)
 
     msg = f"Unknown date format: '{text}'"
     raise UnknownDateFormatError(msg)
