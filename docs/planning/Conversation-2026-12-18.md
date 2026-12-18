@@ -19,12 +19,20 @@
    `registrar_country`, generated name table. User bumped version to 2.20261218.1 and started README entry.
 7. All three PRs merged. Whois country codes: not now.
 8. Created docs/planning on branch `docs-planning`.
-9. Analyzer branch pushed, CI green (run 50301218040). Makefiles reviewed: PyPI + GitHub release
+9. Analyzer code review (report only). Found among others: oneTld strips Indic vowel signs (source of
+   15 mangled ZZ keys), quoted values and 'NULL' text in the db, no cache expiry, broken retry loop, vtmp/ in git.
+10. Right-to-left domains: branch `idn-rtl` (#78): bidi cleanup + IDNA2008 for all lookups, whois always
+    gets punycode (user decision), rdap for unicode domains. Merged.
+11. Branch `zz-cleanup` (#79): 18 dead duplicates, 15 mangled keys removed, .in servers -> whois.nixiregistry.in. Merged.
+12. Branch `analyzer-fixes`: review fixes. While testing found that IANA changed its site layout (list
+    columns, detail pages): the crawler could not build a db any more; parsing now by header name / label,
+    old and new layout. Full rebuild tested in a scratch dir (TLS workaround only in the test wrapper).
+13. Analyzer branch pushed, CI green (run 50301218040). Makefiles reviewed: PyPI + GitHub release
    already on tag; Docker push still manual (Docker Hub has only `:latest`, 2026-08-05; the
    `whoisdomain-VERSION` tag of make was a separate repo name, never pushed). Branch
    `ci-docker-release`: docker job (wait PyPI, smoke test, multi-arch push :TAG + :latest).
    Local docker build blocked by TLS proxy (alpine CDN), so untested locally.
-10. actionlint clean. Proxy workaround: BuildKit secret `cacert` (optional, not in image),
+14. actionlint clean. Proxy workaround: BuildKit secret `cacert` (optional, not in image),
     `CACERT=` in Makefile.docker. Local smoke test found bug: `-j` crashed on `updated_date`
     (datetime) -> `json.dumps(default=str)`. Published 2.20260806.3 image also fails behind proxy
     (rdap client outside try, fixed in #75). Smoke test would have blocked the release.

@@ -39,7 +39,7 @@ class IanaDatabase:
         cur: Any = self.conn.cursor()
 
         try:
-            result = cur.execute(sql, data) if data else cur.execute(sql)
+            result = cur.execute(sql, data) if data is not None else cur.execute(sql)
 
         except Exception as e:
             print(sql, data, e, file=sys.stderr)
@@ -56,7 +56,7 @@ class IanaDatabase:
         cur: Any = self.conn.cursor()
 
         try:
-            result = cur.execute(sql, data) if data else cur.execute(sql)
+            result = cur.execute(sql, data) if data is not None else cur.execute(sql)
 
             if withCommit:
                 self.conn.commit()
@@ -97,34 +97,26 @@ CREATE TABLE IF NOT EXISTS IANA_PSL (
     def prepData(
         self,
         columns: list[str],
-        values: list[str],
+        values: list[Any],
     ) -> tuple[str, str, list[Any]]:
+        # values are passed as sql parameters: store them as they are (no added quotes),
+        # None becomes a real NULL, lists/dicts are stored as json text
         cc = "`" + "`,`".join(columns) + "`"
 
-        data = []
-        vvv = []
-        i = 0
-        while i < len(values):
-            v = "NULL"
-            if values[i] is not None:
-                v = values[i]
-                if not isinstance(v, str) and not isinstance(v, int):
-                    v = json.dumps(v, ensure_ascii=False)
-                if isinstance(v, str):
-                    v = "'" + v + "'"
-                if isinstance(v, int):
-                    v = int(v)
-            data.append(v)
-            vvv.append("?")
-            i += 1
+        data: list[Any] = []
+        for v in values:
+            if v is None or isinstance(v, (str, int)):
+                data.append(v)
+            else:
+                data.append(json.dumps(v, ensure_ascii=False))
 
-        vv = ",".join(vvv)
+        vv = ",".join("?" for _ in values)
         return cc, vv, data
 
     def makeInsOrUpdSqlTld(
         self,
         columns: list[str],
-        values: list[str],
+        values: list[Any],
     ) -> tuple[str, list[Any]]:
         cc, vv, data = self.prepData(columns, values)
         return (
@@ -142,12 +134,12 @@ INSERT OR REPLACE INTO IANA_TLD (
         self,
         tld: str,
     ) -> tuple[str, list[Any]]:
-        return f"DELETE FROM IANA_TLD WHERE Link = '{tld}';"
+        return "DELETE FROM IANA_TLD WHERE Link = ?;", [tld]
 
     def makeInsOrUpdSqlPsl(
         self,
         columns: list[str],
-        values: list[str],
+        values: list[Any],
     ) -> tuple[str, list[Any]]:
         cc, vv, data = self.prepData(columns, values)
 
@@ -166,7 +158,7 @@ INSERT OR REPLACE INTO IANA_PSL (
         self,
         tld: str,
     ) -> tuple[str, list[Any]]:
-        return f"DELETE FROM IANA_PSL WHERE Tld = '{tld}';"
+        return "DELETE FROM IANA_PSL WHERE Tld = ?;", [tld]
 
     def getAllDataTld(self) -> tuple[Any, Any]:
         sql = """

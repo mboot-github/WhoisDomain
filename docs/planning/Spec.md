@@ -64,3 +64,16 @@ The whois (cli) path is out of scope unless stated.
 
 ## S9 CLI json output
 - S9.1 `-j` serializes all datetime fields (incl. `updated_date`) as `str()`; was TypeError on master.
+
+## S10 Analyzer (analizer/)
+- S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
+  `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.
+- S10.2 Suggestions are only printed for the link (punycode) name; ZZ needs no unicode alias keys (S6.4).
+- S10.3 The database stores plain values and real NULL, always through sql parameters; old databases
+  (quoted text, 'NULL' text) are still read correctly.
+- S10.4 The crawler reads the IANA list by column header name and works with the old and the 2026 layout;
+  only Active TLDs are kept, the others are deleted from the db.
+- S10.5 HTTP: responses expire after `CacheTime`; HTTP errors are retried and then raise; no endless or silent failure.
+- S10.6 DNS: the configured resolver is used; NXDOMAIN / no answer is not retried.
+- S10.7 PSL `Level` is the number of labels (com = 1, co.uk = 2).
+- S10.8 Analyzer code passes ruff 0.17.8 and mypy; Makefile uses the lowest installed Python >= 3.11.

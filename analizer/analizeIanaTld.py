@@ -49,13 +49,9 @@ def doOnePslEntry(
     pg: PslGrabber,
     verbose: bool = False,
 ) -> None:
-    n = 0
     z = z.split(maxsplit=1)[0]
-    if "." in z:
-        tld = z.split(".")[-1]
-        n = len(z.split("."))
-    else:
-        tld = z
+    tld = z.split(".")[-1]
+    n = len(z.split("."))  # number of labels: com = 1, co.uk = 2
 
     sql, data = iad.makeInsOrUpdSqlPsl(
         pg.ColumnsPsl(),
@@ -127,19 +123,18 @@ def xMain() -> None:
     iad = prepDb(dbFileName, verbose)
 
     # process deleted tld's (not currently active)
-    xx = iac.getDeleted()
-    for tld in xx:
-        sql = iad.makeDelSqlTld(tld)
-        iad.doSql(sql)
+    for tld in iac.getDeleted():
+        sql, data = iad.makeDelSqlTld(tld)
+        iad.doSql(sql, data)
 
-        sql = iad.makeDelSqlPsl(tld)
-        iad.doSql(sql)
+        sql, data = iad.makeDelSqlPsl(tld)
+        iad.doSql(sql, data)
 
     # process all known tld's
-    xx = iac.getResults()
-    for item in xx["data"]:
+    results = iac.getResults()
+    for item in results["data"]:
         sql, data = iad.makeInsOrUpdSqlTld(
-            xx["header"],
+            results["header"],
             item,
         )
         iad.doSql(sql, data)

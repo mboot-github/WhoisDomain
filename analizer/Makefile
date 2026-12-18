@@ -7,8 +7,8 @@ export SHELL
 VENV := ./vtmp/
 export VENV
 
-# tested on 3.10-3.14
-MIN_PYTHON_VERSION := $(shell basename $$( ls /usr/bin/python3.[0-9][0-9] | awk '{print $0; exit}' ) )
+# the lowest installed python >= 3.11 (the minimal version of whoisdomain)
+MIN_PYTHON_VERSION := $(shell ls /usr/bin/python3.[0-9]* 2>/dev/null | grep -E 'python3\.[0-9]+$$' | sort -V | awk -F. '$$NF >= 11 {print; exit}' | xargs -r basename)
 export MIN_PYTHON_VERSION
 
 PIP_INSTALL := pip3 -q \
@@ -23,13 +23,13 @@ PY_FILES := *.py
 MYPY_INSTALL := \
 	types-requests \
 	types-python-dateutil \
-	spectra-assure-sdk
+	types-beautifulsoup4
 
 COMMON_VENV := rm -rf $(VENV); \
 	$(MIN_PYTHON_VERSION) -m venv $(VENV); \
 	source ./$(VENV)/bin/activate;
 
-.PHONEY: clean prep
+.PHONY: all clean realclean cleanupVenv prep format check test
 
 # ==========================================
 
@@ -37,7 +37,7 @@ all: clean prep test
 
 # ---------------------------
 clean: cleanupVenv
-	rm -f *.1 *.2 *.log *.tmp  1 2
+	rm -f *.1 *.2 *.log *.tmp  1 2 registrar-ids-1.csv
 	rm -rf .mypy_cache
 	# rm -f IanaDb.sqlite # dont remove during testing
 	rm -rf .iana_cache/ .psl_cache/

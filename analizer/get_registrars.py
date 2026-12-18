@@ -12,17 +12,18 @@ FILE_NAME: str = "registrar-ids-1.csv"
 FILE_URL: str = f"https://www.iana.org/assignments/registrar-ids/{FILE_NAME}"
 
 
-def getFileFromUrl(fileName: str, url: str) -> None:
+def getFileFromUrl(fileName: str, url: str) -> str:
     r = requests.get(
         url,
         allow_redirects=True,
         timeout=300,
     )
+    r.raise_for_status()  # do not save an error page as the csv
     pathlib.Path(fileName).write_bytes(r.content)
     return fileName
 
 
-def readCsvFile(fileName: str):
+def readCsvFile(fileName: str) -> list[list[str]]:
     result: list[list[str]] = []
     with pathlib.Path(fileName).open("r", encoding="utf8") as csv_file:
         csv_reader = csv.reader(csv_file, delimiter=",")
@@ -64,7 +65,7 @@ def xMain() -> None:
             hostList.append(host)
 
         res = get_tld(rdap, fail_silently=True, as_object=True)
-        if res is None:
+        if res is None or isinstance(res, str):
             continue
 
         tld = res.tld

@@ -1,42 +1,43 @@
 # Handover (snapshot 2026-12-18)
 
 ## State
-- master = 3663651 "Rdap country (#76)"; contains #74, #75, #76. Version 2.20261218.1 (not tagged yet).
-- CI green on 3.11-3.14 (lint, smoke, offline rdap test, live google.com lookup on 3.14).
-- This branch `docs-planning`: docs only.
+- master = a8c9a46 "ZZ cleanup ... (#79)"; contains #74-#79. Version 2.20261218.1, not tagged (release on hold).
+- Branch `analyzer-fixes` (this work, to be pushed by the user): analizer/ fixes + docs. No library code changed.
+
+## What analyzer-fixes does
+- oneTld: names via library `domainToAscii` (IDNA2008); no more `\w` stripping (cause of the 15 mangled
+  Indic ZZ keys); suggestions only for the punycode name; fixed broken `"extend": in"` print; donuts check;
+  reads real NULL and old quoted 'NULL' values (`_fromDb`).
+- ianaDatabase: plain values + real NULL via parameters; delete statements parameterized.
+- ianaCrawler: IANA 2026 site layout (list by header name, detail label/value divs; old layout still works);
+  only Active TLDs kept; cache expiry; retry loop with status check and raise; configured resolver;
+  NXDOMAIN not retried.
+- pslGrabber: cache expiry, raise_for_status. PSL Level = number of labels (com = 1).
+- get_registrars: raise_for_status, types. Makefile: .PHONY, Python >= 3.11 pick, mypy stubs.
+  pyproject py311; requirements + idna, requests. vtmp/ removed from git (already gitignored).
 
 ## Where work stopped
-- All planned code merged. Next step is the release tag.
+- Committed on `analyzer-fixes`; user pushes and opens the PR.
 
 ## Next steps
-1. `git tag 2.20261218.1 origin/master && git push origin 2.20261218.1` (user does pushes) -> publish workflow.
-2. Check release workflow run; then release/artifact cleanup check (see global rules).
-3. Pick from Plan.md "Open questions".
+1. Push, PR, CI (CI does not lint analizer/; library lint unchanged).
+2. ZZ updates from the fresh run (Plan.md): .jo, .bh / البحرين, retired helsinki/juniper/xihuan. New branch.
+3. Release tag when the user says so.
 
-## Open decisions
-- whois `registrant_country` to ISO codes: not now.
-- Whois fallback when rdap registrar is empty (.fi): declined for now.
-
-## How to run / test
-- Lint: `pip install ruff==0.17.8 && ruff check whoisdomain/ && ruff format --check whoisdomain/`
-- Types: `mypy --strict whoisdomain/` (with types-redis, types-requests, python-dateutil)
-- Offline rdap parsing: `pip install . && python tests/ci_rdap_registrar.py`
-- Live: `python tests/ci_live_lookup.py` (behind the company proxy use `whoisdomain.query(..., useTruststore=True)`)
-- Whois regression offline: `TEST_WHOIS_PYTHON=$PWD/testdata ./test2.py --whoisOnly -d <domain>`
-  for each `testdata/<domain>/input`; compare output with master.
-- Country table: `bin/make_country_codes.py > whoisdomain/strings/countryCodes.py` (needs iso-codes package).
+## How to run / test the analyzer
+- `cd analizer; rm IanaDb.sqlite; make IanaDb.sqlite; make test` (about 15 min, ~1600 IANA pages, cached).
+- Behind the company proxy (Python >= 3.13 strict X.509 + requests uses certifi) the crawl fails;
+  test wrapper used: patch `urllib3.util.ssl_` and `urllib3.connection.create_urllib3_context` to clear
+  VERIFY_X509_STRICT, and `REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt`. Not in the code.
+- Lint: `ruff check analizer/*.py` (ruff 0.17.8), `MYPYPATH=.. mypy --ignore-missing-imports *.py` in analizer/.
+- Checks used: `tmp/analyzer/check_db.py`, `tmp/analyzer/check_crawler_live.py`; outputs before/after/fresh-db.
 
 ## Gotchas
-- Claude's gh token is read-only; no GitHub SSH key. User pushes; give commands, PRs via compare URL.
-  Check the remote head after the user pushes (pushes raced with local commits twice).
-- Local Python 3.14 + company proxy: rdap fails without `useTruststore` (proxy CA not RFC 5280 strict).
-- System pip is PEP 668 locked: use a venv. `whois` binary not installed locally.
-- ruff preview rules change between versions; bump the pin deliberately and check renamed rule names.
-- whodap keys are `WHOISKeys` (str Enum); plain str keys work.
-- testdata whois inputs are old; registrar differences vs live rdap are often real changes.
+- Claude's gh is read-only, no GitHub SSH key: user pushes; PR via compare URL. Check remote head after push.
+- `git fetch origin` (SSH) fails for Claude: use `git fetch https://github.com/mboot-github/WhoisDomain.git master`.
+- IANA "URL for registration services" is gone; RegistrationUrl now holds "Website".
+- IANA type names on the new list are fewer (sponsored / generic-restricted / infrastructure are now generic / special-use).
 
 ## Files to read first
-- `whoisdomain/whois_rdap.py` (client cache, registrar/country from raw)
-- `whoisdomain/__init__.py` `q2()` (rdap first, whois fallback)
-- `tests/ci_rdap_registrar.py`, `.github/workflows/lint.yml`
-- `docs/planning/Spec.md`, `Plan.md`, `Tests.md`
+- `analizer/oneTld.py`, `analizer/ianaCrawler.py`, `analizer/ianaDatabase.py`
+- `docs/planning/Spec.md` S10, `Plan.md`, `Tests.md` T28-T33
