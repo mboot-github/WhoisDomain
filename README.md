@@ -39,7 +39,7 @@ Versions `2.x.x` will add a dependency on whodap and use rdap based whois data b
 
 ### Releases
 
-  * Releases are avalable at: [Pypi](https://pypi.org/project/whoisdomain/)
+  * Releases are available at: [Pypi](https://pypi.org/project/whoisdomain/)
 
 Pypi releases can be installed with:
 
@@ -47,7 +47,8 @@ Pypi releases can be installed with:
 
 The release notes of a version are its section `## <version>` under Updates below
 (before tagging, rename `## next release (not yet published)` to the version, and copy that section to the end of
-[docs/Updates.md](docs/Updates.md), which keeps the full history; the README keeps the recent versions).
+[docs/Updates.md](docs/Updates.md), which keeps the full history; the README keeps the 2 most recent releases:
+drop the oldest one at each release).
 
 ---
 
@@ -94,30 +95,7 @@ see the Analizer directory and `make suggest`.
 ---
 
 ## Updates
-  * see [Updates](docs/Updates.md) for a full history of changes.
-
-## 2.20260709.1
-
-- first version 2 release
-- switch to minimal version 3.10
-- update gitgub-action lint (mypy) to use `setup-python@v6` and `checkout@v6`
-- start working on v2 with rdap first
-
-## 2.20260805.1
-
-- add dependencies to the pyproject.toml file
-
-## 2.20260805.2
--  create a separate Issues text and rephrase the memory issue after better testing from [Misiu](https://github.com/Misiu)
-
-## 2.20260806.1
-- test auto publish on tag push
-
-## 2.20260806.2
-- test again
-
-## 2.20260806.3
-- in 2 the pipy publish worded but the release already exists so one more time
+  * the 2 most recent releases and the next one; see [Updates](docs/Updates.md) for the full history of changes.
 
 ## 2.20261218.1
 - python 3.11 is now the minimal version (3.10 is end of life)

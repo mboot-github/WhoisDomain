@@ -171,6 +171,8 @@ The whois (cli) path is out of scope unless stated.
 - S17.4 README: v2 wording, whois cli optional (fallback), Python 3.11-3.15.
 - S17.5 docs/Updates.md holds the full release history (1.x and 2.x); at a release the README section of the version
   is also copied to the end of docs/Updates.md. The release workflow keeps reading the notes from README.md.
+- S17.6 README.md keeps only the 2 most recent released sections plus `## next release (not yet published)`;
+  at each release the oldest section is dropped (it is already in docs/Updates.md).
 
 ## S18 Redacted values in rdap (2026-12-19)
 - S18.1 rdap mapping: with `withRedacted=False` (default) a contact value (registrant organization/name/email,

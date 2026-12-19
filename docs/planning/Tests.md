@@ -86,6 +86,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T80 | S18.1 | live rdap google.com / cloudflare.net: registrant '' (withRedacted=True: placeholder); parser regression 0 failed | local | pass |
 | T81 | S19.1 | ci_fixes.checkWhoisNotFound: no whois on PATH, and a missing custom cmd with stdbuf present -> "whois command not found" | CI | pass; master fails 2 |
 | T82 | S8.18 | bug_report.md front matter parses (yaml); options named in it (-d, -p, --whoisOnly, -V) exist in main.py | local | pass |
+| T83 | S17.6 | removed README sections (2.20260709.1 - 2.20260806.3) identical in docs/Updates.md; release-notes awk for 2.20261218.2 = 26 lines before and after; relative links resolve | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
