@@ -19,7 +19,7 @@ By default a lookup uses rdap (https) first and falls back to the whois cli of t
     registrar          'Markmonitor Inc.'
     registrar_iana_id  '292'
     registrar_country  'US'
-    registrant         'REDACTED FOR PRIVACY'
+    registrant         ''
     registrant_country 'US'
     status             'client update prohibited'
     abuse_contact      'https://corp.markmonitor.com/domain/ui/abuse-report'
@@ -34,7 +34,9 @@ By default a lookup uses rdap (https) first and falls back to the whois cli of t
     _rdap_             {...}
     __lookup__         'rdap'
 
-`_rdap_` is shortened here: it holds all fields the rdap answer had.
+`_rdap_` is shortened here: it holds all fields the rdap answer had, as received.
+The registrant is redacted by the registry: placeholders like `REDACTED FOR PRIVACY` are shown as `''`
+(`--withRedacted` shows them).
 `__lookup__` tells which source answered: `rdap` or `whois`. Dates are naive datetimes in UTC.
 
 ## Json

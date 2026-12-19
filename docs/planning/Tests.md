@@ -82,6 +82,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T76 | S17.3 | all relative links in README.md and docs/*.md resolve | local | pass |
 | T77 | S17.3 | Usage.md examples (ParameterContext, kwargs, validTlds, exception classes) run offline | local | pass |
 | T78 | S17.5 | the 8 released 2.x sections in docs/Updates.md are identical to README.md; relative links resolve | local | pass |
+| T79 | S18.1-S18.3 | ci_fixes.checkRdapRedacted: placeholders dropped, next registrant field used, withRedacted keeps them, _rdap_ raw | CI | pass; master fails 3 + TypeError |
+| T80 | S18.1 | live rdap google.com / cloudflare.net: registrant '' (withRedacted=True: placeholder); parser regression 0 failed | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

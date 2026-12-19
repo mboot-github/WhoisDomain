@@ -170,6 +170,13 @@ The whois (cli) path is out of scope unless stated.
 - S17.5 docs/Updates.md holds the full release history (1.x and 2.x); at a release the README section of the version
   is also copied to the end of docs/Updates.md. The release workflow keeps reading the notes from README.md.
 
+## S18 Redacted values in rdap (2026-12-19)
+- S18.1 rdap mapping: with `withRedacted=False` (default) a contact value (registrant organization/name/email,
+  registrar name/email/phone, abuse/admin/billing/technical email) that is a privacy placeholder (IgnoreStrings,
+  same whole-word match as whois) counts as not published: the next candidate is used, else ''. `_rdap_` unchanged.
+- S18.2 `isIgnoredValue()` in strings/ignoreStrings.py is the one check for whois lines and rdap values.
+- S18.3 IgnoreStrings adds `REDACTED REGISTRANT` and `DATA REDACTED` (seen in rdap: google.com, cloudflare.net).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

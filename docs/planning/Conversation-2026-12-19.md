@@ -43,3 +43,9 @@
 - #109 merged. User: Updates.md must have the full history, so the README can later keep only the last 2 releases.
 - The 8 released 2.x sections copied from README to docs/Updates.md (identical); README release procedure: also copy
   the section to docs/Updates.md. Release workflow unchanged (notes from README).
+
+## rdap redacted registrant (branch rdap-redacted)
+- #110 merged. Cause: the redaction filter drops whois lines only; rdap mapping took values as they came.
+- Fix: isIgnoredValue() shared (moved from whoisParser); rdap mapping drops placeholder contact values unless
+  withRedacted; _rdap_ raw. Live: google.com next field was 'REDACTED REGISTRANT', cloudflare.net 'DATA REDACTED'
+  -> both added to IgnoreStrings. Parser regression unchanged (56/0).

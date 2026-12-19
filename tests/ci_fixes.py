@@ -92,6 +92,32 @@ def checkRdapMapping() -> None:
     check("rdap registrant: organization before email", rr["registrant"], expected="Example Org")
 
 
+def checkRdapRedacted() -> None:
+    # rdap like whois: a redaction placeholder is not a value unless withRedacted=True; _rdap_ keeps the raw answer
+    data: dict[str, Any] = collections.defaultdict(lambda: None)
+    data.update(
+        {
+            "domain_name": "example.com",
+            "registrant_organization": "REDACTED FOR PRIVACY",
+            "registrant_name": "REDACTED REGISTRANT",
+            "registrant_email": "REDACTED FOR PRIVACY",
+            "registrar_name": "Example Registrar Inc.",
+            "admin_email": "Redacted for Privacy Purposes",
+            "abuse_email": "abuse@registrar.example",
+        },
+    )
+    rr = WhoisRdap.map_data_to_whoisdomain(data, with_rdap_whois=True)
+    check("rdap redacted registrant -> ''", rr["registrant"], expected="")
+    check("rdap redacted admin dropped", rr.get("admin"), expected=None)
+    check("rdap real values kept", (rr["registrar"], rr["abuse_contact"]), expected=("Example Registrar Inc.", "abuse@registrar.example"))
+    check("rdap _rdap_ unchanged", rr["_rdap_"]["registrant_organization"], expected="REDACTED FOR PRIVACY")
+    data["registrant_name"] = "Jane Example"
+    rr = WhoisRdap.map_data_to_whoisdomain(data)
+    check("rdap next registrant field when the first is redacted", rr["registrant"], expected="Jane Example")
+    rr = WhoisRdap.map_data_to_whoisdomain(data, withRedacted=True)
+    check("rdap withRedacted=True keeps the placeholder", rr["registrant"], expected="REDACTED FOR PRIVACY")
+
+
 # R11 --------------------------------------------------------------------------------------------------
 def checkLastWhoisPerThread() -> None:
     pc = whoisdomain.ParameterContext()
@@ -144,6 +170,7 @@ def main() -> None:
     checkExport()
     checkCache()
     checkRdapMapping()
+    checkRdapRedacted()
     checkLastWhoisPerThread()
     checkProcFunc()
     if FAILED:

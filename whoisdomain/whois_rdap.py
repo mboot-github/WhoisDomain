@@ -10,6 +10,7 @@ from .exceptions import UnknownDateFormatError
 from .handleDateStrings import str_to_date
 from .helpers import filterTldToSupportedPattern
 from .strings.countryCodes import ALPHA2, ALPHA3_TO_ALPHA2, NAME_TO_ALPHA2
+from .strings.ignoreStrings import isIgnoredValue
 
 logger = logging.getLogger(__name__)
 
@@ -228,6 +229,31 @@ class WhoisRdap:
             if not data["registrar_iana_id"]:
                 data["registrar_iana_id"] = cls._iana_id(entity)
 
+    @staticmethod
+    def _withoutRedacted(data: dict[str, Any], *, withRedacted: bool) -> dict[str, Any]:
+        if withRedacted:
+            return data
+        # like whois (where such lines are dropped): a contact value that is a privacy / redaction placeholder
+        #   ("REDACTED FOR PRIVACY", "Data Protected", ...) counts as not published
+        keys = (
+            "registrant_organization",
+            "registrant_name",
+            "registrant_email",
+            "registrar_name",
+            "registrar_email",
+            "registrar_phone",
+            "abuse_email",
+            "admin_email",
+            "billing_email",
+            "technical_email",
+        )
+        clean = data.copy()
+        for k in keys:
+            v = clean.get(k)
+            if isinstance(v, str) and isIgnoredValue(v):
+                clean[k] = None
+        return clean
+
     @classmethod
     def get_registrant(cls, data: dict[str, Any]) -> tuple[str, str]:
         registrant = ""
@@ -309,8 +335,11 @@ class WhoisRdap:
         data: dict[str, Any],
         *,
         with_rdap_whois: bool = False,
+        withRedacted: bool = False,
     ) -> dict[str, Any]:
         rr: dict[str, Any] = {}
+        raw = data  # _rdap_ keeps the answer as it came
+        data = cls._withoutRedacted(data, withRedacted=withRedacted)
         # registries send ldhName as they store it (Verisign: GOOGLE.COM); whois results are lower case
         rr["name"] = str(data["domain_name"] or "").lower()
         rr["tld"] = cls._tld(rr["name"]) if rr["name"] else ""
@@ -347,6 +376,6 @@ class WhoisRdap:
         rr["registrar_country"] = data.get("registrar_country") or ""
 
         if with_rdap_whois:
-            rr["_rdap_"] = data
+            rr["_rdap_"] = raw
 
         return rr

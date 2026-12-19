@@ -242,7 +242,11 @@ def q2(
         dd = wr.do_one_domain(_rdapDomain(domain, pc))
         if dd.status:
             with_rdap_whois = True
-            d: dict[str, Any] = wr.map_data_to_whoisdomain(dd.data, with_rdap_whois=with_rdap_whois)
+            d: dict[str, Any] = wr.map_data_to_whoisdomain(
+                dd.data,
+                with_rdap_whois=with_rdap_whois,
+                withRedacted=pc.withRedacted,
+            )
             d["__lookup__"] = "rdap"
 
             rr = Domain(pc=pc, dc=dc)
