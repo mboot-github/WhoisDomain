@@ -61,3 +61,8 @@
   (3b42137); rebased on origin/master d04552a after #112 merged (fetch over https).
 - bug_report.md: GitHub default boilerplate (browser, smartphone) replaced: domain + command, output, expected,
   raw whois (`-p --whoisOnly`), versions. First draft named `-R` for raw output: -R is Ruleset, fixed.
+- #113 merged; master CI green on f0353d8. Local master reset to origin/master.
+
+## README trim (branch readme-trim)
+- README keeps 2.20261218.1, 2.20261218.2 and "next release"; 2.20260709.1 - 2.20260806.3 removed (checked identical
+  in docs/Updates.md first). Release procedure text: drop the oldest section at each release. Typo "avalable".

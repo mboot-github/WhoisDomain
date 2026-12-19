@@ -131,4 +131,5 @@ Repo hygiene (user decision):
 - [x] "stdbuf: failed to execute process" = whois cli missing (stdbuf fine): clear error (branch stdbuf-fallback, S19, T81)
 - [x] docs/Updates.md full history incl. 2.x (branch updates-history, S17.5, T78)
 - [x] #112 merged (stdbuf-fallback, S19)
-- [ ] Later (user): drop the README release sections except the 2 most recent (docs/Updates.md has them all)
+- [x] README keeps the 2 most recent releases + next (branch readme-trim, S17.6, T83); docs/Updates.md has them all
+- [x] #113 merged (bug-template, R18)
