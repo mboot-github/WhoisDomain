@@ -101,7 +101,7 @@ class WhoisCliInterface:
         log.debug(msg)
 
         # a child killed after a timeout (parse_partial_response) has returncode -9: not a failure of whois
-        if self.pc.ignore_returncode is False and not self.partialAfterTimeout and self.processHandle.returncode not in {0, 1}:
+        if not self.pc.ignore_returncode and not self.partialAfterTimeout and self.processHandle.returncode not in {0, 1}:
             if "fgets: Connection reset by peer" in self.rawWhoisResultString:
                 return self.rawWhoisResultString.replace("fgets: Connection reset by peer", "")
 

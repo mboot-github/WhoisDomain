@@ -66,3 +66,15 @@
 ## README trim (branch readme-trim)
 - README keeps 2.20261218.1, 2.20261218.2 and "next release"; 2.20260709.1 - 2.20260806.3 removed (checked identical
   in docs/Updates.md first). Release procedure text: drop the oldest section at each release. Typo "avalable".
+- #114 merged. User asked for the open items by size; then: quick wins (stale docs, build.sh, `is True`) + analyzer in CI.
+  User: Home Assistant notice later; mail to IT sent (proxy CA); mail to dot.cf sent; .jo server dead (resolves,
+  no answer).
+
+## Quick wins (branch quick-wins)
+- bin/build.sh, bin/testLocalWhl.sh, `make build` removed (release via tag workflow).
+- 29 `is True` / `is False` -> truthiness; all typed bool (pc fields, globals, pathlib is_dir/is_file, reply status).
+  Lint, mypy, offline tests, parser regression 56/0 green.
+- analizer: ruff 0.17.8 flagged RUF201 (rule codes in selectors, preview) 113x in its pyproject; auto-fix produced a
+  mix of names and prefixes -> RUF201 ignored instead. mypy --strict: 16 errors, return annotations added,
+  createTable* returned doSql's Any. New CI job lint-analyzer.
+- Stale docs: T25 pass, T46 duplicate removed, user notes on .cf / .jo / IT / HA.

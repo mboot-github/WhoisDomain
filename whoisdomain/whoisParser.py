@@ -256,10 +256,10 @@ class WhoisParser:
             if ":101: no entries found" in line.lower():  # google.co.cz has a response longer than 5 but no data
                 break
 
-            if self.pc.with_cleanup_results is True and line.startswith("%"):  # only remove if requested
+            if self.pc.with_cleanup_results and line.startswith("%"):  # only remove if requested
                 continue
 
-            if self.pc.withRedacted is False:
+            if not self.pc.withRedacted:
                 if _hasIgnoreString(line):
                     continue
 
@@ -288,7 +288,7 @@ class WhoisParser:
         if not self.dc.thisTld.get("_privateRegistry"):
             return False
 
-        if self.pc.simplistic is False:
+        if not self.pc.simplistic:
             msg = "WhoisPrivateRegistry"
             raise WhoisPrivateRegistryError(msg)
 

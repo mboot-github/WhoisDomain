@@ -62,7 +62,7 @@ class ProcessWhoisDomainRequest:
             self.dc.dList = []
             return
 
-        if self.dc.dList[0] == "www" and self.pc.noIgnoreWww is False:
+        if self.dc.dList[0] == "www" and not self.pc.noIgnoreWww:
             self.dc.dList = self.dc.dList[1:]
 
         if len(self.dc.dList) == 0:
@@ -143,7 +143,7 @@ class ProcessWhoisDomainRequest:
                 wci=self.wci,
             )
         except Exception as e:
-            if self.pc.simplistic is False:
+            if not self.pc.simplistic:
                 raise
 
             self.dc.exceptionStr = f"{e}"
@@ -185,7 +185,7 @@ class ProcessWhoisDomainRequest:
         try:
             self._analyzeDomainStringAndValidate()  # may raise UnknownTld
         except UnknownTldError:
-            if self.pc.simplistic is False:
+            if not self.pc.simplistic:
                 raise
 
             self.dc.exceptionStr = "UnknownTld"
@@ -221,7 +221,7 @@ class ProcessWhoisDomainRequest:
                 )
                 return True
 
-            if self.pc.simplistic is False:
+            if not self.pc.simplistic:
                 raise UnknownTldError(msg)
 
             self.dc.exceptionStr = msg  # was: self.dc.exceptionStr = "UnknownTld"
@@ -255,7 +255,7 @@ class ProcessWhoisDomainRequest:
 
     def processRequest(self) -> Domain | None:
         finished = self._prepRequest()
-        if finished is True:
+        if finished:
             return self.dom
 
         # if the tld is a multi level we should not move further down than the tld itself

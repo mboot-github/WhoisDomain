@@ -240,7 +240,7 @@ class Domain:
             if self.servers:
                 self.server = self.servers[-1]
 
-        if pc.return_raw_text_for_unsupported_tld is True:
+        if pc.return_raw_text_for_unsupported_tld:
             return
 
         self._parseData(pc, dc)

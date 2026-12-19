@@ -145,21 +145,21 @@ class ResponseCleaner:
         percentSeen = False
         for line in z:
             lline = line
-            if preambleSeen is False:
+            if not preambleSeen:
                 if lline.startswith("["):
                     self.my_response_dict["Preamble"].append(lline)
                     lline = "PRE;" + lline
                     continue
                 preambleSeen = True
 
-            if preambleSeen is True and percentSeen is False:
+            if preambleSeen and not percentSeen:
                 if lline.startswith("%"):
                     self.my_response_dict["Percent"].append(lline)
                     lline = "PERCENT;" + lline
                     continue
                 percentSeen = True
 
-            if postambleSeen is False:
+            if not postambleSeen:
                 valid = [
                     "-- ",
                     ">>> ",
@@ -168,7 +168,7 @@ class ResponseCleaner:
                 if lline.startswith(tuple(valid)):
                     postambleSeen = True
 
-            if postambleSeen is True:
+            if postambleSeen:
                 self.my_response_dict["Postamble"].append(lline)
                 lline = "POST;" + lline
                 continue
@@ -208,7 +208,7 @@ class ResponseCleaner:
 
 
 def prepItem(d: str) -> None:
-    if PrintJson is False:
+    if not PrintJson:
         print()
         print(f"test domain: <<<<<<<<<< {d} >>>>>>>>>>>>>>>>>>>>")
 
@@ -279,7 +279,7 @@ def testItem1(
     # if we return not None: the elements that ars always there ars domain_name , tld, dnssec
 
     wd = w.__dict__
-    if PrintJson is True:
+    if PrintJson:
         # datetime fields (creation_date, expiration_date, updated_date, ...) as their str() form
         print(json.dumps(wd, default=str))
 
@@ -386,7 +386,7 @@ def appendHintOrMeta(
 ) -> None:
     global TestAllTld, TestRunOnly
 
-    if TestAllTld is True:
+    if TestAllTld:
         hint = whois.getTestHint(tld)
         hint = hint or f"meta.{tld}"
         rr.append(f"{hint}")
@@ -400,7 +400,7 @@ def appendHint(
 ) -> None:
     global TestAllTld, TestRunOnly
 
-    if TestAllTld is True:
+    if TestAllTld:
         hint = whois.getTestHint(tld)
         if hint:
             rr.append(f"{hint}")
@@ -670,14 +670,14 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
         if opt in {"-D", "--Directory"}:
             directory = arg
             isDir = pathlib.Path(directory).is_dir()
-            if isDir is False:
+            if not isDir:
                 print(f"{directory} cannot be found or is not a directory", file=sys.stderr)
                 sys.exit(101)
 
         if opt in {"-C", "--Cleanup"}:
             inFile = arg
             isFile = pathlib.Path(arg).is_file()
-            if isFile is False:
+            if not isFile:
                 print(f"{inFile} cannot be found or is not a file", file=sys.stderr)
                 sys.exit(101)
 
@@ -689,7 +689,7 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
         if opt in {"-f", "--file"}:  # a set
             filename = arg
             isFile = pathlib.Path(filename).is_file()
-            if isFile is False:
+            if not isFile:
                 print(f"{filename} cannot be found or is not a file", file=sys.stderr)
                 sys.exit(101)
 
@@ -729,13 +729,13 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
     msg = f"{name} SIMPLISTIC: {SIMPLISTIC}"
     log.debug(msg)
 
-    if Ruleset is True and domains:
+    if Ruleset and domains:
         for domain in domains:
             ShowRuleset(domain)
         sys.exit(0)
 
     if TestAllTld:
-        if TestRunOnly is False:
+        if not TestRunOnly:
             testDomains(makeMetaAllCurrentTld(allRegex))
         else:
             testDomains(makeTestAllCurrentTld(allRegex))

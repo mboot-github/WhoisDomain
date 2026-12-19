@@ -105,6 +105,7 @@
         "FIX002",  # TODOs need some love but we will probably not get of them
         "D212",   # `multi-line-summary-first-line` (D212) and `multi-line-summary-second-line` (D213) are incompatible.
         "PT028",  # experimental rule, incomplete
+        "RUF201", # rule names instead of codes in selectors (preview): keep the codes, as in the root pyproject
     ]
 
     # Allow autofix for all enabled rules (when `--fix`) is provided.

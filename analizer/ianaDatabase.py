@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS IANA_TLD (
     'DnsResolve-A'  TEXT
 );
 """
-        return self.doSql(sql)
+        self.doSql(sql)
 
     def createTablePsl(self) -> None:
         sql = """
@@ -92,7 +92,7 @@ CREATE TABLE IF NOT EXISTS IANA_PSL (
     PRIMARY KEY (Tld, Psl)
 );
 """
-        return self.doSql(sql)
+        self.doSql(sql)
 
     def prepData(
         self,

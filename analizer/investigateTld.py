@@ -33,7 +33,7 @@ def extract_server_hints(aDict: dict[str, Any]) -> dict[str, list[str]]:
     return servers
 
 
-def look_for_missing_in_iana_web(allTld: list[str], tld: str):
+def look_for_missing_in_iana_web(allTld: list[str], tld: str) -> None:
     if "." in tld:  # not a real tld a pseudo tld
         return
 

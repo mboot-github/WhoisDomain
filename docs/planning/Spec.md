@@ -71,8 +71,9 @@ The whois (cli) path is out of scope unless stated.
   stored in image. Local: `make -f Makefile.docker docker_build CACERT=/etc/ssl/certs/ca-certificates.crt`.
 - S8.8 The build job first checks tag == `whoisdomain/version.py` VERSION and fails before anything is
   published; after the build the wheel and sdist for exactly that version must exist.
-- S8.9 `whoisdomain/version.py` is the only version source: bin/build.sh, bin/testLocalWhl.sh and Makefile.docker
-  (`PKG_VERSION` in Makefile.inc) read it; build.sh writes it in ruff-format style without `noqa`. `work/` is untracked.
+- S8.9 `whoisdomain/version.py` is the only version source, edited by hand in the release PR; Makefile.docker
+  (`PKG_VERSION` in Makefile.inc) reads it. `work/` is untracked. bin/build.sh, bin/testLocalWhl.sh and `make build`
+  are removed (2026-12-19): releases go through the tag workflow (S8), the wheel is checked by CI job `package`.
 - S8.10 Dockerfile retries `pip install` up to 6 times, 30 s apart: right after a release some PyPI CDN nodes still
   serve an index without the new version, even when the wait step (S8.2) already saw it (2.20261218.1 failed so).
 - S8.11 After the image is pushed, the release calls `dockerhub-description.yml` (also `workflow_dispatch`):
@@ -188,6 +189,10 @@ The whois (cli) path is out of scope unless stated.
 - S19.2 Cause found: stdbuf works (uutils 0.10 here); through stdbuf a missing whois was only
   "stdbuf: failed to execute process" with exit 127, raised as that text.
 
+## S20 Code style (2026-12-19)
+- S20.1 bool flags are tested by truthiness (`if pc.simplistic:` / `if not ...:`), no `is True` / `is False`;
+  all such values are typed bool, results unchanged.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.
@@ -201,3 +206,5 @@ The whois (cli) path is out of scope unless stated.
 - S10.6 DNS: the configured resolver is used; NXDOMAIN / no answer is not retried.
 - S10.7 PSL `Level` is the number of labels (com = 1, co.uk = 2).
 - S10.8 Analyzer code passes ruff 0.17.8 and mypy; Makefile uses the lowest installed Python >= 3.11.
+- S10.9 CI job `lint-analyzer`: `ruff check`, `ruff format --check` (config analizer/pyproject.toml, RUF201 ignored:
+  rule codes kept) and `mypy --strict` on analizer/, Python 3.11, analizer/requirements.txt.

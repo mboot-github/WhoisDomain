@@ -29,11 +29,5 @@ mypy:
 		--no-incremental \
 		$(PY_FILES) | tee $@.out
 
-# this step creates or updates the toml file
-build:
-	./bin/build.sh
-	./bin/testLocalWhl.sh 2>tmp/$@.22 | tee tmp/$@.1
-	./bin/test.sh 2>tmp/$@.2 | tee -a tmp/$@.1
-
 test:
 	make -f Makefile.tests

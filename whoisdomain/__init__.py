@@ -219,7 +219,7 @@ def q2(
     try:
         asciiDomain = domainToAscii(domain)
     except WhoisInvalidDomainError as e:
-        if pc.simplistic is False:
+        if not pc.simplistic:
             raise
         dc = DataContext(domain=domain, hasLibTld=TLD_LIB_PRESENT)
         dc.exceptionStr = f"{e}"
@@ -237,7 +237,7 @@ def q2(
         hasLibTld=TLD_LIB_PRESENT,
     )
 
-    if pc.whoisOnly is False:
+    if not pc.whoisOnly:
         wr = WhoisRdap(useTruststore=pc.useTruststore)
         dd = wr.do_one_domain(_rdapDomain(domain, pc))
         if dd.status:
@@ -256,7 +256,7 @@ def q2(
             return rr  # also show the raw data from whodap
 
         log.warning(dd)  # no proper answer from rdap try whois
-        if pc.rdapOnly is True:
+        if pc.rdapOnly:
             return None
 
     initLastWhois()

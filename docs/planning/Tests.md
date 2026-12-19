@@ -28,7 +28,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T22 | S7.1 | no duplicate assignments left | `tmp/zz/zz_dups.py` | pass |
 | T23 | S7.3 | real whois.nixiregistry.in answer for google.in parses (name, registrar, expiry, ns) | offline TEST_WHOIS_PYTHON with captured answer | pass, manual |
 | T24 | S7 | whois testdata regression vs master | offline diff | identical |
-| T25 | S8.2-S8.4 | docker image built, smoke tested, pushed on tag | release workflow job `publish-docker-image`; check Docker Hub tags | open (needs secrets + first tag) |
+| T25 | S8.2-S8.4 | docker image built, smoke tested, pushed on tag | release workflow job `publish-docker-image`; check Docker Hub tags | pass (2.20261218.1 and 2.20261218.2, amd64 + arm64) |
 | T26 | S8.3, S8.7 | local docker build behind proxy with `cacert` secret; `-V` = version; company CA absent in image | manual, 2.20260806.3 from PyPI | pass |
 | T27 | S9.1 | `-d google.com -j` gives valid json with name, registrar, dates | docker image built from master + fix, behind proxy (whois fallback) | pass, manual |
 | T28 | S10.1, S10.2 | investigateTld on the existing db: the 15 mangled-key suggestions and the broken `"extend": in"` lines are gone | `make test` / compare `tmp/analyzer/before.out` with `after.out` | pass |
@@ -87,6 +87,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T81 | S19.1 | ci_fixes.checkWhoisNotFound: no whois on PATH, and a missing custom cmd with stdbuf present -> "whois command not found" | CI | pass; master fails 2 |
 | T82 | S8.18 | bug_report.md front matter parses (yaml); options named in it (-d, -p, --whoisOnly, -V) exist in main.py | local | pass |
 | T83 | S17.6 | removed README sections (2.20260709.1 - 2.20260806.3) identical in docs/Updates.md; release-notes awk for 2.20261218.2 = 26 lines before and after; relative links resolve | local | pass |
+| T84 | S20.1 | no `is True` / `is False` left in code; ruff, format, mypy --strict; offline CI tests + ci_cli; parser regression 56 domains 0 failed | local | pass |
+| T85 | S10.9 | fresh venv (Python 3.14, CI install line): ruff check, format --check, mypy --strict on analizer/ clean; actionlint | local + CI | pass local |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
