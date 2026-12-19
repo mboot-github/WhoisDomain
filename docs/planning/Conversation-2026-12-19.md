@@ -121,3 +121,11 @@
 - User mid-turn: add the IANA special-use list as reserved with RFC number. Asked: user chose new WhoisReservedDomainError
   and marking the dead rdap-only tlds private registry. Special-use CSV URL 404s: analyzer reads the xml registry.
 - tests/ci_tlddb.py + CI step; README notes.
+
+## 10 dead tlds (branch dead-tlds)
+- #120 merged. Rechecked: local resolver (192.168.122.1, VM bridge) gave NXDOMAIN for whois.nic.mw and whois.sx;
+  public resolvers resolve them and both answer on port 43 -> kept. The 81 of #120 rechecked on 1.1.1.1 / 8.8.8.8 /
+  9.9.9.9: all NXDOMAIN, so #120 stands.
+- Private: aco, gdn, gea, gop, iq (+ xn--mgbtx2b, عراق), fj (iana server refuses), gq (dominio.gq: "no whois server").
+- Analyzer: public resolvers in the resolve check; private entries no longer printed as "# MISSING".
+- nic.mw testdata not added: personal e-mail address in the answer.

@@ -58,25 +58,41 @@ def look_for_missing_in_iana_web(allTld: list[str], tld: str) -> None:
         print(f"# currently defined in ZZ but missing in iana: {tld}, {tld2}")
 
 
-def _resolves(resolver: dns.resolver.Resolver, host: str) -> bool:
-    for rtype in ("A", "AAAA"):
-        try:
-            resolver.resolve(host, rtype)
-        except dns.exception.DNSException:
-            continue
-        return True
+# local resolvers can be wrong (a VM bridge gave NXDOMAIN for whois.nic.mw, and whois.sx answers on some public
+# resolvers only): a name resolves when the system resolver or one of these answers
+PUBLIC_RESOLVERS = ("1.1.1.1", "9.9.9.9")
+
+
+def makeResolvers() -> list[dns.resolver.Resolver]:
+    resolvers = [dns.resolver.Resolver()]
+    for ns in PUBLIC_RESOLVERS:
+        r = dns.resolver.Resolver(configure=False)
+        r.nameservers = [ns]
+        resolvers.append(r)
+    for r in resolvers:
+        r.lifetime = 5
+    return resolvers
+
+
+def _resolves(resolvers: list[dns.resolver.Resolver], host: str) -> bool:
+    for resolver in resolvers:
+        for rtype in ("A", "AAAA"):
+            try:
+                resolver.resolve(host, rtype)
+            except dns.exception.DNSException:
+                continue
+            return True
     return False
 
 
 def report_stale_servers(iad: IanaDatabase) -> None:
     # entries that processRow passes over because the tld is already in ZZ:
-    # - _privateRegistry while IANA now names a whois server
+    # - _privateRegistry while IANA names a whois server that resolves
     # - a ZZ _server that no longer resolves (then suggest the IANA server)
     _, cur = iad.getAllDataTld()
     ianaWhois = {OneTld._fromDb(row[0]): OneTld._fromDb(row[5]) for row in cur}
 
-    resolver = dns.resolver.Resolver()
-    resolver.lifetime = 5
+    resolvers = makeResolvers()
     seen: set[str] = set()
     for tld, value in tld_regexpr.ZZ.items():
         if tld.startswith("_") or "." in tld:
@@ -90,11 +106,12 @@ def report_stale_servers(iad: IanaDatabase) -> None:
         seen.add(link)
 
         whois = ianaWhois.get(link, "")
-        if value.get("_privateRegistry") and whois:
-            print(f"# _privateRegistry but iana has a whois server: {tld} {whois}")
+        if value.get("_privateRegistry") and whois and _resolves(resolvers, whois):
+            # a dead iana server (NXDOMAIN) is not reported; one that resolves may be back (or may refuse)
+            print(f"# _privateRegistry but iana has a whois server that resolves: {tld} {whois}")
 
         server = value.get("_server")
-        if server and not _resolves(resolver, server):
+        if server and not _resolves(resolvers, server):
             print(f"# ZZ server does not resolve: {tld} {server}; iana: {whois or '-'}")
 
 

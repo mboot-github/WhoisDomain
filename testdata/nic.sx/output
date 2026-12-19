@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.sx >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.sx'
+tld                str               'sx'
+registrar          str               'SX Registry O'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'SX Registry SA'
+registrant_country str               'LU'
+status             str               'autoRenewPeriod https://icann.org/epp#autoRenewPeriod'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['autoRenewPeriod https://icann.org/epp#autoRenewPeriod', 'inactive https://icann.org/epp#inactive']
+emails             list              []
+name_servers       list              []
+dnssec             bool              True
+updated_date       datetime.datetime 2026-12-09 15:10:09
+expiration_date    datetime.datetime 2027-12-09 15:07:07
+creation_date      datetime.datetime 2011-12-09 15:07:07
+_rdap_             dict              {}
+__lookup__         str               'whois'

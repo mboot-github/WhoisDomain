@@ -13,3 +13,4 @@ register.bh # bhregistry.bh (Tucows), server changed 2026-09 at IANA
 gibtelecom.gi # whois.identitydigital.services (old whois2.afilias-grs.net gone from DNS), 2026-12
 nic.sc      # whois.nic.sc (old whois2.afilias-grs.net gone from DNS), 2026-12
 nic.win     # whois.nic.win (old whois.win.nic never resolved), 2026-12
+nic.sx      # whois.sx: DNS answers on some resolvers only (1.1.1.1 yes, 8.8.8.8 NXDOMAIN), server works, 2026-12
