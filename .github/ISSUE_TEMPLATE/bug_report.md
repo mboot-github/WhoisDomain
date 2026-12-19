@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: A lookup fails, returns wrong data, or raises an error
 title: ''
 labels: ''
 assignees: ''
@@ -8,31 +8,42 @@ assignees: ''
 ---
 
 ## Describe the bug
-A clear and concise description of what the bug is.
+What went wrong, in one or two sentences.
 
-## To Reproduce
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+## Domain and command
+The domain and how you called whoisdomain, e.g.:
 
-## Expected behavior
-A clear and concise description of what you expected to happen.
+```
+whoisdomain -d example.com
+```
+or
+```python
+import whoisdomain
+d = whoisdomain.query("example.com")
+```
 
-## Screenshots
-If applicable, add screenshots to help explain your problem.
+## Output
+The error (full traceback) or the wrong field values.
 
-## Desktop (please complete the following information):
- - OS: [e.g. macOS]
- - Browser [e.g. Chrome, Safari]
- - Version [e.g. 22]
+```
+paste here
+```
 
-## Smartphone (please complete the following information):
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS 8.1]
- - Browser [e.g. Stock browser, Safari]
- - Version [e.g. 22]
+## Expected
+What you expected instead (e.g. the value the registry's whois shows).
+
+## Raw whois output (optional, helps most for parse errors)
+`whoisdomain -p --whoisOnly -d example.com` or `whois example.com`; remove personal data if needed.
+
+```
+paste here
+```
+
+## Environment
+- whoisdomain version (`whoisdomain -V`):
+- Python version (`python3 -V`):
+- OS (Linux distro, macOS, Windows, Docker image tag):
+- whois cli (`whois --version`, or path), if not using the Docker image:
 
 ## Additional context
-Add any other context about the problem here.
+Anything else: proxy, network restrictions, rdap vs whois, a cache in use.
