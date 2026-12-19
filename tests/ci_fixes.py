@@ -13,6 +13,8 @@ import threading
 import time
 from typing import Any
 
+import whodap
+
 import whoisdomain
 from whoisdomain import doWhoisCommand, lastWhois, whois_rdap
 from whoisdomain.cache import simpleCacheBase
@@ -240,13 +242,14 @@ def raceGetClient(*, useTruststore: bool) -> tuple[list[object], list[str]]:
 
 
 def withFakeNewClient(fake: FakeNewClient, test: Any) -> None:
-    orig = whois_rdap.whodap.DNSClient.new_client
-    whois_rdap.whodap.DNSClient.new_client = fake  # type: ignore[method-assign]
+    # patch the class itself: whois_rdap may import whodap only when it first needs it
+    orig = whodap.DNSClient.new_client
+    whodap.DNSClient.new_client = fake  # type: ignore[method-assign]
     whois_rdap._CLIENTS.clear()
     try:
         test(fake)
     finally:
-        whois_rdap.whodap.DNSClient.new_client = orig  # type: ignore[method-assign]
+        whodap.DNSClient.new_client = orig  # type: ignore[method-assign]
         for c in whois_rdap._CLIENTS.values():
             if isinstance(c, FakeRdapClient) and c.httpx_client is not None:
                 c.httpx_client.close()  # type: ignore[attr-defined]
