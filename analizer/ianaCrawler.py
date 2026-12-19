@@ -8,6 +8,8 @@ import dns.exception
 import dns.resolver
 import requests_cache
 
+from osTrust import useOsTrust
+
 
 class IanaCrawler:
     # machine readable export of the iana root zone database (schema: https://data.iana.org/TLD/v1/tlds-schema.json)
@@ -46,6 +48,7 @@ class IanaCrawler:
             backend=self.cacheBackend,
             expire_after=self.CacheTime,  # without it requests_cache keeps responses forever
         )
+        useOsTrust(self.Session)
         self.domains: list[dict[str, Any]] = []
         self.records: list[list[Any]] = []
         self.toDelete: list[str] = []

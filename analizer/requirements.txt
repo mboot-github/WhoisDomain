@@ -4,3 +4,4 @@ whodap==0.2.1
 tld==0.13.2
 idna
 requests
+truststore

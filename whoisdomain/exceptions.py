@@ -35,6 +35,12 @@ class WhoisPrivateRegistryError(WhoisExceptionError):
     pass
 
 
+class WhoisReservedDomainError(WhoisExceptionError):
+    # an IANA special-use domain name (RFC 6761 and later, e.g. .test, .local, .onion, home.arpa):
+    # no whois or rdap data exists; the message names the RFC. See the end of tld_regexpr.py
+    pass
+
+
 class WhoisCommandTimeoutError(WhoisExceptionError):
     pass
 

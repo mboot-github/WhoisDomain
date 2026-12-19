@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.win >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.win'
+tld                str               'win'
+registrar          str               'Global Registry Services Limited'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'Registry Services, LLC'
+registrant_country str               'US'
+status             str               'serverTransferProhibited https://icann.org/epp#serverTransferProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited', 'serverTransferProhibited https://icann.org/epp#serverTransferProhibited', 'serverUpdateProhibited https://icann.org/epp#serverUpdateProhibited']
+emails             list              []
+name_servers       list              ['ns1.dns.nic.win', 'ns2.dns.nic.win', 'ns3.dns.nic.win', 'ns4.dns.nic.win', 'ns5.dns.nic.win', 'ns6.dns.nic.win']
+dnssec             bool              True
+updated_date       datetime.datetime 2026-09-23 00:00:09
+expiration_date    datetime.datetime 2027-08-08 23:59:59
+creation_date      datetime.datetime 2013-08-09 23:11:31
+_rdap_             dict              {}
+__lookup__         str               'whois'

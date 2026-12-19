@@ -111,3 +111,13 @@
 - tests/ci_rdap_429.py over httpx2.MockTransport with a fake clock; new CI step. Mutations caught (hook 6, cooldown 5).
   Test bug found: `whoisdomain.DataResponse` annotation (not exported) only worked on 3.14 (lazy annotations).
 - README next-release notes added for 429 and for the lazy imports (#117, #118 had none).
+
+## Analyzer rerun (branch analyzer-rerun)
+- #119 merged. Analyzer `make` failed behind the proxy: truststore.inject_into_ssl() not enough (urllib3 sets
+  VERIFY_X509_STRICT on its own context) -> osTrust.OsTrustAdapter with a truststore SSLContext. DB rebuilt (2.5 min).
+- investigateTld output ~ same as August. Gap: known ZZ tlds are passed over silently -> new report_stale_servers.
+  Result: 0 of 160 _privateRegistry have IANA whois; 86 ZZ servers NXDOMAIN (42 whois.nic.google, 34 more IANA "-",
+  10 IANA also dead); gi/sc/win fixed after port-43 check.
+- User mid-turn: add the IANA special-use list as reserved with RFC number. Asked: user chose new WhoisReservedDomainError
+  and marking the dead rdap-only tlds private registry. Special-use CSV URL 404s: analyzer reads the xml registry.
+- tests/ci_tlddb.py + CI step; README notes.

@@ -182,3 +182,10 @@ see the Analizer directory and `make suggest`.
   at most 1 hour) and the query goes to whois at once instead of asking the rdap server again; with `rdapOnly=True`
   (no whois fallback) it waits and retries up to 2 times (`Retry-After` up to 10 s, else 1 s and 2 s)
 - faster `import whoisdomain`: whodap / httpx2 are imported on the first rdap query, `tld` only for `withPublicSuffix`
+- IANA special-use domain names (`.test`, `.local`, `.localhost`, `.example`, `.invalid`, `.alt`, `.onion`, `home.arpa`,
+  `service.arpa`, ...) raise the new `WhoisReservedDomainError` (a `WhoisExceptionError`) naming the RFC, without any
+  network lookup; simplistic mode: the message in `_exception`. `.onion` gave `WhoisPrivateRegistryError` before
+- 81 tlds whose whois server is gone and that IANA lists without whois (rdap only, e.g. the Google tlds, `.global`,
+  `.pro`, `.zip`): marked private registry. The default query answers from rdap as before; `whoisOnly=True` now gives
+  `WhoisPrivateRegistryError` instead of a failing whois command
+- `.gi`, `.sc`, `.win`: whois servers updated to the ones IANA lists (the old names no longer resolve)

@@ -3,13 +3,18 @@
 # should run after a valid database is created with analizeIanaTld.py
 
 import pathlib
+import re
 import sys
 from typing import (
     Any,
 )
 
+import dns.exception
+import dns.resolver
+
 from ianaDatabase import IanaDatabase
 from oneTld import OneTld
+from specialUse import getSpecialUse
 
 # the next 2 belong together: use the library from the parent directory
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -40,6 +45,9 @@ def look_for_missing_in_iana_web(allTld: list[str], tld: str) -> None:
     if tld.startswith("_"):  # magic collector tld
         return
 
+    if "_reserved" in tld_regexpr.ZZ[tld]:  # special-use name, not in the root zone: see report_special_use
+        return
+
     try:
         tld2 = domainToAscii(tld)  # same conversion as the library uses for lookups
     except WhoisInvalidDomainError as e:
@@ -48,6 +56,70 @@ def look_for_missing_in_iana_web(allTld: list[str], tld: str) -> None:
 
     if tld not in allTld and tld2 not in allTld:
         print(f"# currently defined in ZZ but missing in iana: {tld}, {tld2}")
+
+
+def _resolves(resolver: dns.resolver.Resolver, host: str) -> bool:
+    for rtype in ("A", "AAAA"):
+        try:
+            resolver.resolve(host, rtype)
+        except dns.exception.DNSException:
+            continue
+        return True
+    return False
+
+
+def report_stale_servers(iad: IanaDatabase) -> None:
+    # entries that processRow passes over because the tld is already in ZZ:
+    # - _privateRegistry while IANA now names a whois server
+    # - a ZZ _server that no longer resolves (then suggest the IANA server)
+    _, cur = iad.getAllDataTld()
+    ianaWhois = {OneTld._fromDb(row[0]): OneTld._fromDb(row[5]) for row in cur}
+
+    resolver = dns.resolver.Resolver()
+    resolver.lifetime = 5
+    seen: set[str] = set()
+    for tld, value in tld_regexpr.ZZ.items():
+        if tld.startswith("_") or "." in tld:
+            continue
+        try:
+            link = domainToAscii(tld)
+        except WhoisInvalidDomainError:
+            continue
+        if link in seen:
+            continue
+        seen.add(link)
+
+        whois = ianaWhois.get(link, "")
+        if value.get("_privateRegistry") and whois:
+            print(f"# _privateRegistry but iana has a whois server: {tld} {whois}")
+
+        server = value.get("_server")
+        if server and not _resolves(resolver, server):
+            print(f"# ZZ server does not resolve: {tld} {server}; iana: {whois or '-'}")
+
+
+def _rfcNumbers(text: str) -> set[str]:
+    return set(re.findall(r"RFC (\d+)", text))
+
+
+def report_special_use() -> None:
+    # ZZ "_reserved" entries against the IANA special-use registry. Left out on purpose:
+    # example.com / .net / .org (real whois data) and names of more than 2 labels
+    # (reverse zones; ZZ keys have at most 2)
+    special = getSpecialUse()
+    reserved = {k: str(v["_reserved"]) for k, v in tld_regexpr.ZZ.items() if "_reserved" in v}
+    skip = {"example.com", "example.net", "example.org"}
+
+    for name, rfc in sorted(special.items()):
+        if name in skip or name.count(".") > 1:
+            continue
+        if name not in reserved:
+            print(f'ZZ["{name}"] = {{"_reserved": "{rfc}"}}  # iana special-use name missing in ZZ')
+        elif _rfcNumbers(reserved[name]) != _rfcNumbers(rfc):
+            print(f"# special-use {name}: ZZ {reserved[name]!r}, iana {rfc!r}")
+
+    for name in sorted(set(reserved) - set(special)):
+        print(f"# _reserved in ZZ but not in the iana special-use registry: {name}")
 
 
 def xMain() -> None:
@@ -68,6 +140,9 @@ def xMain() -> None:
     allTld = sorted(allTld)
     for tld in tld_regexpr.ZZ:
         look_for_missing_in_iana_web(allTld, tld)
+
+    report_stale_servers(iad)
+    report_special_use()
 
 
 xMain()

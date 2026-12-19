@@ -35,6 +35,7 @@ from .exceptions import (
     WhoisInvalidDomainError,
     WhoisPrivateRegistryError,
     WhoisQuotaExceededError,
+    WhoisReservedDomainError,
 )
 from .helpers import (
     cleanupWhoisResponse,
@@ -112,6 +113,7 @@ __all__ = [
     "WhoisPrivateRegistryError",
     "WhoisQuotaExceededError",
     "WhoisRdap",
+    "WhoisReservedDomainError",
     "cleanupWhoisResponse",
     "filterTldToSupportedPattern",
     "getTestHint",
@@ -203,6 +205,18 @@ def _rdapDomain(asciiDomain: str, pc: ParameterContext) -> str:
     return asciiDomain
 
 
+def _reservedReason(asciiDomain: str) -> str | None:
+    # the RFC when the domain is (under) an IANA special-use name, e.g. foo.test or a.home.arpa
+    labels = asciiDomain.split(".")
+    if len(labels) < 2:  # ruff: ignore[magic-value-comparison]
+        return None
+    tld = filterTldToSupportedPattern(labels)
+    if tld is None:
+        return None
+    reason = get_TLD_RE().get(tld, {}).get("_reserved")
+    return str(reason) if reason else None
+
+
 def q2(
     domain: str,
     pc: ParameterContext,
@@ -232,6 +246,17 @@ def q2(
         domain=domain,
         hasLibTld=TLD_LIB_PRESENT,
     )
+
+    # special-use names have no whois / rdap data: no network lookup
+    reason = _reservedReason(domain)
+    if reason:
+        msg = f"{domain}: special-use domain name ({reason}), no whois or rdap data"
+        if not pc.simplistic:
+            raise WhoisReservedDomainError(msg)
+        dc.exceptionStr = msg
+        dom = Domain(pc=pc, dc=dc)
+        dom.init(pc=pc, dc=dc)
+        return dom
 
     if not pc.whoisOnly:
         wr = WhoisRdap(useTruststore=pc.useTruststore, retryOn429=pc.rdapOnly)
