@@ -2,6 +2,7 @@
 """Offline checks: exported base exception, cache eviction, rdap mapping, threads and the remote process (no network)."""
 
 import collections
+import dataclasses
 import datetime as dt
 import json
 import os
@@ -13,7 +14,7 @@ import time
 from typing import Any
 
 import whoisdomain
-from whoisdomain import doWhoisCommand, lastWhois
+from whoisdomain import doWhoisCommand, lastWhois, whois_rdap
 from whoisdomain.cache import simpleCacheBase
 from whoisdomain.whois_rdap import WhoisRdap
 
@@ -185,6 +186,98 @@ def checkProcFunc() -> None:
         pf.stopProc()
 
 
+# S3.2 -------------------------------------------------------------------------------------------------
+# Many threads ask for the rdap client at once: new_client() (the bootstrap download) runs once per trust mode
+# and all threads get the same client; a failed creation is not cached, so the next caller retries.
+RACE_THREADS = 16
+
+
+@dataclasses.dataclass
+class FakeRdapClient:
+    httpx_client: object
+
+
+class FakeNewClient:
+    # stands in for whodap.DNSClient.new_client: slow, counts calls, can fail the first call
+    def __init__(self, *, failFirst: bool = False) -> None:
+        self.calls: list[object] = []
+        self.failFirst = failFirst
+        self.lock = threading.Lock()
+
+    def __call__(self, **kw: Any) -> FakeRdapClient:
+        with self.lock:
+            self.calls.append(kw.get("httpx_client"))
+            fail = self.failFirst and len(self.calls) == 1
+        time.sleep(0.2)  # other threads arrive meanwhile
+        if fail:
+            msg = "bootstrap download failed"
+            raise ConnectionError(msg)
+        return FakeRdapClient(kw.get("httpx_client"))
+
+
+def raceGetClient(*, useTruststore: bool) -> tuple[list[object], list[str]]:
+    got: list[object] = []
+    errors: list[str] = []
+    lock = threading.Lock()
+    barrier = threading.Barrier(RACE_THREADS)
+
+    def worker() -> None:
+        barrier.wait()
+        try:
+            c = whois_rdap._getClient(useTruststore=useTruststore)
+            with lock:
+                got.append(c)
+        except ConnectionError as e:
+            with lock:
+                errors.append(str(e))
+
+    threads = [threading.Thread(target=worker) for _ in range(RACE_THREADS)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    return got, errors
+
+
+def withFakeNewClient(fake: FakeNewClient, test: Any) -> None:
+    orig = whois_rdap.whodap.DNSClient.new_client
+    whois_rdap.whodap.DNSClient.new_client = fake  # type: ignore[method-assign]
+    whois_rdap._CLIENTS.clear()
+    try:
+        test(fake)
+    finally:
+        whois_rdap.whodap.DNSClient.new_client = orig  # type: ignore[method-assign]
+        for c in whois_rdap._CLIENTS.values():
+            if isinstance(c, FakeRdapClient) and c.httpx_client is not None:
+                c.httpx_client.close()  # type: ignore[attr-defined]
+        whois_rdap._CLIENTS.clear()
+
+
+def _raceSuccess(fake: FakeNewClient) -> None:
+    got, errors = raceGetClient(useTruststore=False)
+    check(f"rdap client: new_client called once for {RACE_THREADS} threads", len(fake.calls), expected=1)
+    check("rdap client: every thread got the same client", (len(got), len({id(c) for c in got})), expected=(RACE_THREADS, 1))
+    check("rdap client: no errors", errors, expected=[])
+
+    got2, _ = raceGetClient(useTruststore=False)
+    check("rdap client: reused later, no new creation", (len(fake.calls), all(c is got[0] for c in got2)), expected=(1, True))
+
+    got3, _ = raceGetClient(useTruststore=True)
+    check("rdap client: own client per trust mode", (len(fake.calls), len({id(c) for c in got3}), got3[0] is not got[0]), expected=(2, 1, True))
+    check("rdap client: truststore mode passes its httpx client", fake.calls[1] is not None, expected=True)
+
+
+def _raceFailure(fake: FakeNewClient) -> None:
+    got, errors = raceGetClient(useTruststore=False)
+    check("rdap client: failed creation raises in one thread only", errors, expected=["bootstrap download failed"])
+    check("rdap client: next caller retries, the others share it", (len(fake.calls), len(got), len({id(c) for c in got})), expected=(2, RACE_THREADS - 1, 1))
+
+
+def checkRdapClientThreads() -> None:
+    withFakeNewClient(FakeNewClient(), _raceSuccess)
+    withFakeNewClient(FakeNewClient(failFirst=True), _raceFailure)
+
+
 def main() -> None:
     checkExport()
     checkCache()
@@ -193,6 +286,7 @@ def main() -> None:
     checkWhoisNotFound()
     checkLastWhoisPerThread()
     checkProcFunc()
+    checkRdapClientThreads()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

@@ -78,3 +78,10 @@
   mix of names and prefixes -> RUF201 ignored instead. mypy --strict: 16 errors, return annotations added,
   createTable* returned doSql's Any. New CI job lint-analyzer.
 - Stale docs: T25 pass, T46 duplicate removed, user notes on .cf / .jo / IT / HA.
+
+## Cache thread-safety test (branch cache-thread-test)
+- #115 (quick-wins) merged. Next by size: test for S3.2 (rdap DNSClient created once per trust mode, thread-safe).
+- tests/ci_fixes.py checkRdapClientThreads: fake slow `whodap.DNSClient.new_client`, 16 threads behind a Barrier
+  call `_getClient`. Checks: one creation, same client, reuse, own client per trust mode, failed creation not cached.
+  Mutation: `_CLIENTS_LOCK` removed -> 6 checks fail. Already in CI (lint.yml runs ci_fixes.py).
+- vtmp/ venv broken (python3.11 gone from host): used a scratch venv (python3, ruff 0.17.8).
