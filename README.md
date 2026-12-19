@@ -191,3 +191,7 @@ see the Analizer directory and `make suggest`.
 - `.gi`, `.sc`, `.win`: whois servers updated to the ones IANA lists (the old names no longer resolve)
 - `.aco`, `.gdn`, `.gea`, `.gop`, `.fj` (rdap only) and `.iq` / `.عراق`, `.gq` (no rdap): their whois servers are dead
   also at IANA (NXDOMAIN, refused, or "this TLD has no whois server"): marked private registry
+- cli: options parsed with argparse instead of getopt. `-D` / `--Directory` works (it checked the directory but tested
+  nothing); `--rdapOnly` with `--whoisOnly` and words without an option (`whoisdomain google.com`) now exit 2 with a
+  message (were accepted, or ignored with exit 1); `-h` shows the argparse help. Print-and-exit options act in a fixed
+  order (-h, -V, -S, -T, -C), no longer in argument order; `-f` wins over `-a` / `-r` / `-t` wherever it is

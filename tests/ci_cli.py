@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""Offline checks of the whoisdomain command line: short and long options, -I / --IgnoreReturncode."""
+"""Offline checks of the whoisdomain command line: short and long options, -I / --IgnoreReturncode, argparse (S25)."""
 
 import os
 import pathlib
@@ -62,6 +62,79 @@ def checkExitCodes() -> None:
     print("ok: -h / --help exit 0, unknown option exit 2, no option exit 1")
 
 
+def runTest2(*args: str) -> tuple[int, str, str]:
+    """
+    Run test2.py --whoisOnly on the saved answers in testdata/ (no network).
+
+    Returns:
+        exit code, stdout, stderr
+
+    """
+    env = {**os.environ, "TEST_WHOIS_PYTHON": str(REPO / "testdata")}
+    cmd = [sys.executable, str(REPO / "test2.py"), "--whoisOnly", *args]
+    # fixed command and options from this file, no untrusted input
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=False, env=env)  # ruff: ignore[subprocess-without-shell-equals-true]
+    return r.returncode, r.stdout, r.stderr
+
+
+def tested(out: str) -> list[str]:
+    """
+    Find the domains test2.py looked up.
+
+    Returns:
+        the domains, in order
+
+    """
+    return [line.split("<<<<<<<<<< ")[1].split(" >")[0] for line in out.splitlines() if line.startswith("test domain:")]
+
+
+def expect(what: str, got: object, want: object) -> None:
+    if got != want:
+        print(f"FAIL: {what}: got {got!r}, expected {want!r}")
+        sys.exit(1)
+
+
+def checkArgparse() -> None:
+    """S25: -D works, -f / -d repeatable and deduplicated, -r regex, rdapOnly + whoisOnly exclusive, prefixes, extra words."""
+    with tempfile.TemporaryDirectory() as d:
+        lists = pathlib.Path(d)
+        (lists / "a.txt").write_text("google.com\n# comment\n\nnic.sx  anything after the domain\n")
+        (lists / "b.txt").write_text("google.nl\n")
+        (lists / "c.lst").write_text("example.com\n")  # not .txt: skipped by -D
+
+        rc, out, _ = runTest2("-D", d)
+        expect("-D rc", rc, 0)
+        expect("-D domains", sorted(tested(out)), ["google.com", "google.nl", "nic.sx"])
+
+        rc, out, _ = runTest2("-f", str(lists / "a.txt"), "--file", str(lists / "b.txt"), "-f", str(lists / "a.txt"))
+        expect("-f repeated", (rc, tested(out)), (0, ["google.com", "nic.sx", "google.nl"]))
+
+        rc, out, _ = runTest2("-a", "-f", str(lists / "b.txt"))
+        expect("-a with -f (file wins)", (rc, tested(out)), (0, ["google.nl"]))
+
+        rc, out, _ = runTest2("-d", "google.com", "--domain", "nic.sx", "-d", "google.com")
+        expect("-d repeated", (rc, tested(out)), (0, ["google.com", "nic.sx"]))
+
+        rc, out, _ = runTest2("-t", "-r", "^(sx|win)$")
+        expect("-t -r regex", (rc, tested(out)), (0, ["nic.sx", "nic.win"]))
+
+        for opt in ("-D", "-f"):
+            rc, _, _ = runTest2(opt, str(lists / "missing"))
+            expect(f"{opt} missing path rc", rc, 101)
+
+    rc, _, err = runTest2("--rdapOnly", "-d", "google.com")
+    expect("--rdapOnly with --whoisOnly rc", rc, 2)
+    if "not allowed with" not in err:
+        print(f"FAIL: --rdapOnly --whoisOnly: no message on stderr: {err!r}")
+        sys.exit(1)
+
+    rc, _, _ = runTest2("google.com")
+    expect("extra word rc", rc, 2)
+
+    expect("--Vers (prefix of --Version)", run("--Vers"), whoisdomain.getVersion())
+    print("ok: -D, -f / -d repeated, -a with -f, -t -r, missing path 101, rdapOnly + whoisOnly exit 2, extra word exit 2, --Vers")
+
+
 def main() -> None:
     version = whoisdomain.getVersion()
     for opt in ("-V", "--Version"):
@@ -80,6 +153,7 @@ def main() -> None:
 
     checkExitCodes()
     checkIgnoreReturncode()
+    checkArgparse()
 
 
 if __name__ == "__main__":

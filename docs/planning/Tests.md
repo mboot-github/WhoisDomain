@@ -98,6 +98,10 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T92 | S24.1-S24.2 | tests/ci_tlddb.checkRdapOnly: entries private, default query uses rdap answer, whoisOnly WhoisPrivateRegistryError; gi/sc/win servers; port 43 live answers saved as testdata; parser regression 59/0 | CI + local | pass |
 | T93 | S10.10-S10.11 | analyzer `make IanaDb.sqlite` + `make test` behind the proxy; special-use report empty, self-check (entry removed / RFC changed / extra) reported; ruff, format, mypy --strict analizer/ without requests stubs | local | pass |
 | T94 | S24.3, S10.12 | ci_tlddb.checkDeadWhois: 9 keys private, cmc.iq whoisOnly WhoisPrivateRegistryError, mw/sx kept; DNS on 1.1.1.1 / 8.8.8.8 / 9.9.9.9 (also the 81 of S24.1: all NXDOMAIN), port 43 to the mw / sx IPs answers; analyzer report: only fj / gq (expected); regression 60/0 | CI + local | pass |
+| T95 | S25.2-S25.3 | tests/ci_cli.checkArgparse: -D on a temp dir (2 .txt + 1 .lst) -> 3 domains; -f repeated + dup; -d repeated + dup; -a with -f -> file only; -t -r '^(sx|win)$' -> nic.sx, nic.win; offline (TEST_WHOIS_PYTHON); fails on master (-D rc 1) | CI + local | pass |
+| T96 | S25.4-S25.5 | ci_cli: missing -f / -D path exit 101; --rdapOnly + --whoisOnly exit 2 with "not allowed with"; bare word exit 2; -h / --help 0, unknown option 2, no option 1 (kept) | CI + local | pass |
+| T97 | S25.1 | ci_cli: --Vers prints the version; -V / --Version, -S / --SupportedTld, -I kept | CI + local | pass |
+| T98 | S25.1, S25.4 | master vs branch: -T, -S, -V, --Vers, --Supp identical; -R -d com -d nl identical except object addresses; -d google.com -d nic.sx offline identical; bin/test.sh 60/0 | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

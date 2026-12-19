@@ -68,7 +68,10 @@
       done below
 - [ ] From CLAUDE_TODO: module globals (MY_TLD_INFO, CACHE_STUB, LastWhois, main() globals) -> a client class,
       module functions as thin wrappers around a default instance
-- [ ] From CLAUDE_TODO: getopt -> argparse in main.py (`is True` / `is False` done, S20.1)
+- [x] From CLAUDE_TODO: getopt -> argparse in main.py (branch cli-argparse, S25, T95-T98); -D bug fixed;
+      user decisions 2026-12-19: A extra words exit 2, B no positional domain, C argparse help (recommended options)
+- [ ] Found in S25 (pre-existing): `-R` prints `<function R.<locals>.reFindAll ...>` instead of the regex
+      (ShowRuleset expects re.compile reprs); `-f` silently skips a file not ending in .txt (getTestFileOne)
 - [ ] Ambiguous dd/mm vs mm/dd dates: per-TLD format needs data on which registries use mm/dd
 - [x] #105 release PR 2.20261218.2: version.py, README section renamed, Docker.md example
 - [x] Release 2.20261218.2 (#105, tag on 3f4f37a): PyPI (wheel + sdist, whodap>=0.2.0, redis extra), Docker Hub
