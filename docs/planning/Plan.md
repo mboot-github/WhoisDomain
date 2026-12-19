@@ -56,8 +56,11 @@
 - [x] Analyzer rerun (branch analyzer-rerun): S10.10-S10.11, S23 special-use names (user idea, WhoisReservedDomainError),
       S24 81 rdap-only tlds + gi/sc/win servers (user chose both recommended options 2026-12-19)
 - [x] 10 dead tlds (branch dead-tlds, S24.3, T94): 8 private (9 keys + عراق); mw, sx kept (local resolver NXDOMAIN only);
-      analyzer asks public resolvers too (S10.12)
+      analyzer asks public resolvers too (S10.12). #121 merged with lint red (161-char comment; fix commit was not
+      pushed); #122 (branch sx-comment-length) fixed it, master CI green on 70066dd
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
+- [ ] Remote branches already merged (#112-#122), user to delete: analyzer-rerun, bug-template, cache-thread-test,
+      dead-tlds, lazy-tld, lazy-whodap, quick-wins, rdap-429, readme-trim, stdbuf-fallback, sx-comment-length
 - [ ] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
       check with live lookups before changing (rate limits)
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
