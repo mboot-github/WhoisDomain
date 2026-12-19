@@ -148,6 +148,7 @@ The whois (cli) path is out of scope unless stated.
 - S15.1 `bin/test.sh` parses every `testdata/<domain>/input` offline (`test2.py --whoisOnly`, TEST_WHOIS_PYTHON) and
   compares with `testdata/<domain>/output`; exit 1 on a difference, a missing output or a failed run. Scratch files
   in a temp folder (not in testdata/). `--update` rewrites the expected outputs; `PYTHON` selects the interpreter.
+  The testdata path in the output is replaced by `<testdata>`, so outputs do not depend on the checkout folder.
 - S15.2 CI test job runs it on every Python of the matrix. The expected outputs are the current parser's results,
   including known parser bugs (e.g. amnic.net name servers / statuses): a change shows up as a diff to review.
 - S15.3 The testdata generators (`testdata/_make_testdata*.sh`) parse with `--whoisOnly`, like the test.

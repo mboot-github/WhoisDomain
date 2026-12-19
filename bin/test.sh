@@ -34,12 +34,14 @@ for d in "$dir"/*/; do
     [ -f "$d/input" ] || continue
     n=$((n + 1))
 
-    if ! "$python" "$repo/test2.py" --whoisOnly -d "$domain" >"$tmp/out" 2>"$tmp/err"; then
+    if ! "$python" "$repo/test2.py" --whoisOnly -d "$domain" >"$tmp/raw" 2>"$tmp/err"; then
         echo "### $domain: test2.py failed"
         cat "$tmp/err"
         failed=$((failed + 1))
         continue
     fi
+    # error messages contain the testdata path: make the output the same on every machine
+    sed "s|$dir|<testdata>|g" "$tmp/raw" >"$tmp/out"
 
     if [ "$update" = 1 ]; then
         cp "$tmp/out" "$d/output"

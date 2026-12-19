@@ -20,3 +20,6 @@
 - Output is deterministic (repeat, TZ=America/New_York). bin/test.sh rewritten (offline, temp dir, exit code, --update),
   all 56 outputs regenerated, generators use --whoisOnly, CI step added. Broken regex test: 12 domains fail, exit 1.
 - Baseline keeps known parser bugs (amnic.net statuses / name servers): noted in Plan.md.
+- PR #107 CI: parser regression failed on www.turkiye.gov.tr only: the expected output had my absolute testdata path
+  (www stripped -> no testdata for turkiye.gov.tr -> error message with path). bin/test.sh now replaces the path by
+  <testdata>; checked from another checkout folder.
