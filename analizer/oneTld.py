@@ -120,20 +120,20 @@ class OneTld:
 
         return True
 
-    def _doUnknownTld(self):
+    def _doUnknownTld(self) -> None:
         if not self.whois_hint:  # no whois server defined
             print(f'# ZZ["{self.tld}"] = ' + '{"_privateRegistry": True} # no whois server found in iana')
         else:
             print(f"# unknown tld {self.tld}, {self.tld2}, {self.tld3}, {self.whois_hint},")
 
-    def _getServerHint(self):
+    def _getServerHint(self) -> str:
         k = "_server"
         serverHint = ""
         if k in self.thisTld:
             serverHint = self.thisTld[k]
         return serverHint
 
-    def _skipSpecialResolve(self):
+    def _skipSpecialResolve(self) -> bool:
         serverHint = self._getServerHint()
 
         if "whois.centralnicregistry.com." in self.resolved_whois_servers and self._doCentralNic(
@@ -143,7 +143,7 @@ class OneTld:
 
         return "whois.donuts.co" in self.resolved_whois_servers and self._doDonuts(serverHint, self.thisTld)
 
-    def _doUtf8Preparations(self):
+    def _doUtf8Preparations(self) -> bool | None:
         # the display name must convert to the link name, as the library converts every lookup (IDNA2008)
         try:
             self.tld3 = domainToAscii(self.tld2)
@@ -157,7 +157,7 @@ class OneTld:
 
         return False
 
-    def _skipKnowTld(self):
+    def _skipKnowTld(self) -> bool:
         # lookups are always punycode, so only the link name (tld) matters; unicode alias keys are not needed
         z = self.allKnownTldDict.get(self.tld, {}).get("_privateRegistry")
         if z is not None:
@@ -165,7 +165,7 @@ class OneTld:
 
         return self.tld in self.allKnownTldDict
 
-    def _doNoManagerTld(self):
+    def _doNoManagerTld(self) -> bool:
         if not self.manager:
             print(f"no manager for tld: {self.tld}")
             if self.tld not in self.allKnownTldDict:
@@ -175,7 +175,7 @@ class OneTld:
 
         return False
 
-    def _doFoundTld(self):
+    def _doFoundTld(self) -> bool:
         for key, value in MM.items():
             for n in value:
                 if n in self.resolved_whois_servers:
@@ -184,7 +184,7 @@ class OneTld:
                     return True
         return False
 
-    def _doNoWhois(self):
+    def _doNoWhois(self) -> bool:
         if not self.registration_url and not self.whois_hint:
             print(f"{self.tld} has no whois and no reg server", file=sys.stderr)
             return True
@@ -195,7 +195,7 @@ class OneTld:
 
         return not self.whois_hint
 
-    def _do_cleanup_whois_info(self):
+    def _do_cleanup_whois_info(self) -> bool:
         # a tld whose iana whois server is already used by other ZZ entries: suggest extending the first of them
         if self.whois_hint in self.server_hints:
             if self.tld not in self.allKnownTldDict:
@@ -221,7 +221,7 @@ class OneTld:
         row: Any,
         allTld: list[str],
         server_hints: dict[str, list[str]],
-    ):
+    ) -> None:
         self.allTld = allTld
         self.server_hints = server_hints
 

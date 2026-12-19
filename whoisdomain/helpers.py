@@ -76,10 +76,10 @@ def cleanupWhoisResponse(
         if "quota exceeded" in line.lower():
             raise WhoisQuotaExceededError(whoisStr)
 
-        if pc.with_cleanup_results is True and line.startswith("%"):  # only remove if requested
+        if pc.with_cleanup_results and line.startswith("%"):  # only remove if requested
             continue
 
-        if pc.withRedacted is False and "REDACTED FOR PRIVACY" in line:  # these lines contibute nothing so ignore
+        if not pc.withRedacted and "REDACTED FOR PRIVACY" in line:  # these lines contibute nothing so ignore
             continue
 
         if "Please query the RDDS service of the Registrar of Record" in line:  # these lines contibute nothing so ignore

@@ -39,6 +39,35 @@ jobs:
       - name: Run mypy (strict)
         run: mypy --strict --no-incremental whoisdomain/
 
+  # analizer/ (IANA analyzer, not in the package): own ruff config (analizer/pyproject.toml), same tool versions
+  lint-analyzer:
+    name: Lint and type-check analizer/
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff==0.17.8 mypy==2.5.0 redis types-redis -r analizer/requirements.txt
+
+      - name: Run ruff lint
+        run: ruff check analizer/
+
+      - name: Check ruff formatting
+        run: ruff format --check analizer/
+
+      # imports whoisdomain from the checkout (repo root)
+      - name: Run mypy (strict)
+        run: mypy --strict --no-incremental analizer/
+
   # the same build as the release (S8): finds metadata / README problems before a tag is pushed
   package:
     name: Build and check package

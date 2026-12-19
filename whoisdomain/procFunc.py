@@ -61,7 +61,7 @@ class ProcFunc:
         reply = self.parent_conn.recv()
         log.info("OneItem:RECEIVE: %s", reply)
 
-        if reply["status"] is True:
+        if reply["status"]:
             # possibly re convert this into a Domain object.
             return reply["result"]
 

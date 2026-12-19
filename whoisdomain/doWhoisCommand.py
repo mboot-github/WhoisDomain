@@ -80,7 +80,7 @@ def doWhoisAndReturnString(
     cache = _initDefaultCache(pc=pc)
     keyString = ".".join(dc.dList)
 
-    if pc.force is False:
+    if not pc.force:
         oldData: str | None = cache.get(keyString)
         if oldData and _isCacheable(oldData):  # also skips quota answers cached by older versions
             return str(oldData)

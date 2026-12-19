@@ -37,7 +37,8 @@
 - [x] #96 README.md on Docker Hub, workflow dockerhub-description.yml, called by release (S8.11); T56 pass (manual run)
 
 ## Next
-- [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve)
+- [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve);
+      user mailed dot.cf (2026-12-19), waiting for an answer
 - [x] #104 small-fixes: export WhoisExceptionError, R9 cache, R10 rdap mapping, R11 threads / ProcFunc, remoteQ2 pc
       (S14, T67-T69); in the next release (user, 2026-12-18)
 - [x] Branch repo-cleanup: R16 tracked junk and legacy scripts removed (user decision 2026-12-19, incl. Future.txt:
@@ -51,7 +52,7 @@
 - [ ] From CLAUDE_TODO (removed): build the TLD regex table lazily on first use (helpers.py MY_TLD_INFO), faster import
 - [ ] From CLAUDE_TODO: module globals (MY_TLD_INFO, CACHE_STUB, LastWhois, main() globals) -> a client class,
       module functions as thin wrappers around a default instance
-- [ ] From CLAUDE_TODO: `is True` / `is False` comparisons (~40), getopt -> argparse in main.py
+- [ ] From CLAUDE_TODO: getopt -> argparse in main.py (`is True` / `is False` done, S20.1)
 - [ ] Ambiguous dd/mm vs mm/dd dates: per-TLD format needs data on which registries use mm/dd
 - [x] #105 release PR 2.20261218.2: version.py, README section renamed, Docker.md example
 - [x] Release 2.20261218.2 (#105, tag on 3f4f37a): PyPI (wheel + sdist, whodap>=0.2.0, redis extra), Docker Hub
@@ -59,13 +60,13 @@
       notes = section (T62 pass). GitHub release job hung in checkout (runner), cancelled at 10 min; re-run ok.
 - [x] CI rule after release: 8 releases, 7 artifacts, none older than 14 days -> no cleanup
 - [x] README `## next release (not yet published)` added again; release notes link on its own line
-- [ ] T46 still unseen (PyPI did not lag this time)
-- [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags)
-- [ ] Optional: tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
+- [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags; not seen at 2.20261218.2)
+- [ ] Later (user, 2026-12-19): tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
 - [x] #101 ZZ updates (S7.4, T63): `.jo` -> whois.nic.net.jo, `xn--mgbcpq6gpa1a` (البحرين) and
       `.bh` -> whois.bhregistry.bh, helsinki/juniper/xihuan removed; testdata/register.bh
 - [x] #103 ci-python315: CI matrix + classifier 3.15 (S8.17, T65-T66); dependabot #100 (Docker 3.15.2) merged already (#102 = same bump again)
-- [ ] T64: .jo answer format (port 43 timed out here); add patterns if `extend: com` does not parse it
+- [ ] T64: .jo answer format: whois.nic.net.jo resolves but does not answer (dead server, user 2026-12-19);
+      on hold, keep the ZZ entry
 - [ ] Many `_privateRegistry` entries say "no whois server found in iana" (e.g. info, jm, kh): rerun the analyzer
       and compare with IANA; some may have a server now
 
@@ -80,9 +81,10 @@
 - [x] CI parser regression (branch repo-cleanup, S15, T70-T72): outputs regenerated, bin/test.sh offline + exit code, CI step
 - [x] Parser bug amnic.net (branch amnic-parser, S16, T73-T74): empty fields took the next line; `_VALUE` pattern
 - [x] #107 repo-cleanup: R16, dead code, parser regression in CI (S15)
-- [ ] `make build` runs stale bin/test.sh and live testLocalWhl.sh (decide after parser regression fix)
-- [ ] bin/build.sh does `git add .` + commit + tag + push: commits any loose file in the repo root
-- [ ] analyzer: not in CI (ruff/mypy on analizer/ only run locally)
+- [x] `make build`, bin/build.sh (`git add .` + commit + tag + push) and bin/testLocalWhl.sh removed (branch quick-wins,
+      S8.9): releases go through the tag workflow, CI job `package` checks the wheel
+- [x] analyzer in CI: job lint-analyzer, ruff + format + mypy --strict (branch quick-wins, S10.9, T85)
+- [x] `is True` / `is False` comparisons (29) -> truthiness (branch quick-wins, S20.1, T84)
 - [ ] analyzer: `make` needs the TLS workaround behind the company proxy (requests uses certifi; Python >= 3.13 strict X.509)
 - [ ] whois `registrant_country` to ISO codes: decided NOT now (2026-12-18)
 - [ ] `.fi` / `.br` / `.is`: rdap has no registrar entity; whois has it for .fi. Whois fallback when
@@ -91,7 +93,7 @@
 - [ ] rdap rate limits (seen: .shop, .nl HTTP 429): no retry/backoff in rdap path; whois fallback covers it
 - [ ] Manual tests T9-T13 could become CI tests with mocked HTTP
 - [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR
-- [ ] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS)
+- [x] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS); user mailed IT 2026-12-19
 
 ## Repo review 2026-12-18 (R-ids for reference; R1-R3 fixed in #89, S11; R8, R12, R13 #94, S12; R4-R7 #95, S13)
 Library (HA = Home Assistant path `query(domain, whoisOnly=True)`):
@@ -132,4 +134,4 @@ Repo hygiene (user decision):
 - [x] docs/Updates.md full history incl. 2.x (branch updates-history, S17.5, T78)
 - [x] #112 merged (stdbuf-fallback, S19)
 - [x] README keeps the 2 most recent releases + next (branch readme-trim, S17.6, T83); docs/Updates.md has them all
-- [x] #113 merged (bug-template, R18)
+- [x] #113 merged (bug-template, R18); #114 merged (readme-trim)
