@@ -195,6 +195,11 @@ The whois (cli) path is out of scope unless stated.
 - S20.1 bool flags are tested by truthiness (`if pc.simplistic:` / `if not ...:`), no `is True` / `is False`;
   all such values are typed bool, results unchanged.
 
+## S21 Import time (2026-12-19)
+- S21.1 `import whoisdomain` does not import the `tld` package; `TLD_LIB_PRESENT` comes from `importlib.util.find_spec`.
+  `tld` is imported on the first query with `withPublicSuffix=True`; `public_suffix` unchanged (about 10 ms less
+  import time, 31 modules fewer). See also S3.5 (whodap).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

@@ -10,6 +10,7 @@ All public data is vizible via the __all__ List
 """
 
 import dataclasses
+import importlib.util
 import logging
 import os
 import sys
@@ -81,13 +82,8 @@ SIMPLISTIC = False
 if "SIMPLISTIC" in WD:
     SIMPLISTIC = True
 
-TLD_LIB_PRESENT: bool = False
-try:
-    import tld as lib_tld  # ruff: ignore[unused-import]
-
-    TLD_LIB_PRESENT = True
-except ImportError as e:
-    _ = e  # ignore any error
+# the tld package is only imported when withPublicSuffix is used (about 30 ms import time)
+TLD_LIB_PRESENT: bool = importlib.util.find_spec("tld") is not None
 
 
 __all__ = [
