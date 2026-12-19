@@ -88,7 +88,7 @@ _DATE_FORMATS = [
     "%m-%d-%Y",  # 03-28-2013 # is ambivalent for all days <=12
 ]
 
-# CLAUDE_TODO:
+# Open item (docs/planning/Plan.md):
 # More importantly: "%m/%d/%Y" (line 65) and "%d/%m/%Y" (line 27) are both present
 #  — any input like 03/04/2025 matches whichever wins the loop,
 #  which depends on order rather than the source TLD.

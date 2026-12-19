@@ -40,7 +40,13 @@
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve)
 - [x] #104 small-fixes: export WhoisExceptionError, R9 cache, R10 rdap mapping, R11 threads / ProcFunc, remoteQ2 pc
       (S14, T67-T69); in the next release (user, 2026-12-18)
-- [ ] Repo review R16-R17, R18 rest (bug_report template) (user decides per file)
+- [x] Branch repo-cleanup: R16 tracked junk and legacy scripts removed (user decision 2026-12-19, incl. Future.txt:
+      whois is being retired, no investment in a whois format model); test3.py kept (simplistic mode by script name)
+- [ ] Repo review R17 (docs), R18 rest (bug_report template)
+- [ ] From CLAUDE_TODO (removed): build the TLD regex table lazily on first use (helpers.py MY_TLD_INFO), faster import
+- [ ] From CLAUDE_TODO: module globals (MY_TLD_INFO, CACHE_STUB, LastWhois, main() globals) -> a client class,
+      module functions as thin wrappers around a default instance
+- [ ] From CLAUDE_TODO: `is True` / `is False` comparisons (~40), getopt -> argparse in main.py
 - [ ] Ambiguous dd/mm vs mm/dd dates: per-TLD format needs data on which registries use mm/dd
 - [x] #105 release PR 2.20261218.2: version.py, README section renamed, Docker.md example
 - [x] Release 2.20261218.2 (#105, tag on 3f4f37a): PyPI (wheel + sdist, whodap>=0.2.0, redis extra), Docker Hub
@@ -69,7 +75,6 @@
 - [ ] CI parser regression: regenerate testdata/*/output with `--whoisOnly`, make bin/test.sh fail on diff, add to CI
 - [ ] `make build` runs stale bin/test.sh and live testLocalWhl.sh (decide after parser regression fix)
 - [ ] bin/build.sh does `git add .` + commit + tag + push: commits any loose file in the repo root
-- [ ] Repo root has loose files (t1.py, t2.py, test*.py, testProc.py, test.db, myapp.log, mypy.out, pylint.txt)
 - [ ] analyzer: not in CI (ruff/mypy on analizer/ only run locally)
 - [ ] analyzer: `make` needs the TLS workaround behind the company proxy (requests uses certifi; Python >= 3.13 strict X.509)
 - [ ] whois `registrant_country` to ISO codes: decided NOT now (2026-12-18)
@@ -108,7 +113,7 @@ Packaging / CI:
       no `twine check`; lint installs unused dateutil/requests stubs
 - [x] R15 pyproject: no Python 3.11-3.14 / Typing :: Typed classifiers; dead hatch excludes
 Repo hygiene (user decision):
-- [ ] R16 tracked junk: test.db, sqlitekvstore.py-xx, pylint.txt (ignored but tracked), Future.txt, bin/jj.sh,
+- [x] R16 tracked junk: test.db, sqlitekvstore.py-xx, pylint.txt (ignored but tracked), Future.txt, bin/jj.sh,
       bin/test.py, bin/test_adjust.py, root test*.py / t*.py / testProc.py, TODO, CLAUDE_TODO,
       tests/ legacy scripts + tests/Makefile (calls testFr.py, wrong case), whoisdomain-memory-soak/
 - [ ] R17 docs: Features.md (Python >= 3.9, command `domainwhois`), whoisdomain-cli.md missing options and
