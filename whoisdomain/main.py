@@ -451,7 +451,7 @@ def usage() -> None:
 
     print(f"""
 {name}
-    [ -h | --usage ]
+    [ -h | --help ]
         print this text and exit
 
     [ -V | --Version ]
@@ -462,26 +462,32 @@ def usage() -> None:
         print all known top level domains
         and exit
 
-    [ -a | --all]
+    [ -a | --all ]
         test all existing tld currently supported
         and exit
 
     [ -r <regex> | --reg <regex> ]
         like --all, but only the tld matching the regex
 
-    [ -f <filename> | --file = <filename> " ]
+    [ -t | --test ]
+        like --all, but only the tld that have a test domain (_test) and only that domain
+
+    [ -T | --Testing ]
+        print the test domains (_test) of all tld and exit
+
+    [ -f <filename> | --file <filename> ]
         use the named file to test all domains (one domain per line)
         lines starting with # or empty lines are skipped, anything after the domain is ignored
         the option can be repeated to specify more then one file
         exits after processing all the files
 
-    [ -D <directory> | --Directory = <directory> " ]
-        use the named directory, ald use all files ending in .txt as files containing domains
+    [ -D <directory> | --Directory <directory> ]
+        use the named directory, and use all files ending in .txt as files containing domains
         files are processed as in the -f option so comments and empty lines are skipped
         the option can be repeated to specify more then one directory
         exits after processing all the dirs
 
-    [ -d <domain> | --domain = <domain> " ]
+    [ -d <domain> | --domain <domain> ]
         only analyze the given domains
         the option can be repeated to specify more domain's
 
@@ -493,7 +499,7 @@ def usage() -> None:
         print each result as json
 
     [ -I | --IgnoreReturncode ]
-        sets the IgnoreReturncode to True,
+        parse the whois answer even if the whois cli exits with an error code
 
     [ -p | --print ]
         also print text containing the raw output of the cli whois
@@ -513,20 +519,36 @@ def usage() -> None:
         rdap: verify certificates with the OS trust store (truststore),
         for TLS-inspecting proxies whose CA fails the strict checks of Python >= 3.13
 
-    # test two domains with verbose and IgnoreReturncode
-    example: {name} -v -I -d meta.org -d meta.com
+    [ --withRedacted ]
+        also show fields the registry marks as redacted
 
-    # test all supported tld's with verbose and IgnoreReturncode
-    example: {name} -v -I -a
+    [ --withPublicSuffix ]
+        add the field public_suffix (from the library 'tld', e.g. www.dublin.airport.aero -> airport.aero)
 
-    # test one specific file with verbose and IgnoreReturncode
-    example: {name} -v -I -f tests/ok-domains.txt
+    [ --extractServers ]
+        whois: run the whois cli with --verbose and add the field servers (the whois servers queried)
 
-    # test one specific directory with verbose and IgnoreReturncode
-    example: {name} -v -I -D tests
+    [ --stripHttpStatus ]
+        remove the http(s)://icann.org/epp# part from the status values
 
+    [ --withNoIgnoreWww ]
+        do not strip a leading www. from the domain
+
+    # two domains, verbose (on stderr)
+    example: {name} -v -d meta.org -d meta.com
+
+    # one domain as json, only the expiration date
+    example: {name} -j -d google.com | jq -r .expiration_date
+
+    # all supported tld
+    example: {name} -a
+
+    # the domains in a file, ignore whois cli exit codes
+    example: {name} -I -f domains.txt
+
+    # all *.txt files in a directory
+    example: {name} -D lists/
 """)
-    sys.exit(1)
 
 
 def showFailures() -> None:
@@ -550,6 +572,7 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
             sys.argv[1:],
             "TtjRSpvVIhaf:d:D:r:C:",
             [
+                "help",
                 "Testing",
                 "test",
                 "json",
@@ -575,7 +598,8 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
                 "useTruststore",
             ],
         )
-    except getopt.GetoptError:
+    except getopt.GetoptError as e:
+        print(f"{name}: {e}", file=sys.stderr)
         usage()
         sys.exit(2)
 
@@ -602,7 +626,7 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
             print(whois.getVersion())
             sys.exit(0)
 
-        if opt == "-h":
+        if opt in {"-h", "--help"}:
             usage()
             sys.exit(0)
 
@@ -742,8 +766,8 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
         showFailures()
         sys.exit(0)
 
-    usage()
-    sys.exit(0)
+    usage()  # nothing to do
+    sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -153,4 +153,6 @@ add switch not to ignore leading www in the domain request
 - Makefile: switch to ruff instead of black and pylama.
 
 
-## start working on v2 with rdap first
+## v2 (rdap first)
+
+The release notes of the 2.x versions are in the [README](../README.md#updates), one section per version.

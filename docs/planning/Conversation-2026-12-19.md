@@ -30,3 +30,11 @@
 - First fix ([ \t]* only) broke .nl registrar (value on the indented next line): regression test caught it.
 - Final: `_VALUE` = same line or indented next line, for domain_name / registrar / registrant_country / name_servers /
   status in ZZ["com"]. Only amnic.net output changes. Test in ci_parse.py (master fails 2).
+
+## R17 docs (branch docs-r17)
+- #108 merged. Pages off (API 404) -> docs/index.html, _config.yml removed.
+- usage(): 7 undocumented options added, examples without tests/ok-domains.txt, --help added, -h exit 0 (was 1),
+  getopt error message shown, exit 2. ci_cli.py checks exit codes (master fails).
+- Usage.md, Features.md, whoisdomain-cli.md rewritten for v2 (live rdap google.com via useTruststore: local proxy);
+  Updates.md -> README for 2.x; Authors.md link ../Historical.txt; README v2 / dependency / Python lines.
+- Found: rdap registrant 'REDACTED FOR PRIVACY' with withRedacted=False; stdbuf missing breaks whois fallback. In Plan.
