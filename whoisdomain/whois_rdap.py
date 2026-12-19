@@ -3,11 +3,8 @@ import logging
 import threading
 from typing import Any, cast
 
-# import tld
 import whodap
 
-# as rdap has no concept of second level domains we will drop the import tld
-# and just take the last item of the domain: domain.split('.')[-1]
 from .data_response import DataResponse
 from .exceptions import UnknownDateFormatError
 from .handleDateStrings import str_to_date
@@ -80,10 +77,6 @@ def _getClient(*, useTruststore: bool) -> whodap.DNSClient:
 class WhoisRdap:
     def __init__(self, *, useTruststore: bool = False) -> None:
         self.useTruststore = useTruststore
-
-    @classmethod
-    def fld(cls, domain: str) -> str | None:
-        return str(domain).split(".")[-1]
 
     def do_one_domain(self, domain: str) -> DataResponse:
         # any failure, including setting up the client (network, TLS), returns status False

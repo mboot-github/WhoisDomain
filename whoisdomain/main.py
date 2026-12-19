@@ -263,7 +263,6 @@ def testItem1(
 
     # use the new query (can also simply use q2()
 
-    # w = whois.query(domain=d, pc=pc)
     w = testItem(d=d, pc=pc)
 
     if w is None:
@@ -299,8 +298,6 @@ def testItem1(
                 print((ss + "'%s'") % (k, xType(v), v))
             else:
                 print((ss + "%s") % (k, xType(v), v))
-
-    # print("\n", whois.get_last_raw_whois_data())
 
 
 def errorItem(d: str, e: Any, what: str = "Generic") -> None:
@@ -385,7 +382,6 @@ def getAllCurrentTld() -> list[str]:
 
 def appendHintOrMeta(
     rr: list[str],
-    # allRegex: str | None,
     tld: str,
 ) -> None:
     global TestAllTld, TestRunOnly
@@ -400,7 +396,6 @@ def appendHintOrMeta(
 
 def appendHint(
     rr: list[str],
-    # allRegex: str | None,
     tld: str,
 ) -> None:
     global TestAllTld, TestRunOnly
@@ -412,7 +407,6 @@ def appendHint(
 
 
 def makeMetaAllCurrentTld(
-    # allHaving: str | None = None,
     allRegex: str | None = None,
 ) -> list[str]:
     rr: list[str] = []
@@ -439,12 +433,6 @@ def makeTestAllCurrentTld(
             appendHint(rr, tld)
 
     return rr
-
-
-def showAllCurrentTld() -> None:
-    print("Tld's currently supported")
-    for tld in getAllCurrentTld():
-        print(tld)
 
 
 def ShowRuleset(tld: str) -> None:
@@ -477,6 +465,9 @@ def usage() -> None:
     [ -a | --all]
         test all existing tld currently supported
         and exit
+
+    [ -r <regex> | --reg <regex> ]
+        like --all, but only the tld matching the regex
 
     [ -f <filename> | --file = <filename> " ]
         use the named file to test all domains (one domain per line)
@@ -535,15 +526,6 @@ def usage() -> None:
     example: {name} -v -I -D tests
 
 """)
-
-    """
-    TODO
-    --all --reg <re>
-        from all tld a regex match sub selection
-
-    --all --having <name>
-        from all but only the ones haveing a certain field
-    """
     sys.exit(1)
 
 
@@ -566,7 +548,7 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
     try:
         opts, _ = getopt.getopt(
             sys.argv[1:],
-            "TtjRSpvVIhaf:d:D:r:H:C:",
+            "TtjRSpvVIhaf:d:D:r:C:",
             [
                 "Testing",
                 "test",
@@ -582,7 +564,6 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
                 "Directory=",
                 "domain=",
                 "reg=",
-                "having=",
                 "Cleanup=",
                 "withRedacted",
                 "withPublicSuffix",
@@ -598,9 +579,6 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
         usage()
         sys.exit(2)
 
-    # TestAllTld: bool = False
-
-    # allHaving: str | None = None  # from all supported tld only process the ones having this :: TODO ::
     allRegex: str | None = None  # from all supported tld process only the ones matching this regex
 
     directory: str | None = None
@@ -614,7 +592,6 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
 
     fileData: dict[str, Any] = {}
 
-    # CLAUDE: Better still, migrate the CLI from getopt to argparse.
     for opt, arg in opts:
         if opt in {"-S", "--SupportedTld"}:
             for tld in sorted(whois.validTlds()):
@@ -631,10 +608,6 @@ def main() -> None:  # ruff: ignore[complex-structure, too-many-statements]
 
         if opt in {"-a", "--all"}:
             TestAllTld = True
-
-        #        if opt in {"-H", "--having"}:
-        #            TestAllTld = True
-        #            allHaving = str(arg)
 
         if opt in {"-r", "--reg"}:
             TestAllTld = True

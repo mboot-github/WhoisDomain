@@ -42,6 +42,10 @@
       (S14, T67-T69); in the next release (user, 2026-12-18)
 - [x] Branch repo-cleanup: R16 tracked junk and legacy scripts removed (user decision 2026-12-19, incl. Future.txt:
       whois is being retired, no investment in a whois format model); test3.py kept (simplistic mode by script name)
+- [x] Same branch: dead code (vulture + eradicate): tldDb/groupers.py, WhoisRdap.fld, main.showAllCurrentTld,
+      DataContext.originalDomain, -H/--having (no effect), stray TODO string, commented-out code, stale CLAUDE notes;
+      IgnoreStrings/IgnoreStringsAdd exported; -r in usage. Kept: query() parameter list comment, noneStrings and
+      tld_regexpr explanatory comments, public API that vulture flags (Domain fields, RedisCache, ProcFunc, remoteQ2)
 - [ ] Repo review R17 (docs), R18 rest (bug_report template)
 - [ ] From CLAUDE_TODO (removed): build the TLD regex table lazily on first use (helpers.py MY_TLD_INFO), faster import
 - [ ] From CLAUDE_TODO: module globals (MY_TLD_INFO, CACHE_STUB, LastWhois, main() globals) -> a client class,

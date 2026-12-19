@@ -13,7 +13,6 @@ class DataContext:
         *,
         hasLibTld: bool = False,
     ) -> None:
-        self.originalDomain: str = domain  # the requested domain before cleanup
         self.hasLibTld = hasLibTld
 
         # the working domain splitted on '.' ,

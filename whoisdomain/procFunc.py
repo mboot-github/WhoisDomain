@@ -10,7 +10,6 @@ from .context.parameterContext import ParameterContext
 
 log = logging.getLogger(__name__)
 
-# from .domain import Domain
 
 MAX_CLIENT_RUNS_BEFORE_EXIT = 1000
 

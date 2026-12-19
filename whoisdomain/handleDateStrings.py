@@ -130,8 +130,6 @@ def str_to_date(
     text = text.replace("(jst)", "(+0900)")
     text = re.sub(r"(\+[0-9]{2}):([0-9]{2})", "\\1\\2", text)
 
-    # text = re.sub(r"(\+[0-9]{2})$", "\\1:00", text)
-    # text = re.sub(r"(\+[0-9]{2})$", "\\100", text) # python 3.6 does not parse : in the timezone offset
     if re.search(r"(\+[0-9]{2})$", text):
         text += "00"
 

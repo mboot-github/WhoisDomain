@@ -1,4 +1,3 @@
-# import sys
 import logging
 
 from .context.dataContext import DataContext
@@ -234,7 +233,6 @@ class ProcessWhoisDomainRequest:
             return True
 
         # find my compiled info under key: tld and use {} as the default
-        # self.dc.thisTld = get_TLD_RE().get(self.dc.tldString, {})
         self.parser.getThisTld(self.dc.tldString)
 
         if self.parser.verifyPrivateRegistry():  # may raise WhoisPrivateRegistry

@@ -1,15 +1,10 @@
 import logging
 import re
-from typing import (
-    Any,
-    # cast,
-)
+from typing import Any
 
 from .context.dataContext import DataContext
 from .context.parameterContext import ParameterContext
 from .domain import Domain
-
-# import sys
 from .exceptions import (
     FailedParsingWhoisOutputError,
     WhoisPrivateRegistryError,

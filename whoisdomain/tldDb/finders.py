@@ -2,9 +2,7 @@ import logging
 import re
 from collections.abc import Callable
 
-# re._MAXCACHE = 1
 # pylint: disable=unused-argument
-# import typing
 from typing import (
     Any,
 )
@@ -58,11 +56,6 @@ def R(
         return pattern.findall(textStr)
 
     return reFindAll
-
-
-# def R2(reString: str) -> str:
-#     # you could still only use strings, untested
-#     return reString
 
 
 def findFromToAndLookFor(

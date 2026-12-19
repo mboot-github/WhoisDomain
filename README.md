@@ -182,4 +182,6 @@ see the Analizer directory and `make suggest`.
 - release: the GitHub release is created after PyPI has the version; its notes are this section only
 
 ## next release (not yet published)
-- (no changes yet)
+- `IgnoreStrings` / `IgnoreStringsAdd` exported, like `NoneStringsAdd` and `QuotaStringsAdd`
+- cli: `-H` / `--having` removed (accepted but never had an effect); `-r` / `--reg` now in the usage text
+- dead code removed (unused module tldDb/groupers.py, `WhoisRdap.fld()`, commented-out code); no change in results
