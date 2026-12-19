@@ -102,3 +102,12 @@
 - Measured honestly: `import tld` after whoisdomain = 8-13 ms (median ~10), 31 modules; whole-import timing too noisy
   on this host. Earlier "~30 ms" estimate was the -X importtime cumulative incl. shared stdlib (urllib, http.client).
 - Tests: fresh import without tld; www.google.com.tr offline with withPublicSuffix -> com.tr (same as master).
+
+## rdap 429 backoff (branch rdap-429)
+- #118 merged (CI green, master run green). whodap 0.2.1 raises RateLimitError on 429, no retry, Retry-After not exposed.
+- User chose: hybrid (per-TLD cooldown, straight to whois; rdapOnly retries with backoff) + read Retry-After
+  (our own httpx client with a response hook in both trust modes).
+- Values: cooldown Retry-After / 60 s, max 3600 s; rdapOnly retries 2 (1 s, 2 s or Retry-After), no wait > 10 s.
+- tests/ci_rdap_429.py over httpx2.MockTransport with a fake clock; new CI step. Mutations caught (hook 6, cooldown 5).
+  Test bug found: `whoisdomain.DataResponse` annotation (not exported) only worked on 3.14 (lazy annotations).
+- README next-release notes added for 429 and for the lazy imports (#117, #118 had none).

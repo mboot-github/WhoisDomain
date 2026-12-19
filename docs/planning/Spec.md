@@ -200,6 +200,15 @@ The whois (cli) path is out of scope unless stated.
   `tld` is imported on the first query with `withPublicSuffix=True`; `public_suffix` unchanged (about 10 ms less
   import time, 31 modules fewer). See also S3.5 (whodap).
 
+## S22 rdap rate limit, HTTP 429 (2026-12-19)
+- S22.1 After a 429 rdap is skipped for that TLD (last label) until a cooldown ends: `Retry-After` (seconds or HTTP
+  date), else 60 s, at most 3600 s. During it `do_one_domain` returns "no rdap answer" without a request, so `query()`
+  goes straight to whois. A successful rdap answer ends the cooldown.
+- S22.2 With `rdapOnly=True` (WhoisRdap `retryOn429`): retry up to 2 times, waiting `Retry-After` or 1 s / 2 s; a wait
+  over 10 s is not done (error at once). A cooldown with <= 10 s left is waited, a longer one gives no answer.
+- S22.3 The rdap httpx client is built by whoisdomain in both trust modes (follow_redirects, timeout 10, like whodap's
+  default) with a response hook that reads `Retry-After`; cooldowns are shared by all threads (lock).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

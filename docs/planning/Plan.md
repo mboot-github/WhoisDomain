@@ -52,6 +52,7 @@
 - [x] Thread-safety test of the rdap client cache (branch cache-thread-test, S3.2, T86)
 - [x] Lazy whodap / httpx2 import (branch lazy-whodap, S3.5, T87): import 121-147 ms -> 92-98 ms
 - [x] Lazy `tld` import (branch lazy-tld, S21.1, T88): ~10 ms, 31 modules (the 30 ms -X importtime figure counted shared stdlib)
+- [x] rdap 429 backoff (branch rdap-429, S22, T89-T90); README notes for 429 + lazy imports (missed in #117/#118)
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
       ~220 ms import, 4 entry points + lock + merge order to handle. Next candidate was lazy `tld` import:
       done below
@@ -95,7 +96,7 @@
 - [ ] `.fi` / `.br` / `.is`: rdap has no registrar entity; whois has it for .fi. Whois fallback when
       registrar empty was declined; revisit if users ask
 - [ ] Many ccTLDs have no rdap server (de, jp, it, es, se, dk, ch, at, be, eu, io, co, me, ...): whois only
-- [ ] rdap rate limits (seen: .shop, .nl HTTP 429): no retry/backoff in rdap path; whois fallback covers it
+- [x] rdap rate limits (seen: .shop, .nl HTTP 429): per-TLD cooldown + rdapOnly retries, Retry-After (branch rdap-429, S22, T89-T90; user chose hybrid + Retry-After 2026-12-19)
 - [ ] Manual tests T9-T13 could become CI tests with mocked HTTP
 - [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR
 - [x] Ask IT: company proxy CA certs lack critical basicConstraints (breaks Python >= 3.13 strict TLS); user mailed IT 2026-12-19

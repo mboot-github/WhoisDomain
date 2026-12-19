@@ -1,6 +1,8 @@
 import datetime as dt
+import email.utils
 import logging
 import threading
+import time
 from typing import TYPE_CHECKING, Any, cast
 
 from .data_response import DataResponse
@@ -11,6 +13,7 @@ from .strings.countryCodes import ALPHA2, ALPHA3_TO_ALPHA2, NAME_TO_ALPHA2
 from .strings.ignoreStrings import isIgnoredValue
 
 if TYPE_CHECKING:
+    import httpx2
     import whodap
 
 logger = logging.getLogger(__name__)
@@ -20,6 +23,23 @@ logger = logging.getLogger(__name__)
 # whodap (and httpx2) are imported on first use: about 50 ms of the package import time.
 _CLIENTS: dict[bool, "whodap.DNSClient"] = {}
 _CLIENTS_LOCK = threading.Lock()
+
+# HTTP 429 (rate limited), S22:
+# - after a 429 rdap is skipped for that tld until the cooldown ends (Retry-After, else COOLDOWN_DEFAULT seconds,
+#   at most COOLDOWN_MAX), so query() goes straight to whois instead of asking the rdap server again;
+# - with rdapOnly there is no whois to fall back to: wait and retry (RETRY_DELAYS, or Retry-After when given),
+#   but never wait longer than RETRY_WAIT_MAX at a time.
+HTTP_TOO_MANY_REQUESTS = 429
+COOLDOWN_DEFAULT = 60.0
+COOLDOWN_MAX = 3600.0
+RETRY_DELAYS = (1.0, 2.0)
+RETRY_WAIT_MAX = 10.0
+_COOLDOWN: dict[str, float] = {}  # tld -> monotonic time the cooldown ends
+_COOLDOWN_LOCK = threading.Lock()
+_LAST_429 = threading.local()  # Retry-After seconds (or None) of the last 429 seen in this thread
+# patched by the tests
+_sleep = time.sleep
+_now = time.monotonic
 
 # vcardArray is ["vcard", [items]]; each item is [name, params, type, value]
 _VCARD_ARRAY_LEN = 2
@@ -43,23 +63,72 @@ def countryToCode(value: Any) -> str:
     return NAME_TO_ALPHA2.get(v.lower(), "")
 
 
+def parseRetryAfter(value: str | None, *, now: dt.datetime | None = None) -> float | None:
+    # Retry-After is delay-seconds or an HTTP date; None when absent or unreadable
+    if not value:
+        return None
+    v = value.strip()
+    if v.isdigit():
+        return float(v)
+    try:
+        when = email.utils.parsedate_to_datetime(v)
+    except (TypeError, ValueError):
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.UTC)
+    return max(0.0, (when - (now or dt.datetime.now(dt.UTC))).total_seconds())
+
+
+def _onResponse(response: "httpx2.Response") -> None:
+    # httpx response hook (runs in the calling thread): remember Retry-After of a 429 for do_one_domain
+    if response.status_code == HTTP_TOO_MANY_REQUESTS:
+        _LAST_429.retryAfter = parseRetryAfter(response.headers.get("Retry-After"))
+
+
+def _cooldownLeft(tld: str) -> float:
+    with _COOLDOWN_LOCK:
+        end = _COOLDOWN.get(tld)
+        if end is None:
+            return 0.0
+        left = end - _now()
+        if left <= 0:
+            del _COOLDOWN[tld]
+            return 0.0
+        return left
+
+
+def _setCooldown(tld: str, retryAfter: float | None) -> float:
+    seconds = min(COOLDOWN_DEFAULT if retryAfter is None else retryAfter, COOLDOWN_MAX)
+    with _COOLDOWN_LOCK:
+        _COOLDOWN[tld] = _now() + seconds
+    return seconds
+
+
+def _clearCooldown(tld: str) -> None:
+    with _COOLDOWN_LOCK:
+        _COOLDOWN.pop(tld, None)
+
+
 def _makeClient(*, useTruststore: bool) -> "whodap.DNSClient":
+    # our own httpx client (same settings as whodap's default) so the response hook sees Retry-After
+    import httpx2  # ruff: ignore[import-outside-top-level]
     import whodap  # ruff: ignore[import-outside-top-level]
 
-    if not useTruststore:
-        return cast("whodap.DNSClient", whodap.DNSClient.new_client())
+    verify: Any = True
+    if useTruststore:
+        # Verify with the OS trust store (truststore is a dependency of httpcore2, so it is always present).
+        # Needed behind TLS-inspecting proxies whose CA certificates fail the strict X.509 checks of Python >= 3.13.
+        import ssl  # ruff: ignore[import-outside-top-level]
 
-    # Verify with the OS trust store (truststore is a dependency of httpcore2, so it is always present).
-    # Needed behind TLS-inspecting proxies whose CA certificates fail the strict X.509 checks of Python >= 3.13.
-    import ssl  # ruff: ignore[import-outside-top-level]
+        import truststore  # ruff: ignore[import-outside-top-level]
 
-    import httpx2  # ruff: ignore[import-outside-top-level]
-    import truststore  # ruff: ignore[import-outside-top-level]
+        verify = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 
     httpxClient = httpx2.Client(
-        verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),
+        verify=verify,
         follow_redirects=True,
         timeout=10,
+        event_hooks={"response": [_onResponse]},
     )
     try:
         client = cast("whodap.DNSClient", whodap.DNSClient.new_client(httpx_client=httpxClient))
@@ -80,28 +149,75 @@ def _getClient(*, useTruststore: bool) -> "whodap.DNSClient":
 
 
 class WhoisRdap:
-    def __init__(self, *, useTruststore: bool = False) -> None:
+    def __init__(self, *, useTruststore: bool = False, retryOn429: bool = False) -> None:
         self.useTruststore = useTruststore
+        # retry after a 429 (rdapOnly: no whois to fall back to); else skip rdap during the cooldown
+        self.retryOn429 = retryOn429
 
     def do_one_domain(self, domain: str) -> DataResponse:
-        # any failure, including setting up the client (network, TLS), returns status False
+        # any failure, including setting up the client (network, TLS, rate limit), returns status False
         # so the caller can fall back to whois
         try:
-            dnsc = _getClient(useTruststore=self.useTruststore)
             a = str(domain).split(".")
             dom = ".".join(a[:-1])
             xtld = a[-1]
-            resp = dnsc.lookup(dom, xtld)
-            # keys are WHOISKeys (a str Enum), so plain str keys address the same entries
-            data = cast("dict[str, Any]", resp.to_whois_dict())
-            self.add_registrar_from_raw(data, resp.to_dict())
-            return DataResponse(status=True, data=data)
+            return self._lookup(dom, xtld)
         except NotImplementedError as e:
             msg = f"Exception: {e}"
             return DataResponse(status=False, message=msg)
         except Exception as e:
             msg = f"Exception: {e}"
             return DataResponse(status=False, message=msg)
+
+    def _waitOrSkip(self, xtld: str) -> DataResponse | None:
+        # during a cooldown: skip rdap, or (retryOn429) wait for its end when that is short enough
+        left = _cooldownLeft(xtld)
+        if left <= 0:
+            return None
+        if self.retryOn429 and left <= RETRY_WAIT_MAX:
+            _sleep(left)
+            return None
+        msg = f"rdap rate limited (HTTP 429) for .{xtld}: skipped for {left:.0f} s more"
+        return DataResponse(status=False, message=msg)
+
+    def _retryDelay(self, attempt: int, retryAfter: float | None) -> float | None:
+        # seconds to wait before the next try, None: do not retry
+        if not self.retryOn429 or attempt >= len(RETRY_DELAYS):
+            return None
+        delay = RETRY_DELAYS[attempt] if retryAfter is None else retryAfter
+        return delay if delay <= RETRY_WAIT_MAX else None
+
+    def _lookup(self, dom: str, xtld: str) -> DataResponse:
+        skip = self._waitOrSkip(xtld)
+        if skip is not None:
+            return skip
+
+        dnsc = _getClient(useTruststore=self.useTruststore)
+        from whodap.errors import RateLimitError  # ruff: ignore[import-outside-top-level]
+
+        attempt = 0
+        while True:
+            _LAST_429.retryAfter = None
+            try:
+                resp = dnsc.lookup(dom, xtld)
+                break
+            except RateLimitError:
+                retryAfter: float | None = _LAST_429.retryAfter
+                cooldown = _setCooldown(xtld, retryAfter)
+                delay = self._retryDelay(attempt, retryAfter)
+                if delay is None:
+                    msg = f"rdap rate limited (HTTP 429) for .{xtld}: rdap skipped for {cooldown:.0f} s"
+                    return DataResponse(status=False, message=msg)
+                attempt += 1
+                msg = f"rdap 429 for .{xtld}: retry {attempt} in {delay:.1f} s"
+                logger.info(msg)
+                _sleep(delay)
+
+        _clearCooldown(xtld)
+        # keys are WHOISKeys (a str Enum), so plain str keys address the same entries
+        data = cast("dict[str, Any]", resp.to_whois_dict())
+        self.add_registrar_from_raw(data, resp.to_dict())
+        return DataResponse(status=True, data=data)
 
     # registries fill the registrar entity in different ways; whodap only reads the vCard "fn",
     # so look at the raw response ourselves for what it misses.

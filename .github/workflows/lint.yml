@@ -137,6 +137,9 @@ jobs:
       - name: Offline rdap registrar parsing
         run: python tests/ci_rdap_registrar.py
 
+      - name: Offline rdap rate limit (HTTP 429 cooldown, Retry-After, rdapOnly retries)
+        run: python tests/ci_rdap_429.py
+
       - name: Offline internationalized / right-to-left domains
         run: python tests/ci_idn.py
 

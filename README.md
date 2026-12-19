@@ -178,3 +178,7 @@ see the Analizer directory and `make suggest`.
 - cli: `-h` and the new `--help` exit 0 (was 1); an unknown option prints the error and exits 2; `-h` documents
   -t, -T, --withRedacted, --withPublicSuffix, --extractServers, --stripHttpStatus, --withNoIgnoreWww
 - docs updated for v2 (Usage, Features, whoisdomain-cli, Updates, Authors); unused docs/index.html removed
+- rdap rate limit (HTTP 429): rdap is skipped for that TLD during a cooldown (the server's `Retry-After`, else 60 s,
+  at most 1 hour) and the query goes to whois at once instead of asking the rdap server again; with `rdapOnly=True`
+  (no whois fallback) it waits and retries up to 2 times (`Retry-After` up to 10 s, else 1 s and 2 s)
+- faster `import whoisdomain`: whodap / httpx2 are imported on the first rdap query, `tld` only for `withPublicSuffix`

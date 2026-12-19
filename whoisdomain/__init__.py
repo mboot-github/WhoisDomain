@@ -234,7 +234,7 @@ def q2(
     )
 
     if not pc.whoisOnly:
-        wr = WhoisRdap(useTruststore=pc.useTruststore)
+        wr = WhoisRdap(useTruststore=pc.useTruststore, retryOn429=pc.rdapOnly)
         dd = wr.do_one_domain(_rdapDomain(domain, pc))
         if dd.status:
             with_rdap_whois = True
