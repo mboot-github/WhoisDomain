@@ -2,7 +2,7 @@ import logging
 import os
 import pathlib
 import platform
-import shlex  # CLUADE: split(' ') will split '  ' into 2 elements not one ; fixed.
+import shlex
 import shutil
 import subprocess
 import time
@@ -115,6 +115,14 @@ class WhoisCliInterface:
 
         return str(self.rawWhoisResultString)
 
+    @staticmethod
+    def _whoisNotFound(cmd: str) -> WhoisCommandFailedError:
+        msg = (
+            f"whois command not found: {cmd!r}; install the whois cli "
+            "(e.g. apt install whois, dnf install whois, brew install whois) or use rdap only (rdapOnly=True)"
+        )
+        return WhoisCommandFailedError(msg)
+
     def _runWhoisCliOnThisOs(self) -> str:
         # LANG=en is added to make the ".jp" output consisent across all environments
         # STDBUF_OFF_CMD needed to not lose data on kill
@@ -123,12 +131,22 @@ class WhoisCliInterface:
         if self.domain.endswith(".jp"):
             env = {**os.environ, "LANG": "en"}
 
-        with subprocess.Popen(  # ruff: ignore[subprocess-without-shell-equals-true]
-            self.STDBUF_OFF_CMD + self._makeWhoisCommandToRun(),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            env=env,
-        ) as self.processHandle:
+        whoisCommand = self._makeWhoisCommandToRun()
+        # check before running: through stdbuf a missing whois is only "stdbuf: failed to ..." and exit 127
+        if not self.IS_WINDOWS and shutil.which(whoisCommand[0]) is None:
+            raise self._whoisNotFound(whoisCommand[0])
+
+        try:
+            proc = subprocess.Popen(  # ruff: ignore[subprocess-without-shell-equals-true]
+                self.STDBUF_OFF_CMD + whoisCommand,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                env=env,
+            )
+        except FileNotFoundError as e:
+            raise self._whoisNotFound(whoisCommand[0]) from e
+
+        with proc as self.processHandle:
             msg = f"timout: {self.pc.timeout}"
             log.debug(msg)
             self.partialAfterTimeout = False

@@ -84,6 +84,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T78 | S17.5 | the 8 released 2.x sections in docs/Updates.md are identical to README.md; relative links resolve | local | pass |
 | T79 | S18.1-S18.3 | ci_fixes.checkRdapRedacted: placeholders dropped, next registrant field used, withRedacted keeps them, _rdap_ raw | CI | pass; master fails 3 + TypeError |
 | T80 | S18.1 | live rdap google.com / cloudflare.net: registrant '' (withRedacted=True: placeholder); parser regression 0 failed | local | pass |
+| T81 | S19.1 | ci_fixes.checkWhoisNotFound: no whois on PATH, and a missing custom cmd with stdbuf present -> "whois command not found" | CI | pass; master fails 2 |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

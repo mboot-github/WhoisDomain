@@ -118,6 +118,25 @@ def checkRdapRedacted() -> None:
     check("rdap withRedacted=True keeps the placeholder", rr["registrant"], expected="REDACTED FOR PRIVACY")
 
 
+def checkWhoisNotFound() -> None:
+    # a missing whois cli gives a clear WhoisCommandFailedError, not "stdbuf: failed ..." or FileNotFoundError
+    os.environ.pop("TEST_WHOIS_PYTHON", None)
+    oldPath = os.environ.get("PATH", "")
+    with tempfile.TemporaryDirectory() as d:
+        for label, path, cmd in (("default cmd, no whois on PATH", d, "whois"), ("custom cmd missing", oldPath, "/no/such/whois")):
+            os.environ["PATH"] = path
+            try:
+                whoisdomain.query("example.com", whoisOnly=True, cmd=cmd)
+                got = "no exception"
+            except whoisdomain.WhoisCommandFailedError as e:
+                got = str(e).split(";")[0]
+            except Exception as e:
+                got = f"{type(e).__name__}: {e}"
+            finally:
+                os.environ["PATH"] = oldPath
+            check(f"whois not found: {label}", got, expected=f"whois command not found: {cmd!r}")
+
+
 # R11 --------------------------------------------------------------------------------------------------
 def checkLastWhoisPerThread() -> None:
     pc = whoisdomain.ParameterContext()
@@ -171,6 +190,7 @@ def main() -> None:
     checkCache()
     checkRdapMapping()
     checkRdapRedacted()
+    checkWhoisNotFound()
     checkLastWhoisPerThread()
     checkProcFunc()
     if FAILED:

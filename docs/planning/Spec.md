@@ -177,6 +177,13 @@ The whois (cli) path is out of scope unless stated.
 - S18.2 `isIgnoredValue()` in strings/ignoreStrings.py is the one check for whois lines and rdap values.
 - S18.3 IgnoreStrings adds `REDACTED REGISTRANT` and `DATA REDACTED` (seen in rdap: google.com, cloudflare.net).
 
+## S19 Missing whois cli (2026-12-19)
+- S19.1 Before running whois (not Windows) the command (first word of `cmd`) is looked up on PATH; not found ->
+  WhoisCommandFailedError "whois command not found: '<cmd>'; install ... or use rdap only (rdapOnly=True)".
+  A FileNotFoundError from Popen gives the same error. Simplistic mode: the message in `_exception`.
+- S19.2 Cause found: stdbuf works (uutils 0.10 here); through stdbuf a missing whois was only
+  "stdbuf: failed to execute process" with exit 127, raised as that text.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

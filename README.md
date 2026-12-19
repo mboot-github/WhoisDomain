@@ -184,6 +184,9 @@ see the Analizer directory and `make suggest`.
 - release: the GitHub release is created after PyPI has the version; its notes are this section only
 
 ## next release (not yet published)
+- whois cli not installed (or `cmd` not found): a clear `WhoisCommandFailedError` "whois command not found: ..."
+  instead of "stdbuf: failed to execute process" (or a `FileNotFoundError` without stdbuf); in simplistic mode the
+  same text in `_exception`
 - rdap: a redacted contact value (`REDACTED FOR PRIVACY`, `REDACTED REGISTRANT`, `DATA REDACTED`, ...) is no
   longer returned as registrant / admin / abuse contact / registrar unless `withRedacted=True`, like whois;
   `_rdap_` keeps the answer as received. `REDACTED REGISTRANT` and `DATA REDACTED` also count as redacted in whois
