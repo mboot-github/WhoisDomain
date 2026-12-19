@@ -92,6 +92,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T86 | S3.2 | ci_fixes.checkRdapClientThreads: 16 threads at once (fake slow new_client): created once, same client for all, reused, own client per trust mode (truststore passes httpx client); first creation fails -> 1 error, next caller retries, 15 share it | CI | pass; without the lock 6 fail |
 | T87 | S3.5 | ci_package.checkLazyWhodap: fresh `import whoisdomain` has no whodap / httpx2 in sys.modules; _makeClient uses whodap (fake new_client); mypy --strict; offline CI tests; live rdap google.com (truststore) | CI + local | pass; master fails 1 |
 | T88 | S21.1 | ci_package.checkLazyImports: fresh import has no tld in sys.modules, TLD_LIB_PRESENT True; ci_lookup.checkPublicSuffix: www.google.com.tr offline -> public_suffix com.tr (same as master), none without the flag; ci_cli; parser regression 56/0 | CI + local | pass; master fails 1 |
+| T89 | S22.1-S22.3 | tests/ci_rdap_429.py (real whodap + our httpx client over MockTransport, fake clock): Retry-After parsing; cooldown 120 / 60 / capped 3600 s, no request during it, cleared on success; rdapOnly retries 1 s + 2 s, Retry-After 3 s, > 10 s no retry, short cooldown waited; query() whois fallback without a 2nd rdap request; hook in both trust modes | CI | pass; hook removed: 6 fail, cooldown skip removed: 5 fail |
+| T90 | S22.3 | live rdapOnly + truststore: google.com, cloudflare.net registrar | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

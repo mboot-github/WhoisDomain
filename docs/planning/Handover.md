@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-19, lazy-tld branch)
+# Handover (snapshot 2026-12-19, rdap-429 branch)
 
 ## State
-- master = 4420427 (#117 lazy whodap), after #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 46cde2b (#118 lazy tld), after #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -11,14 +11,15 @@
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
 - Released 2.20261218.2 (tag on 3f4f37a): PyPI, GitHub release (notes = README section), Docker Hub :2.20261218.2 =
   :latest (Python 3.15.2), Docker Hub page. The GitHub release job hung once in checkout; "Re-run failed jobs" fixed it.
-- Branch `lazy-tld` (on 4420427): tld imported only for withPublicSuffix (S21.1, T88).
+- Branch `rdap-429` (on 46cde2b): rdap HTTP 429 cooldown per TLD, rdapOnly retries, Retry-After (S22, T89-T90),
+  tests/ci_rdap_429.py + CI step, README notes.
 - Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
 
 ## Where work stopped
-- lazy-tld ready for push + PR.
+- rdap-429 ready for push + PR. Not tested on Python 3.11 locally (host has only 3.14): CI covers 3.11-3.15.
 
 ## Next steps
-1. Merge lazy-tld. Then (by size): rdap 429 backoff, analyzer rerun
+1. Merge rdap-429. Then (by size): analyzer rerun
    (needs proxy TLS workaround), getopt -> argparse, mocked-HTTP tests T9-T13, client class. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Next release: copy its README section to docs/Updates.md (S17.5) and drop the oldest README release section (S17.6).
 3. Rerun the analyzer for stale `_privateRegistry` entries.
@@ -32,6 +33,8 @@
 ## How to run / test
 - Parser regression: `bin/test.sh` (PYTHON=<venv python>); after an intended parser change `bin/test.sh --update`
   and review `git diff testdata/`.
+- rdap tests without network: tests/ci_rdap_429.py pattern (httpx2.MockTransport + patched whodap.DNSClient.new_client,
+  `whois_rdap._sleep` / `_now` patched).
 - `vtmp/` venv is broken (points to removed python3.11): `rm -rf vtmp` and let make recreate it.
 - Local lint = CI lint: `make check`, `make format`, `make mypy` (venv, ruff 0.17.8, mypy 2.5.0, whoisdomain/ only).
   The system ruff is 0.17.2 and reports different rules: use the venv / pinned version.
