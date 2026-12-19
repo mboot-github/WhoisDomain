@@ -1,9 +1,7 @@
 import datetime as dt
 import logging
 import threading
-from typing import Any, cast
-
-import whodap
+from typing import TYPE_CHECKING, Any, cast
 
 from .data_response import DataResponse
 from .exceptions import UnknownDateFormatError
@@ -12,11 +10,15 @@ from .helpers import filterTldToSupportedPattern
 from .strings.countryCodes import ALPHA2, ALPHA3_TO_ALPHA2, NAME_TO_ALPHA2
 from .strings.ignoreStrings import isIgnoredValue
 
+if TYPE_CHECKING:
+    import whodap
+
 logger = logging.getLogger(__name__)
 
 # One DNSClient per trust mode, created on first use and reused:
 # new_client() downloads the IANA rdap bootstrap file, so do that once per process, not per query.
-_CLIENTS: dict[bool, whodap.DNSClient] = {}
+# whodap (and httpx2) are imported on first use: about 50 ms of the package import time.
+_CLIENTS: dict[bool, "whodap.DNSClient"] = {}
 _CLIENTS_LOCK = threading.Lock()
 
 # vcardArray is ["vcard", [items]]; each item is [name, params, type, value]
@@ -41,7 +43,9 @@ def countryToCode(value: Any) -> str:
     return NAME_TO_ALPHA2.get(v.lower(), "")
 
 
-def _makeClient(*, useTruststore: bool) -> whodap.DNSClient:
+def _makeClient(*, useTruststore: bool) -> "whodap.DNSClient":
+    import whodap  # ruff: ignore[import-outside-top-level]
+
     if not useTruststore:
         return cast("whodap.DNSClient", whodap.DNSClient.new_client())
 
@@ -65,7 +69,7 @@ def _makeClient(*, useTruststore: bool) -> whodap.DNSClient:
     return client
 
 
-def _getClient(*, useTruststore: bool) -> whodap.DNSClient:
+def _getClient(*, useTruststore: bool) -> "whodap.DNSClient":
     with _CLIENTS_LOCK:
         client = _CLIENTS.get(useTruststore)
         if client is None:

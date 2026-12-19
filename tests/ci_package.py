@@ -4,6 +4,7 @@
 import importlib.metadata
 import os
 import pathlib
+import subprocess
 import sys
 import tempfile
 
@@ -102,12 +103,32 @@ def checkIanaUpdates() -> None:
     check(".bh name servers", w.name_servers if w else None, expected=["ns02.trs-dns.com", "ns02.trs-dns.net"])
 
 
+def checkLazyWhodap() -> None:
+    # whodap / httpx2 are imported on the first rdap query, not by "import whoisdomain" (fresh process)
+    code = "import sys, whoisdomain; print(sorted(m for m in ('whodap', 'httpx2') if m in sys.modules))"
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False, timeout=60)  # ruff: ignore[subprocess-without-shell-equals-true]
+    check("import whoisdomain does not import whodap / httpx2", out.stdout.strip() or out.stderr.strip(), expected="[]")
+
+    # the rdap client does import it: _makeClient with a fake new_client, no network
+    import whodap  # ruff: ignore[import-outside-top-level]
+
+    from whoisdomain import whois_rdap  # ruff: ignore[import-outside-top-level]
+
+    orig = whodap.DNSClient.new_client
+    whodap.DNSClient.new_client = lambda **_kw: "fake client"  # type: ignore[method-assign]
+    try:
+        check("rdap client made with whodap on first use", whois_rdap._makeClient(useTruststore=False), expected="fake client")
+    finally:
+        whodap.DNSClient.new_client = orig  # type: ignore[method-assign]
+
+
 def main() -> None:
     checkDependencies()
     checkStarImport()
     checkTldDatabase()
     checkCf()
     checkIanaUpdates()
+    checkLazyWhodap()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

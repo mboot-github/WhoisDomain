@@ -50,7 +50,9 @@
 - [x] Repo review R17 (docs) (branch docs-r17, S17, T75-T77)
 - [x] R18 rest: bug_report template for whoisdomain (branch bug-template, S8.18, T82)
 - [x] Thread-safety test of the rdap client cache (branch cache-thread-test, S3.2, T86)
-- [ ] From CLAUDE_TODO (removed): build the TLD regex table lazily on first use (helpers.py MY_TLD_INFO), faster import
+- [x] Lazy whodap / httpx2 import (branch lazy-whodap, S3.5, T87): import 121-147 ms -> 92-98 ms
+- [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
+      ~220 ms import, 4 entry points + lock + merge order to handle. Next candidate: lazy `tld` package import (~30 ms)
 - [ ] From CLAUDE_TODO: module globals (MY_TLD_INFO, CACHE_STUB, LastWhois, main() globals) -> a client class,
       module functions as thin wrappers around a default instance
 - [ ] From CLAUDE_TODO: getopt -> argparse in main.py (`is True` / `is False` done, S20.1)

@@ -25,6 +25,8 @@ The whois (cli) path is out of scope unless stated.
 - S3.3 `ParameterContext.useTruststore` (default False) and CLI `--useTruststore`:
   rdap verifies with the OS trust store (truststore). Default behaviour unchanged.
 - S3.4 `DataResponse` has a readable `__repr__` (status, message, data type only).
+- S3.5 `import whoisdomain` does not import whodap / httpx2; the rdap client imports them on first use
+  (about 30 ms less import time). An import failure there is an rdap failure (S3.1): fallback to whois.
 
 ## S4 rdap registrar
 - S4.1 `registrar` prefers `registrar_name`, then email, then phone.
