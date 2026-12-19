@@ -226,6 +226,16 @@ The whois (cli) path is out of scope unless stated.
   (testdata nic.sx; nic.mw not added: a personal e-mail address in the answer).
 
 
+## S25 cli: argparse instead of getopt (2026-12-19)
+- S25.1 main.py parses options with argparse: same short and long names, long names abbreviable (allow_abbrev, as getopt).
+- S25.2 `-D` / `--Directory` tests every `.txt` file in the directory (was checked, never added: did nothing).
+- S25.3 `-f`, `-d`, `-D` repeatable; duplicates dropped, order kept. `-f` wins over `-a` / `-r` / `-t`.
+- S25.4 Print-and-exit options in a fixed order after parsing: -h, -V, -S, -T; then paths of -f / -D / -C must exist
+  (exit 101); then -C, -R (with -d), -a / -r / -t, -D, -f, -d; nothing to do: help, exit 1.
+- S25.5 Exit 2 with a message on stderr and the help on stdout: unknown option, a word without an option
+  (user decision A: error, no positional domain, decision B), `--rdapOnly` with `--whoisOnly` (mutually exclusive).
+- S25.6 `-h` is the argparse help (decision C), examples in the epilog; docs/whoisdomain-cli.md shows it.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

@@ -136,3 +136,11 @@
   CI green (8 jobs); merged, master CI green on 70066dd. Local dead-tlds + sx-comment-length deleted.
 - Local system ruff 0.17.2 reports 10 other errors; CI pin 0.17.8 passes: use the venv / pinned version.
 - Docs update on branch docs-after-122 (Plan, Handover).
+
+## getopt -> argparse (branch cli-argparse, S25)
+- #123 docs merged, CI green. Plan for argparse in the plan sidebar; user: "Start the plan", open decisions A-C
+  not answered -> recommended options taken (A error exit 2, B no positional, C argparse help).
+- Found: -D never added the directory to `dirs` (did nothing); fixed. Pre-existing, not fixed: -R prints function reprs,
+  -f skips non-.txt files silently.
+- main() split (runPrintAndExit, setGlobals, runFiles) for ruff complex-structure; ruff 0.17.8 + mypy clean.
+- Baseline vs branch outputs compared (T98); ci_cli.checkArgparse fails on master main.py (-D rc 1).

@@ -50,105 +50,65 @@ One json object per domain; dates as strings.
 
 The output of `whoisdomain -h`:
 
-    whoisdomain
-        [ -h | --help ]
-            print this text and exit
-    
-        [ -V | --Version ]
-            print the build version string
-            and exit
-    
-        [ -S | --SupportedTld ]
-            print all known top level domains
-            and exit
-    
-        [ -a | --all ]
-            test all existing tld currently supported
-            and exit
-    
-        [ -r <regex> | --reg <regex> ]
-            like --all, but only the tld matching the regex
-    
-        [ -t | --test ]
-            like --all, but only the tld that have a test domain (_test) and only that domain
-    
-        [ -T | --Testing ]
-            print the test domains (_test) of all tld and exit
-    
-        [ -f <filename> | --file <filename> ]
-            use the named file to test all domains (one domain per line)
-            lines starting with # or empty lines are skipped, anything after the domain is ignored
-            the option can be repeated to specify more then one file
-            exits after processing all the files
-    
-        [ -D <directory> | --Directory <directory> ]
-            use the named directory, and use all files ending in .txt as files containing domains
-            files are processed as in the -f option so comments and empty lines are skipped
-            the option can be repeated to specify more then one directory
-            exits after processing all the dirs
-    
-        [ -d <domain> | --domain <domain> ]
-            only analyze the given domains
-            the option can be repeated to specify more domain's
-    
-        [ -v | --verbose ]
-            set verbose to True,
-            verbose output will be printed on stderr only
-    
-        [ -j | --json ]
-            print each result as json
-    
-        [ -I | --IgnoreReturncode ]
-            parse the whois answer even if the whois cli exits with an error code
-    
-        [ -p | --print ]
-            also print text containing the raw output of the cli whois
-    
-        [ -R | --Ruleset ]
-            dump the ruleset for the requested tld and exit
-            should be combined with -d to specify tld's
-    
-        [ -C <file> | --Cleanup <file> ]
-            read the input file specified and run the same cleanup as in whois.query,
-            then exit
-    
-        [ --rdapOnly | --whoisOnly ]
-            only use rdap (https) or only use the whois cli; default: rdap first, whois as fallback
-    
-        [ --useTruststore ]
-            rdap: verify certificates with the OS trust store (truststore),
-            for TLS-inspecting proxies whose CA fails the strict checks of Python >= 3.13
-    
-        [ --withRedacted ]
-            also show fields the registry marks as redacted
-    
-        [ --withPublicSuffix ]
-            add the field public_suffix (from the library 'tld', e.g. www.dublin.airport.aero -> airport.aero)
-    
-        [ --extractServers ]
-            whois: run the whois cli with --verbose and add the field servers (the whois servers queried)
-    
-        [ --stripHttpStatus ]
-            remove the http(s)://icann.org/epp# part from the status values
-    
-        [ --withNoIgnoreWww ]
-            do not strip a leading www. from the domain
-    
+    usage: whoisdomain [-h] [-V] [-S] [-a] [-r REGEX] [-t] [-T] [-f FILE] [-D DIR] [-d DOMAIN] [-v]
+                       [-j] [-I] [-p] [-R] [-C FILE] [--rdapOnly | --whoisOnly] [--useTruststore]
+                       [--withRedacted] [--withPublicSuffix] [--extractServers] [--stripHttpStatus]
+                       [--withNoIgnoreWww]
+
+    Whois and rdap lookup of domain names.
+
+    options:
+      -h, --help            show this help message and exit
+      -V, --Version         print the build version string and exit
+      -S, --SupportedTld    print all known top level domains and exit
+      -a, --all             test all existing tld currently supported and exit
+      -r, --reg REGEX       like --all, but only the tld matching the regex
+      -t, --test            like --all, but only the tld that have a test domain (_test) and only that
+                            domain
+      -T, --Testing         print the test domains (_test) of all tld and exit
+      -f, --file FILE       test all domains in the file (one domain per line; # comments and empty
+                            lines are skipped, anything after the domain is ignored); repeatable;
+                            exits after processing all the files
+      -D, --Directory DIR   like -f for every file ending in .txt in the directory; repeatable; exits
+                            after processing all the dirs
+      -d, --domain DOMAIN   only analyze the given domain; repeatable
+      -v, --verbose         verbose output, on stderr only
+      -j, --json            print each result as json
+      -I, --IgnoreReturncode
+                            parse the whois answer even if the whois cli exits with an error code
+      -p, --print           also print the raw output of the cli whois
+      -R, --Ruleset         dump the ruleset for the tld given with -d and exit
+      -C, --Cleanup FILE    run the cleanup of whois.query on the file, print it and exit
+      --rdapOnly            only use rdap (https); default: rdap first, whois as fallback
+      --whoisOnly           only use the whois cli
+      --useTruststore       rdap: verify certificates with the OS trust store (truststore), for TLS-
+                            inspecting proxies whose CA fails the strict checks of Python >= 3.13
+      --withRedacted        also show fields the registry marks as redacted
+      --withPublicSuffix    add the field public_suffix (from the library 'tld', e.g.
+                            www.dublin.airport.aero -> airport.aero)
+      --extractServers      whois: run the whois cli with --verbose and add the field servers (the
+                            whois servers queried)
+      --stripHttpStatus     remove the http(s)://icann.org/epp# part from the status values
+      --withNoIgnoreWww     do not strip a leading www. from the domain
+
+    examples:
         # two domains, verbose (on stderr)
-        example: whoisdomain -v -d meta.org -d meta.com
-    
+        whoisdomain -v -d meta.org -d meta.com
+
         # one domain as json, only the expiration date
-        example: whoisdomain -j -d google.com | jq -r .expiration_date
-    
+        whoisdomain -j -d google.com | jq -r .expiration_date
+
         # all supported tld
-        example: whoisdomain -a
-    
+        whoisdomain -a
+
         # the domains in a file, ignore whois cli exit codes
-        example: whoisdomain -I -f domains.txt
-    
+        whoisdomain -I -f domains.txt
+
         # all *.txt files in a directory
-        example: whoisdomain -D lists/
-    
+        whoisdomain -D lists/
+
+Long options can be abbreviated to a unique prefix (`--Vers`).
 
 Exit codes: 0 done (also when a domain lookup failed: failures are listed at the end), 1 no option given,
-2 unknown option, 101 the file or directory of -f / -D / -C does not exist.
+2 unknown option, an argument without an option, or `--rdapOnly` with `--whoisOnly`,
+101 the file or directory of -f / -D / -C does not exist.
