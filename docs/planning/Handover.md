@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-19, repo cleanup branch)
+# Handover (snapshot 2026-12-19, bug-template branch)
 
 ## State
-- master = da3a76f (#111 rdap redacted), after #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = d04552a (#112 whois cli missing), after #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -11,23 +11,20 @@
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
 - Released 2.20261218.2 (tag on 3f4f37a): PyPI, GitHub release (notes = README section), Docker Hub :2.20261218.2 =
   :latest (Python 3.15.2), Docker Hub page. The GitHub release job hung once in checkout; "Re-run failed jobs" fixed it.
-- Branch `stdbuf-fallback`: clear error when the whois cli is missing (S19).
+- Branch `bug-template` (on d04552a): R18 bug_report template (S8.18, T82) + docs.
 - Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
 
 ## Where work stopped
-- stdbuf-fallback ready for push + PR. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
+- bug-template ready for push + PR. Repo review R1-R18 all done.
 
 ## Next steps
-1. Merge stdbuf-fallback. At the next release also copy its section to docs/Updates.md. Then: R18 bug template; README keep 2 recent releases; CLAUDE_TODO follow-ups. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
-2. Optional: export `WhoisExceptionError` from the package.
-3. R14-R15 (CI/pyproject), R9-R11 (low), R16-R18 (cleanup: user decides per file).
-4. Rerun the analyzer for stale `_privateRegistry` entries; .jo format (T64).
-5. Parser regression in CI: regenerate testdata/*/output with `--whoisOnly`, bin/test.sh fail on diff.
-6. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
+1. Merge bug-template. Then: README keep 2 recent releases; CLAUDE_TODO follow-ups. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
+2. Next release: copy its README section to docs/Updates.md (S17.5).
+3. Rerun the analyzer for stale `_privateRegistry` entries; .jo format (T64).
+4. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
 
 ## Open decisions (user)
 - Telling Home Assistant maintainers (they pin 2.20260806.3) about 2.20261218.1.
-- Which loose/legacy files to delete (R16); keep GitHub Pages docs (R17)?
 - `make test` (live, 20+ min) stays out of CI (user, 2026-12-18).
 
 ## How to run / test
@@ -45,6 +42,7 @@
 - Workflows: `actionlint`.
 
 ## Gotchas
+- Local `master` goes stale (no SSH fetch): branch from origin/master after the https fetch, not from `master`.
 - CI runs on pull_request and master pushes only: a pushed branch without PR has no CI run.
 - Release: right after PyPI publish some CDN nodes serve an old index; Dockerfile retries (#93).
   `gh run rerun` by the user did not always take: check `attempt` in `gh run view`.
@@ -55,7 +53,6 @@
 - docs/planning Spec/Tests numbers collide between parallel branches: renumber on rebase.
 - Company proxy CA lacks critical basicConstraints: Python >= 3.13 rejects it (rdap, pip in containers, apk).
 - Tests that query offline must reset the global cache (`doWhoisCommand.CACHE_STUB`), else an earlier answer is used.
-- `WhoisExceptionError` is not exported from `whoisdomain`; import it from `whoisdomain.exceptions`.
 - Invalid domains now raise `WhoisInvalidDomainError` (base WhoisExceptionError) also for HA (simplistic=False).
 
 ## Files to read first

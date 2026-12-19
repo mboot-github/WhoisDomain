@@ -55,3 +55,9 @@
   uutils stdbuf reports that as "failed to execute process", exit 127 (without stdbuf: FileNotFoundError).
 - Fix: look up the whois command before running -> WhoisCommandFailedError "whois command not found ...";
   FileNotFoundError mapped to the same. Test in ci_fixes.py (master fails 2).
+
+## R18 bug template (branch bug-template)
+- User asked to start R18 before #112 was merged ("too early"): branch made from local master, which was stale
+  (3b42137); rebased on origin/master d04552a after #112 merged (fetch over https).
+- bug_report.md: GitHub default boilerplate (browser, smartphone) replaced: domain + command, output, expected,
+  raw whois (`-p --whoisOnly`), versions. First draft named `-R` for raw output: -R is Ruleset, fixed.

@@ -47,7 +47,7 @@
       IgnoreStrings/IgnoreStringsAdd exported; -r in usage. Kept: query() parameter list comment, noneStrings and
       tld_regexpr explanatory comments, public API that vulture flags (Domain fields, RedisCache, ProcFunc, remoteQ2)
 - [x] Repo review R17 (docs) (branch docs-r17, S17, T75-T77)
-- [ ] R18 rest (bug_report template)
+- [x] R18 rest: bug_report template for whoisdomain (branch bug-template, S8.18, T82)
 - [ ] From CLAUDE_TODO (removed): build the TLD regex table lazily on first use (helpers.py MY_TLD_INFO), faster import
 - [ ] From CLAUDE_TODO: module globals (MY_TLD_INFO, CACHE_STUB, LastWhois, main() globals) -> a client class,
       module functions as thin wrappers around a default instance
@@ -126,8 +126,9 @@ Repo hygiene (user decision):
 - [x] R17 docs: Features.md (Python >= 3.9, command `domainwhois`), whoisdomain-cli.md missing options and
       examples on non-existent tests/ok-domains.txt, usage() lacks several options, index.html old query()
       signature, Updates.md stops at v1, Authors.md broken link to Historical.txt, README "v2 will use whodap"
-- [ ] R18 GitHub: ~~dependabot misses analizer/requirements.txt and docker~~ (done with R14, S8.16); bug_report template is boilerplate
+- [x] R18 GitHub: dependabot (done with R14, S8.16); bug_report template (branch bug-template, S8.18)
 - [x] rdap redacted registrant (branch rdap-redacted, S18, T79-T80)
 - [x] "stdbuf: failed to execute process" = whois cli missing (stdbuf fine): clear error (branch stdbuf-fallback, S19, T81)
 - [x] docs/Updates.md full history incl. 2.x (branch updates-history, S17.5, T78)
+- [x] #112 merged (stdbuf-fallback, S19)
 - [ ] Later (user): drop the README release sections except the 2 most recent (docs/Updates.md has them all)
