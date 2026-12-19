@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< registry.qa >>>>>>>>>>>>>>>>>>>>
 name               str               'registry.qa'
 tld                str               'qa'
 registrar          str               ''
-registrant_country str               ''
-creation_date      NoneType          None
-expiration_date    NoneType          None
-last_updated       NoneType          None
-dnssec             bool              False
-status             str               'ok'
-statuses           list              ['ok']
-name_servers       list              ['ns1.registry.qa', 'ns2.registry.qa']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               ''
+registrant_country str               ''
+status             str               'ok'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ok']
 emails             list              []
+name_servers       list              ['ns1.registry.qa', 'ns2.registry.qa']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    NoneType          None
+creation_date      NoneType          None
+_rdap_             dict              {}
+__lookup__         str               'whois'

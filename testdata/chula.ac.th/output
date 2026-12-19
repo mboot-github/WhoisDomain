@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< chula.ac.th >>>>>>>>>>>>>>>>>>>>
 name               str               'chula.ac.th'
 tld                str               'ac.th'
 registrar          str               'THNIC'
-registrant_country str               'TH'
-creation_date      datetime.datetime 1999-01-17 00:00:00
-expiration_date    datetime.datetime 2025-01-16 00:00:00
-last_updated       datetime.datetime 2015-01-15 00:00:00
-dnssec             bool              True
-status             str               'ACTIVE'
-statuses           list              ['ACTIVE']
-name_servers       list              ['explorer.netserv.chula.ac.th', 'ns.netserv.chula.ac.th', 'ns.thnic.net']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               'Chulalongkorn University ( จุฬาลงกรณ์มหาวิทยาลัย )'
+registrant_country str               'TH'
+status             str               'ACTIVE'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ACTIVE']
 emails             list              ['staff@thnic.co.th']
+name_servers       list              ['explorer.netserv.chula.ac.th', 'ns.netserv.chula.ac.th', 'ns.thnic.net']
+dnssec             bool              True
+updated_date       datetime.datetime 2015-01-15 00:00:00
+expiration_date    datetime.datetime 2025-01-16 00:00:00
+creation_date      datetime.datetime 1999-01-17 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

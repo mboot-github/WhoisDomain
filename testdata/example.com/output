@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< example.com >>>>>>>>>>>>>>>>>>>>
 name               str               'example.com'
 tld                str               'com'
 registrar          str               'Internet Assigned Numbers Authority'
-registrant_country str               ''
-creation_date      datetime.datetime 1992-01-01 00:00:00
-expiration_date    NoneType          None
-last_updated       NoneType          None
-dnssec             bool              False
-status             str               ''
-statuses           list              []
-name_servers       list              []
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               ''
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
 emails             list              []
+name_servers       list              []
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    NoneType          None
+creation_date      datetime.datetime 1992-01-01 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

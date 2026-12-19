@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< domena.pl >>>>>>>>>>>>>>>>>>>>
+name               str               'domena.pl'
+tld                str               'pl'
+registrar          str               'Domena.pl sp. z o.o.'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
+emails             list              ['bok@domena.pl']
+name_servers       list              ['ns1.domena.pl', 'ns2.domena.pl', 'ns3.domena.pl']
+dnssec             bool              False
+updated_date       datetime.datetime 2022-03-02 11:00:20
+expiration_date    datetime.datetime 2026-05-02 12:01:14
+creation_date      datetime.datetime 1999-05-20 01:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

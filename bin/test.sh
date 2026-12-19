@@ -1,61 +1,67 @@
 #! /usr/bin/env bash
 
-# here we never actually query with whois but read existing data
-# this way we can verify that the parser still works identical and produces the same output as we had before
+# Offline parser regression test (also run in CI).
+# For every testdata/<domain>/input: parse it with test2.py --whoisOnly (no whois cli, no rdap; the
+# library reads the input file because TEST_WHOIS_PYTHON is set) and compare with testdata/<domain>/output.
 #
-prepPath()
-{
-    local xpath="$1"
-    TestDataDir=$( realpath "$xpath" )
+# usage: bin/test.sh [--update] [<testdata dir>]
+#   --update   write the current result as the expected output; review the result with `git diff testdata/`
+# exit 1 when a domain differs, has no expected output, or fails to run.
+# PYTHON selects the interpreter (default python3), e.g. PYTHON=./vtmp/bin/python bin/test.sh
 
-    # signal whois module that we are testing,
-    # forces the library not tho use the cli whois but to read data from:
-    # $TestDataDir/<domain>/input
-    export TEST_WHOIS_PYTHON="$TestDataDir"
-    echo "## SET:  TEST_WHOIS_PYTHON='$TestDataDir'"
-}
+set -u
 
-get_testdomains()
-{
-    ls "$TestDataDir" |
-    grep -v ".sh" |
-    grep -v "*.txt"
-}
+update=0
+if [ "${1:-}" = "--update" ]; then
+    update=1
+    shift
+fi
 
-testOneDomain()
-{
-    domain="$1"
-    [ ! -d "$TestDataDir/$domain" ] && return
+repo=$(cd "$(dirname "$0")/.." && pwd)
+dir=$(realpath "${1:-$repo/testdata}")
+python=${PYTHON:-python3}
 
-    # echo "$TestDataDir/$domain/output"
-    grep Try "$TestDataDir/$domain/output" >/dev/null && return
-    grep Exception "$TestDataDir/$domain/output" >/dev/null && return
+export TEST_WHOIS_PYTHON="$dir"
 
-    echo "testing: $domain"
-    ./test2.py -d "$domain" >"$TestDataDir/$domain/test.out"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
 
-    local out="$TestDataDir/$domain/diff.out"
-    diff "$TestDataDir/$domain/output" "$TestDataDir/$domain/test.out" >"${out}"
-    [ -s "${out}" ] && {
-        echo "### parse testing: '$domain' shows diff"
-        cat "${out}"
-    }
-}
+n=0
+failed=0
+for d in "$dir"/*/; do
+    d=${d%/}
+    domain=$(basename "$d")
+    [ -f "$d/input" ] || continue
+    n=$((n + 1))
 
-main()
-{
-    prepPath "testdata" # set a default
-    [ -d "$1" ] && { # if a argument and is a dir use that for testing
-        prepPath "$1"
-    }
+    if ! "$python" "$repo/test2.py" --whoisOnly -d "$domain" >"$tmp/out" 2>"$tmp/err"; then
+        echo "### $domain: test2.py failed"
+        cat "$tmp/err"
+        failed=$((failed + 1))
+        continue
+    fi
 
-    get_testdomains |
-    while read line
-    do
-        local z=$(basename $line)
-        testOneDomain $z
-    done
-    exit 0
-}
+    if [ "$update" = 1 ]; then
+        cp "$tmp/out" "$d/output"
+        continue
+    fi
 
-main $*
+    if [ ! -f "$d/output" ]; then
+        echo "### $domain: no expected output (run: bin/test.sh --update)"
+        failed=$((failed + 1))
+        continue
+    fi
+
+    if ! diff -u "$d/output" "$tmp/out" >"$tmp/diff"; then
+        echo "### $domain: parse result differs from $d/output"
+        cat "$tmp/diff"
+        failed=$((failed + 1))
+    fi
+done
+
+if [ "$update" = 1 ]; then
+    echo "updated the expected output of $n domains ($failed failed to run)"
+else
+    echo "$n domains, $failed failed"
+fi
+[ "$failed" = 0 ]

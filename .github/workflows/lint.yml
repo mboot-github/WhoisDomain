@@ -117,6 +117,10 @@ jobs:
       - name: Offline parsing (privacy filter, date offsets, domain validation)
         run: python tests/ci_parse.py
 
+      # every testdata/<domain>/input parsed and compared with testdata/<domain>/output
+      - name: Parser regression (testdata)
+        run: bash bin/test.sh
+
       # one live lookup of a stable domain; only on the newest Python to keep requests low
       - name: Live lookup (google.com)
         if: matrix.python-version == '3.15'

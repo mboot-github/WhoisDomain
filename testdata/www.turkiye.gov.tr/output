@@ -1,6 +1,6 @@
 
 test domain: <<<<<<<<<< www.turkiye.gov.tr >>>>>>>>>>>>>>>>>>>>
-Domain: www.turkiye.gov.tr; Exception: WhoisCommandFailed; Error: 
+Domain: www.turkiye.gov.tr; Exception: WhoisCommandFailed; Error: no test data found for: /home/mboot/share-local/DEV/github.com/mboot-github/WhoisDomain/testdata/turkiye.gov.tr/input
 
 # ========================
-WhoisCommandFailed www.turkiye.gov.tr 
+WhoisCommandFailed www.turkiye.gov.tr no test data found for: /home/mboot/share-local/DEV/github.com/mboot-github/WhoisDomain/testdata/turkiye.gov.tr/input

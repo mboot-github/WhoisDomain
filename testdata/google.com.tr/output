@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< google.com.tr >>>>>>>>>>>>>>>>>>>>
 name               str               'google.com.tr'
 tld                str               'com.tr'
 registrar          str               'ODTÜ GELİŞTİRME VAKFI BİLGİ TEKNOLOJİLERİ SAN. VE TİC. A.Ş.'
-registrant_country str               ''
-creation_date      datetime.datetime 2001-08-23 00:00:00
-expiration_date    datetime.datetime 2024-08-22 00:00:00
-last_updated       NoneType          None
-dnssec             bool              False
-status             str               ''
-statuses           list              []
-name_servers       list              ['ns1.google.com', 'ns2.google.com', 'ns3.google.com', 'ns4.google.com']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               'Google LLC'
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
 emails             list              []
+name_servers       list              ['ns1.google.com', 'ns2.google.com', 'ns3.google.com', 'ns4.google.com']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    datetime.datetime 2024-08-22 00:00:00
+creation_date      datetime.datetime 2001-08-23 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

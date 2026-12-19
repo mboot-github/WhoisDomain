@@ -13,3 +13,10 @@
   -H/--having (getopt accepted it, nothing used it), the TODO string after usage(), commented imports/code, CLAUDE notes.
 - IgnoreStringsAdd was unused inside the package: exported (with IgnoreStrings) like its None/Quota siblings.
 - Checks: ruff, mypy, all offline CI tests, testdata parse identical to master, -r usage, -H rejected.
+
+## Parser regression in CI (same branch)
+- User: put the CI fix in too -> asked which; answer: parser regression.
+- Old outputs: 7 of 53 identical (old field set/order, dates in host time from the R2 bug); 3 domains had no output.
+- Output is deterministic (repeat, TZ=America/New_York). bin/test.sh rewritten (offline, temp dir, exit code, --update),
+  all 56 outputs regenerated, generators use --whoisOnly, CI step added. Broken regex test: 12 domains fail, exit 1.
+- Baseline keeps known parser bugs (amnic.net statuses / name servers): noted in Plan.md.

@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< registry.om >>>>>>>>>>>>>>>>>>>>
 name               str               'registry.om'
 tld                str               'om'
 registrar          str               ''
-registrant_country str               ''
-creation_date      NoneType          None
-expiration_date    NoneType          None
-last_updated       NoneType          None
-dnssec             bool              False
-status             str               'serverUpdateProhibited (Registry Domain Name)'
-statuses           list              ['serverDeleteProhibited (Registry Domain Name)', 'serverRenewProhibited (Registry Domain Name)', 'serverTransferProhibited (Registry Domain Name)', 'serverUpdateProhibited (Registry Domain Name)']
-name_servers       list              ['ns1.registry.om', 'ns2.registry.om']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               ''
+registrant_country str               ''
+status             str               'serverUpdateProhibited (Registry Domain Name)'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['serverDeleteProhibited (Registry Domain Name)', 'serverRenewProhibited (Registry Domain Name)', 'serverTransferProhibited (Registry Domain Name)', 'serverUpdateProhibited (Registry Domain Name)']
 emails             list              ['registry@tra.gov.om']
+name_servers       list              ['ns1.registry.om', 'ns2.registry.om']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    NoneType          None
+creation_date      NoneType          None
+_rdap_             dict              {}
+__lookup__         str               'whois'

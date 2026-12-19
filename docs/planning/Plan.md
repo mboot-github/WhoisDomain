@@ -76,7 +76,9 @@
 - [x] `-I` / `--IgnoreReturncode` handled (S9.3, branch `ignore-returncode`)
 
 ## Open questions / follow-ups
-- [ ] CI parser regression: regenerate testdata/*/output with `--whoisOnly`, make bin/test.sh fail on diff, add to CI
+- [x] CI parser regression (branch repo-cleanup, S15, T70-T72): outputs regenerated, bin/test.sh offline + exit code, CI step
+- [ ] Parser bug seen in the baseline: amnic.net (GANDI format) gives "Domain Status:" as a status and "dnssec:", "name"
+      as name servers
 - [ ] `make build` runs stale bin/test.sh and live testLocalWhl.sh (decide after parser regression fix)
 - [ ] bin/build.sh does `git add .` + commit + tag + push: commits any loose file in the repo root
 - [ ] analyzer: not in CI (ruff/mypy on analizer/ only run locally)

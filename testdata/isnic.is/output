@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< isnic.is >>>>>>>>>>>>>>>>>>>>
 name               str               'isnic.is'
 tld                str               'is'
 registrar          str               ''
-registrant_country str               ''
-creation_date      datetime.datetime 2000-09-05 00:00:00
-expiration_date    datetime.datetime 2024-09-05 00:00:00
-last_updated       NoneType          None
-dnssec             bool              False
-status             str               ''
-statuses           list              []
-name_servers       list              ['ht-secondary01.isnic.is', 'tg-secondary01.isnic.is']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               'Internet a Islandi hf.'
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
 emails             list              ['hostmaster@isnic.is', 'innheimta@isnic.is', 'isnic@isnic.is']
+name_servers       list              ['ht-secondary01.isnic.is', 'tg-secondary01.isnic.is']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    datetime.datetime 2024-09-05 00:00:00
+creation_date      datetime.datetime 2000-09-05 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

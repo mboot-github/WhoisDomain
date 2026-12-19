@@ -1,14 +1,21 @@
 
 test domain: <<<<<<<<<< google.台湾 >>>>>>>>>>>>>>>>>>>>
 name               str               'google.台灣'
-tld                str               '台湾'
+tld                str               'xn--kprw13d'
 registrar          str               'Markmonitor, Inc.'
-registrant_country str               ''
-creation_date      datetime.datetime 2020-01-14 23:59:05
-expiration_date    datetime.datetime 2024-01-14 23:59:05
-last_updated       NoneType          None
-dnssec             bool              False
-status             str               'clientUpdateProhibited,clientTransferProhibited,clientDeleteProhibited'
-statuses           list              ['clientUpdateProhibited,clientTransferProhibited,clientDeleteProhibited']
-name_servers       list              ['ns1.googledomains.com', 'ns2.googledomains.com', 'ns3.googledomains.com', 'ns4.googledomains.com']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               'Google LLC'
+registrant_country str               ''
+status             str               'clientUpdateProhibited,clientTransferProhibited,clientDeleteProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['clientUpdateProhibited,clientTransferProhibited,clientDeleteProhibited']
+emails             list              []
+name_servers       list              ['ns1.googledomains.com', 'ns2.googledomains.com', 'ns3.googledomains.com', 'ns4.googledomains.com']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    datetime.datetime 2024-01-14 22:59:05
+creation_date      datetime.datetime 2020-01-14 22:59:05
+_rdap_             dict              {}
+__lookup__         str               'whois'
