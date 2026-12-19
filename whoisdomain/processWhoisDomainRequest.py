@@ -13,15 +13,6 @@ from .whoisParser import WhoisParser
 log = logging.getLogger(__name__)
 
 
-TLD_LIB_PRESENT: bool = False
-try:
-    import tld as lib_tld
-
-    TLD_LIB_PRESENT = True
-except ImportError as ee:
-    _ = ee  # ignore any error
-
-
 class ProcessWhoisDomainRequest:
     def __init__(
         self,
@@ -46,6 +37,9 @@ class ProcessWhoisDomainRequest:
 
         # test with: www.dublin.airport.aero see make withPublicSuffix
         if self.dc.hasLibTld and self.pc.withPublicSuffix:
+            # imported only when asked for: the tld package takes about 30 ms to import
+            import tld as lib_tld  # ruff: ignore[import-outside-top-level]
+
             res = lib_tld.get_tld(
                 self.dc.domain,
                 fail_silently=True,

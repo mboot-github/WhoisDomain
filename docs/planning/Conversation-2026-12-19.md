@@ -94,3 +94,11 @@
   (works before and after), so no stacked PR; both PRs based on master.
 - Test ci_package.checkLazyWhodap (subprocess, fresh import). Fails on master code. Live rdap google.com ok (truststore).
 - #116 merged (with c540236). #117 conflicted in planning docs: rebased on master, both entries kept.
+
+## Lazy tld import (branch lazy-tld)
+- #117 merged (CI green on 3.11-3.15; PR showed BLOCKED until approval). User: do the lazy tld import.
+- tld used only for withPublicSuffix (get_tld). TLD_LIB_PRESENT via importlib.util.find_spec; import inside the
+  withPublicSuffix branch; unused module-level TLD_LIB_PRESENT in processWhoisDomainRequest removed.
+- Measured honestly: `import tld` after whoisdomain = 8-13 ms (median ~10), 31 modules; whole-import timing too noisy
+  on this host. Earlier "~30 ms" estimate was the -X importtime cumulative incl. shared stdlib (urllib, http.client).
+- Tests: fresh import without tld; www.google.com.tr offline with withPublicSuffix -> com.tr (same as master).

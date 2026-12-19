@@ -185,11 +185,22 @@ def checkPartial() -> None:
         check("without parse_partial_response: timeout error", got, expected="WhoisCommandTimeoutError")
 
 
+# S21.1: tld is imported only for withPublicSuffix ------------------------------------------------------
+def checkPublicSuffix() -> None:
+    freshCache()
+    w = queryOffline(TESTDATA, "www.google.com.tr", withPublicSuffix=True)
+    check("withPublicSuffix: public_suffix from tld", (w.name, w.public_suffix) if w else None, expected=("google.com.tr", "com.tr"))
+    freshCache()
+    w = queryOffline(TESTDATA, "www.google.com.tr")
+    check("without withPublicSuffix: no public_suffix", getattr(w, "public_suffix", None), expected=None)
+
+
 def main() -> None:
     checkDates()
     checkCache()
     checkReusedPc()
     checkPartial()
+    checkPublicSuffix()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

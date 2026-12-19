@@ -103,11 +103,14 @@ def checkIanaUpdates() -> None:
     check(".bh name servers", w.name_servers if w else None, expected=["ns02.trs-dns.com", "ns02.trs-dns.net"])
 
 
-def checkLazyWhodap() -> None:
-    # whodap / httpx2 are imported on the first rdap query, not by "import whoisdomain" (fresh process)
-    code = "import sys, whoisdomain; print(sorted(m for m in ('whodap', 'httpx2') if m in sys.modules))"
+def checkLazyImports() -> None:
+    # whodap / httpx2 are imported on the first rdap query, tld only for withPublicSuffix,
+    # not by "import whoisdomain" (fresh process)
+    code = "import sys, whoisdomain; print(sorted(m for m in ('whodap', 'httpx2', 'tld') if m in sys.modules))"
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False, timeout=60)  # ruff: ignore[subprocess-without-shell-equals-true]
-    check("import whoisdomain does not import whodap / httpx2", out.stdout.strip() or out.stderr.strip(), expected="[]")
+    check("import whoisdomain does not import whodap / httpx2 / tld", out.stdout.strip() or out.stderr.strip(), expected="[]")
+
+    check("TLD_LIB_PRESENT without importing tld", whoisdomain.TLD_LIB_PRESENT, expected=True)
 
     # the rdap client does import it: _makeClient with a fake new_client, no network
     import whodap  # ruff: ignore[import-outside-top-level]
@@ -128,7 +131,7 @@ def main() -> None:
     checkTldDatabase()
     checkCf()
     checkIanaUpdates()
-    checkLazyWhodap()
+    checkLazyImports()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

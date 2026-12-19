@@ -91,6 +91,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T85 | S10.9 | fresh venv (Python 3.14, CI install line): ruff check, format --check, mypy --strict on analizer/ clean; actionlint | local + CI | pass local |
 | T86 | S3.2 | ci_fixes.checkRdapClientThreads: 16 threads at once (fake slow new_client): created once, same client for all, reused, own client per trust mode (truststore passes httpx client); first creation fails -> 1 error, next caller retries, 15 share it | CI | pass; without the lock 6 fail |
 | T87 | S3.5 | ci_package.checkLazyWhodap: fresh `import whoisdomain` has no whodap / httpx2 in sys.modules; _makeClient uses whodap (fake new_client); mypy --strict; offline CI tests; live rdap google.com (truststore) | CI + local | pass; master fails 1 |
+| T88 | S21.1 | ci_package.checkLazyImports: fresh import has no tld in sys.modules, TLD_LIB_PRESENT True; ci_lookup.checkPublicSuffix: www.google.com.tr offline -> public_suffix com.tr (same as master), none without the flag; ci_cli; parser regression 56/0 | CI + local | pass; master fails 1 |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
