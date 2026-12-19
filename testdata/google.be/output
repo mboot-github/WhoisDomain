@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< google.be >>>>>>>>>>>>>>>>>>>>
+name               str               'google.be'
+tld                str               'be'
+registrar          str               'Markmonitor Inc.'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               ''
+status             str               'NOT AVAILABLE'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['NOT AVAILABLE']
+emails             list              []
+name_servers       list              ['ns1.google.com', 'ns2.google.com', 'ns3.google.com', 'ns4.google.com']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    NoneType          None
+creation_date      datetime.datetime 2000-12-12 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

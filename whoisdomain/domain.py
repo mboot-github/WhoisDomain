@@ -40,7 +40,6 @@ class Domain:
 
         self.dnssec: bool = False
 
-        # self.last_updated: datetime.datetime | None = None
         self.updated_date: dt.datetime | None = None
         self.expiration_date: dt.datetime | None = None
         self.creation_date: dt.datetime | None = None
@@ -191,7 +190,6 @@ class Domain:
         self.creation_date = self._toDate(pc, dc.data["creation_date"][0], what="creation_date")
         self.expiration_date = self._toDate(pc, dc.data["expiration_date"][0], what="expiration_date")
         self.updated_date = self._toDate(pc, dc.data["updated_date"][0], what="updated_date")
-        # self.last_updated = self.updated_date  # keep old name for one release
 
         self.dnssec = bool(dc.data["DNSSEC"])
         self._doStatus(pc, dc)

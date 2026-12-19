@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< google.com >>>>>>>>>>>>>>>>>>>>
 name               str               'google.com'
 tld                str               'com'
 registrar          str               'MarkMonitor, Inc.'
-registrant_country str               'US'
-creation_date      datetime.datetime 1997-09-15 09:00:00
-expiration_date    datetime.datetime 2028-09-13 09:00:00
-last_updated       datetime.datetime 2019-09-09 17:39:04
-dnssec             bool              False
-status             str               'clientUpdateProhibited (https://www.icann.org/epp#clientUpdateProhibited)'
-statuses           list              ['clientDeleteProhibited (https://www.icann.org/epp#clientDeleteProhibited)', 'clientTransferProhibited (https://www.icann.org/epp#clientTransferProhibited)', 'clientUpdateProhibited (https://www.icann.org/epp#clientUpdateProhibited)', 'serverDeleteProhibited (https://www.icann.org/epp#serverDeleteProhibited)', 'serverTransferProhibited (https://www.icann.org/epp#serverTransferProhibited)', 'serverUpdateProhibited (https://www.icann.org/epp#serverUpdateProhibited)']
-name_servers       list              ['ns1.google.com', 'ns2.google.com', 'ns3.google.com', 'ns4.google.com']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               'Google LLC'
+registrant_country str               'US'
+status             str               'clientUpdateProhibited (https://www.icann.org/epp#clientUpdateProhibited)'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['clientDeleteProhibited (https://www.icann.org/epp#clientDeleteProhibited)', 'clientTransferProhibited (https://www.icann.org/epp#clientTransferProhibited)', 'clientUpdateProhibited (https://www.icann.org/epp#clientUpdateProhibited)', 'serverDeleteProhibited (https://www.icann.org/epp#serverDeleteProhibited)', 'serverTransferProhibited (https://www.icann.org/epp#serverTransferProhibited)', 'serverUpdateProhibited (https://www.icann.org/epp#serverUpdateProhibited)']
 emails             list              ['abusecomplaints@markmonitor.com', 'whoisrequest@markmonitor.com']
+name_servers       list              ['ns1.google.com', 'ns2.google.com', 'ns3.google.com', 'ns4.google.com']
+dnssec             bool              False
+updated_date       datetime.datetime 2019-09-09 15:39:04
+expiration_date    datetime.datetime 2028-09-13 07:00:00
+creation_date      datetime.datetime 1997-09-15 07:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< example.org >>>>>>>>>>>>>>>>>>>>
 name               str               'example.org'
 tld                str               'org'
 registrar          str               'ICANN'
-registrant_country str               'US'
-creation_date      datetime.datetime 1995-08-31 04:00:00
-expiration_date    datetime.datetime 2024-08-30 04:00:00
-last_updated       NoneType          None
-dnssec             bool              True
-status             str               'serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited'
-statuses           list              ['autoRenewPeriod https://icann.org/epp#autoRenewPeriod', 'serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited', 'serverRenewProhibited https://icann.org/epp#serverRenewProhibited', 'serverTransferProhibited https://icann.org/epp#serverTransferProhibited', 'serverUpdateProhibited https://icann.org/epp#serverUpdateProhibited']
-name_servers       list              ['a.iana-servers.net', 'b.iana-servers.net']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               'ICANN'
+registrant_country str               'US'
+status             str               'serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['autoRenewPeriod https://icann.org/epp#autoRenewPeriod', 'serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited', 'serverRenewProhibited https://icann.org/epp#serverRenewProhibited', 'serverTransferProhibited https://icann.org/epp#serverTransferProhibited', 'serverUpdateProhibited https://icann.org/epp#serverUpdateProhibited']
 emails             list              []
+name_servers       list              ['a.iana-servers.net', 'b.iana-servers.net']
+dnssec             bool              True
+updated_date       NoneType          None
+expiration_date    datetime.datetime 2024-08-30 04:00:00
+creation_date      datetime.datetime 1995-08-31 04:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

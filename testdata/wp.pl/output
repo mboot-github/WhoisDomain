@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< wp.pl >>>>>>>>>>>>>>>>>>>>
+name               str               'wp.pl'
+tld                str               'pl'
+registrar          str               'AZ.pl Sp. z o.o.'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
+emails             list              ['domena@az.pl']
+name_servers       list              ['ns1.wp.pl', 'ns2.wp.pl']
+dnssec             bool              False
+updated_date       datetime.datetime 2026-02-18 14:22:40
+expiration_date    datetime.datetime 2029-02-10 10:51:12
+creation_date      datetime.datetime 1998-04-28 13:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

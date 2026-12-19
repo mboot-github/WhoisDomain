@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< icu.ac.jp >>>>>>>>>>>>>>>>>>>>
 name               str               'icu.ac.jp'
 tld                str               'ac.jp'
 registrar          str               'JPRS'
-registrant_country str               ''
-creation_date      NoneType          None
-expiration_date    NoneType          None
-last_updated       datetime.datetime 2023-03-31 18:01:38
-dnssec             bool              False
-status             str               'Connected (2024/03/31)'
-statuses           list              ['Connected (2024/03/31)']
-name_servers       list              ['ns-290.awsdns-36.com', 'ns-730.awsdns-27.net']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               ''
+registrant_country str               ''
+status             str               'Connected (2024/03/31)'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['Connected (2024/03/31)']
 emails             list              []
+name_servers       list              ['ns-290.awsdns-36.com', 'ns-730.awsdns-27.net']
+dnssec             bool              False
+updated_date       datetime.datetime 2023-03-31 16:01:38
+expiration_date    NoneType          None
+creation_date      NoneType          None
+_rdap_             dict              {}
+__lookup__         str               'whois'

@@ -6,3 +6,20 @@
   testProc.py, Future.txt, bin/jj.sh, bin/test.py, bin/test_adjust.py, tests/Makefile + legacy tests/ scripts, whoisdomain-memory-soak/.
 - Kept test3.py: main() is simplistic unless argv[0] is test2.py, so test3 tests the cli mode (proposal was wrong there).
 - Makefile.tests: test1 target removed.
+
+## Dead code (same branch, before the PR)
+- User: inspect, remove dead code before the PR. vulture (60%) + eradicate on whoisdomain/.
+- Removed: tldDb/groupers.py (never imported), WhoisRdap.fld, main.showAllCurrentTld, DataContext.originalDomain,
+  -H/--having (getopt accepted it, nothing used it), the TODO string after usage(), commented imports/code, CLAUDE notes.
+- IgnoreStringsAdd was unused inside the package: exported (with IgnoreStrings) like its None/Quota siblings.
+- Checks: ruff, mypy, all offline CI tests, testdata parse identical to master, -r usage, -H rejected.
+
+## Parser regression in CI (same branch)
+- User: put the CI fix in too -> asked which; answer: parser regression.
+- Old outputs: 7 of 53 identical (old field set/order, dates in host time from the R2 bug); 3 domains had no output.
+- Output is deterministic (repeat, TZ=America/New_York). bin/test.sh rewritten (offline, temp dir, exit code, --update),
+  all 56 outputs regenerated, generators use --whoisOnly, CI step added. Broken regex test: 12 domains fail, exit 1.
+- Baseline keeps known parser bugs (amnic.net statuses / name servers): noted in Plan.md.
+- PR #107 CI: parser regression failed on www.turkiye.gov.tr only: the expected output had my absolute testdata path
+  (www stripped -> no testdata for turkiye.gov.tr -> error message with path). bin/test.sh now replaces the path by
+  <testdata>; checked from another checkout folder.

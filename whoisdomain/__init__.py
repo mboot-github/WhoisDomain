@@ -51,6 +51,7 @@ from .lastWhois import (
 )
 from .processWhoisDomainRequest import ProcessWhoisDomainRequest
 from .procFunc import ProcFunc
+from .strings.ignoreStrings import IgnoreStrings, IgnoreStringsAdd
 from .strings.noneStrings import NoneStrings, NoneStringsAdd
 from .strings.quotaStrings import QuotaStrings, QuotaStringsAdd
 from .tldDb.tld_regexpr import ZZ
@@ -95,6 +96,8 @@ __all__ = [
     "DBMCache",
     "DummyCache",
     "FailedParsingWhoisOutputError",
+    "IgnoreStrings",
+    "IgnoreStringsAdd",
     "NoneStrings",
     "NoneStringsAdd",
     "ParameterContext",
@@ -327,6 +330,3 @@ def query(
 
 # Add get function to support return result in dictionary form
 get = _result2dict(query)
-
-# CLAUDE: memoryleak:
-# If you're chasing a real leak, profile it with tracemalloc;

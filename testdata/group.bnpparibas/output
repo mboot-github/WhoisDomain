@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< group.bnpparibas >>>>>>>>>>>>>>>>>>>>
 name               str               'group.bnpparibas'
 tld                str               'bnpparibas'
 registrar          str               'Nameshield SAS'
-registrant_country str               'FR'
-creation_date      datetime.datetime 2016-03-18 08:11:04
-expiration_date    datetime.datetime 2024-03-18 08:11:04
-last_updated       datetime.datetime 2023-08-09 08:25:15
-dnssec             bool              False
-status             str               'clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited'
-statuses           list              ['clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited', 'clientTransferProhibited https://icann.org/epp#clientTransferProhibited', 'clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited']
-name_servers       list              ['ns1.bnpparibas.com', 'ns2.bnpparibas.com', 'ns3.domivesta.net', 'ns4.domivesta.com']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               'BNP PARIBAS'
+registrant_country str               'FR'
+status             str               'clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited', 'clientTransferProhibited https://icann.org/epp#clientTransferProhibited', 'clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited']
 emails             list              ['registrar@nameshield.net']
+name_servers       list              ['ns1.bnpparibas.com', 'ns2.bnpparibas.com', 'ns3.domivesta.net', 'ns4.domivesta.com']
+dnssec             bool              False
+updated_date       datetime.datetime 2023-08-09 08:25:15
+expiration_date    datetime.datetime 2024-03-18 08:11:04
+creation_date      datetime.datetime 2016-03-18 08:11:04
+_rdap_             dict              {}
+__lookup__         str               'whois'

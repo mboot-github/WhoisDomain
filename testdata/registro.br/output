@@ -3,14 +3,20 @@ test domain: <<<<<<<<<< registro.br >>>>>>>>>>>>>>>>>>>>
 name               str               'registro.br'
 tld                str               'br'
 registrar          str               'Nic.br'
-registrant_country str               ''
-creation_date      datetime.datetime 1999-02-21 00:00:00
-expiration_date    NoneType          None
-last_updated       datetime.datetime 2018-04-02 00:00:00
-dnssec             bool              False
-status             str               '20230909 DSOK'
-statuses           list              ['20230909 DSOK', 'published']
-name_servers       list              ['a.dns.br', 'b.dns.br', 'c.dns.br', 'd.dns.br', 'e.dns.br']
-owner              str               'Núcleo de Inf. e Coord. do Ponto BR - NIC.BR'
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               ''
+registrant_country str               ''
+status             str               '20230909 DSOK'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['20230909 DSOK', 'published']
 emails             list              ['cert@cert.br', 'mail-abuse@cert.br']
+name_servers       list              ['a.dns.br', 'b.dns.br', 'c.dns.br', 'd.dns.br', 'e.dns.br']
+dnssec             bool              False
+updated_date       datetime.datetime 2018-04-02 00:00:00
+expiration_date    NoneType          None
+creation_date      datetime.datetime 1999-02-21 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'
+owner              str               'Núcleo de Inf. e Coord. do Ponto BR - NIC.BR'

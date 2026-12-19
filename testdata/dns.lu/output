@@ -3,13 +3,19 @@ test domain: <<<<<<<<<< dns.lu >>>>>>>>>>>>>>>>>>>>
 name               str               'dns.lu'
 tld                str               'lu'
 registrar          str               'Fondation Restena'
-registrant_country str               'LU'
-creation_date      NoneType          None
-expiration_date    NoneType          None
-last_updated       NoneType          None
-dnssec             bool              False
-status             str               'ACTIVE'
-statuses           list              ['ACTIVE']
-name_servers       list              ['g.dns.lu', 'i.dns.lu', 'k.dns.lu', 'ns1.dns.lu', 'p.dns.lu']
+registrar_iana_id  str               ''
+registrar_country  str               ''
 registrant         str               ''
+registrant_country str               'LU'
+status             str               'ACTIVE'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ACTIVE']
 emails             list              ['info@my.lu']
+name_servers       list              ['g.dns.lu', 'i.dns.lu', 'k.dns.lu', 'ns1.dns.lu', 'p.dns.lu']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    NoneType          None
+creation_date      NoneType          None
+_rdap_             dict              {}
+__lookup__         str               'whois'

@@ -73,9 +73,10 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T67 | S14.1-S14.5 | tests/ci_fixes.py: export, cache prune/atomic/default key, rdap mapping, last whois per thread, ProcFunc restart + caller pc + error | CI | pass; master fails every section (except the restart: Linux gives ECONNRESET there) |
 | T68 | S14 | offline whois parse of all testdata domains, master vs branch | local diff | identical |
 | T69 | S14.3 | live rdap google.com / google.nl: name, tld, naive dates, ns lower case; registrant = master (all fields redacted) | local, useTruststore | pass |
+| T70 | S15.1 | bin/test.sh: stale outputs -> 49 of 56 fail, exit 1; after --update 0 failed, exit 0; broken registrar regex -> 12 fail, exit 1 | local | pass |
+| T71 | S15.1-S15.2 | outputs identical on repeat and under TZ=America/New_York; fresh venv `pip install .` 0 failed; ~17 s | local | pass |
+| T72 | S15.2 | CI step "Parser regression (testdata)" green on 3.11-3.15 | CI on the PR | first run: www.turkiye.gov.tr failed (absolute path in output) -> path replaced by <testdata>; rerun open |
 
 ## Not covered yet
-- `bin/test.sh` (offline parser regression over testdata/): expected `output` files are stale (old field
-  set and order, 45 of 48 differ) and it does rdap lookups (no `--whoisOnly`), always exits 0. Not CI-ready.
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
 - No test for thread-safety of the client cache (S3.2).

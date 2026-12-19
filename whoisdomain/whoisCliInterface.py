@@ -123,8 +123,6 @@ class WhoisCliInterface:
         if self.domain.endswith(".jp"):
             env = {**os.environ, "LANG": "en"}
 
-        # CLAUDE: env={"LANG": "en"} replaces the child's environment wholesale rather than augmenting it.
-        # fixed: mboot
         with subprocess.Popen(  # ruff: ignore[subprocess-without-shell-equals-true]
             self.STDBUF_OFF_CMD + self._makeWhoisCommandToRun(),
             stdout=subprocess.PIPE,
