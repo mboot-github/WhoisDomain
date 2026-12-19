@@ -184,6 +184,9 @@ see the Analizer directory and `make suggest`.
 - release: the GitHub release is created after PyPI has the version; its notes are this section only
 
 ## next release (not yet published)
+- rdap: a redacted contact value (`REDACTED FOR PRIVACY`, `REDACTED REGISTRANT`, `DATA REDACTED`, ...) is no
+  longer returned as registrant / admin / abuse contact / registrar unless `withRedacted=True`, like whois;
+  `_rdap_` keeps the answer as received. `REDACTED REGISTRANT` and `DATA REDACTED` also count as redacted in whois
 - `IgnoreStrings` / `IgnoreStringsAdd` exported, like `NoneStringsAdd` and `QuotaStringsAdd`
 - cli: `-H` / `--having` removed (accepted but never had an effect); `-r` / `--reg` now in the usage text
 - dead code removed (unused module tldDb/groupers.py, `WhoisRdap.fld()`, commented-out code); no change in results

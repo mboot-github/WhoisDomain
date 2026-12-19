@@ -11,19 +11,11 @@ from .exceptions import (
     WhoisQuotaExceededError,
 )
 from .helpers import get_TLD_RE
-from .strings.ignoreStrings import IgnoreStrings
+from .strings.ignoreStrings import isIgnoredValue
 from .strings.noneStrings import NoneStrings
 from .strings.quotaStrings import QuotaStrings
 
 log = logging.getLogger(__name__)
-
-
-def _ignorePattern(item: str) -> str:
-    # a word at the start or end of the item must be a whole word: "hidden" does not match "hidden-valley.com"
-    # or "ns.hidden.net" (dots and dashes count as part of a name)
-    start = r"(?<![\w.-])" if re.match(r"\w", item) else ""
-    end = r"(?![\w.-])" if re.search(r"\w$", item) else ""
-    return start + re.escape(item) + end
 
 
 def _hasIgnoreString(line: str) -> bool:
@@ -38,7 +30,7 @@ def _hasIgnoreString(line: str) -> bool:
 
     """
     value = line.split(":", 1)[1] if ":" in line else line
-    return any(re.search(_ignorePattern(item), value) for item in IgnoreStrings())
+    return isIgnoredValue(value)
 
 
 NN2 = 2
