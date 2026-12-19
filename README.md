@@ -185,3 +185,7 @@ see the Analizer directory and `make suggest`.
 - `IgnoreStrings` / `IgnoreStringsAdd` exported, like `NoneStringsAdd` and `QuotaStringsAdd`
 - cli: `-H` / `--having` removed (accepted but never had an effect); `-r` / `--reg` now in the usage text
 - dead code removed (unused module tldDb/groupers.py, `WhoisRdap.fld()`, commented-out code); no change in results
+- whois parser: an empty field (e.g. `Name Server: ` or `Domain Status: ` as GANDI sends them) no longer takes the next
+  line as its value (`.net` via GANDI gave `dnssec:` / `name` as name servers and `Domain Status:` as a status);
+  a value on an indented next line (`.nl` registrar) still works
+- parser regression test in CI over all testdata domains

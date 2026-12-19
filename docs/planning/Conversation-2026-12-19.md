@@ -23,3 +23,10 @@
 - PR #107 CI: parser regression failed on www.turkiye.gov.tr only: the expected output had my absolute testdata path
   (www stripped -> no testdata for turkiye.gov.tr -> error message with path). bin/test.sh now replaces the path by
   <testdata>; checked from another checkout folder.
+
+## amnic.net parser bug (branch amnic-parser)
+- #107 merged (CI green, T72). Cause: cleanup strips trailing spaces, so "Name Server: " becomes "Name Server:\n";
+  com patterns `Name Server:\s*(.+)` / `Status:\s?(.+)` then took the next line (up to "DNSSEC: signedDelegation").
+- First fix ([ \t]* only) broke .nl registrar (value on the indented next line): regression test caught it.
+- Final: `_VALUE` = same line or indented next line, for domain_name / registrar / registrant_country / name_servers /
+  status in ZZ["com"]. Only amnic.net output changes. Test in ci_parse.py (master fails 2).
