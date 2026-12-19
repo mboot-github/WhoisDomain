@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only tlds (S24) (no network)."""
+"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only and dead-whois tlds (S24) (no network)."""
 
 import json
 import os
@@ -137,9 +137,21 @@ def checkRdapOnly() -> None:
     check("gi / sc / win servers as in IANA", servers, expected={"gi": "whois.identitydigital.services", "sc": "whois.nic.sc", "win": "whois.nic.win"})
 
 
+# S24.3 ------------------------------------------------------------------------------------------------
+def checkDeadWhois() -> None:
+    # whois server dead also at IANA (NXDOMAIN on public resolvers too, refused, or "no whois server")
+    dead = ("aco", "gdn", "gea", "gop", "iq", "xn--mgbtx2b", "عراق", "fj", "gq")
+    check("dead whois tlds are private registries", [t for t in dead if whoisdomain.ZZ[t] != {"_privateRegistry": True}], expected=[])
+    check("whoisOnly on a dead whois tld: WhoisPrivateRegistryError", errorName("cmc.iq", whoisOnly=True), expected="WhoisPrivateRegistryError")
+    # NXDOMAIN on the local resolver only: kept (whois.nic.mw, whois.sx answer)
+    kept = {t: whoisdomain.ZZ[t].get("_server") for t in ("mw", "sx")}
+    check("mw / sx keep their whois server", kept, expected={"mw": "whois.nic.mw", "sx": "whois.sx"})
+
+
 def main() -> None:
     checkReserved()
     checkRdapOnly()
+    checkDeadWhois()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

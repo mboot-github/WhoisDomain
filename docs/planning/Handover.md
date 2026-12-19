@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-19, analyzer-rerun branch)
+# Handover (snapshot 2026-12-19, dead-tlds branch)
 
 ## State
-- master = 752efe0 (#119 rdap 429), after #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 6084259 (#120 analyzer rerun), after #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -11,15 +11,14 @@
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
 - Released 2.20261218.2 (tag on 3f4f37a): PyPI, GitHub release (notes = README section), Docker Hub :2.20261218.2 =
   :latest (Python 3.15.2), Docker Hub page. The GitHub release job hung once in checkout; "Re-run failed jobs" fixed it.
-- Branch `analyzer-rerun` (on 752efe0): analyzer TLS fix + new reports (S10.10-11), special-use names ->
-  WhoisReservedDomainError (S23), 81 rdap-only tlds private + gi/sc/win servers (S24), tests/ci_tlddb.py, README notes.
+- Branch `dead-tlds` (on 6084259): 8 dead-whois tlds private (S24.3), analyzer public resolvers (S10.12), testdata nic.sx.
 - Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
 
 ## Where work stopped
-- analyzer-rerun ready for push + PR. Only Python 3.14 on this host: CI covers 3.11-3.15.
+- dead-tlds ready for push + PR. Only Python 3.14 on this host: CI covers 3.11-3.15.
 
 ## Next steps
-1. Merge analyzer-rerun. Then: 10 dead tlds (Plan), 46 server-name differences (live check), getopt -> argparse, mocked-HTTP tests T9-T13, client class. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
+1. Merge dead-tlds. Then: 46 server-name differences (live check), parser gaps (nic.mw), getopt -> argparse, mocked-HTTP tests T9-T13, client class. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Next release: copy its README section to docs/Updates.md (S17.5) and drop the oldest README release section (S17.6).
 3. Analyzer: `cd analizer; rm IanaDb.sqlite; make IanaDb.sqlite; make test` -> report in analizer/1 (stderr in 2).
 4. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
@@ -47,6 +46,7 @@
 - Workflows: `actionlint`.
 
 ## Gotchas
+- DNS on this host (192.168.122.1) can give NXDOMAIN where public resolvers answer: check 1.1.1.1 / 9.9.9.9 before calling a server dead.
 - Local `master` goes stale (no SSH fetch): branch from origin/master after the https fetch, not from `master`.
 - CI runs on pull_request and master pushes only: a pushed branch without PR has no CI run.
 - Release: right after PyPI publish some CDN nodes serve an old index; Dockerfile retries (#93).

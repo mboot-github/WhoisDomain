@@ -158,11 +158,9 @@ class OneTld:
         return False
 
     def _skipKnowTld(self) -> bool:
-        # lookups are always punycode, so only the link name (tld) matters; unicode alias keys are not needed
-        z = self.allKnownTldDict.get(self.tld, {}).get("_privateRegistry")
-        if z is not None:
-            return False
-
+        # lookups are always punycode, so only the link name (tld) matters; unicode alias keys are not needed.
+        # _privateRegistry entries too: report_stale_servers in investigateTld.py reports those whose iana
+        # whois server resolves (here they printed "# MISSING" also when that server is dead)
         return self.tld in self.allKnownTldDict
 
     def _doNoManagerTld(self) -> bool:

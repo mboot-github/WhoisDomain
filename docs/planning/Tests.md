@@ -97,6 +97,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T91 | S23.1-S23.2 | tests/ci_tlddb.checkReserved: list of _reserved, RFC per entry, 6 names raise WhoisReservedDomainError without rdap call, message, simplistic _exception, 1.in-addr.arpa keeps arpa entry, example.com/.net/.org still looked up | CI | pass; q2 check removed: 2 fail + crash |
 | T92 | S24.1-S24.2 | tests/ci_tlddb.checkRdapOnly: entries private, default query uses rdap answer, whoisOnly WhoisPrivateRegistryError; gi/sc/win servers; port 43 live answers saved as testdata; parser regression 59/0 | CI + local | pass |
 | T93 | S10.10-S10.11 | analyzer `make IanaDb.sqlite` + `make test` behind the proxy; special-use report empty, self-check (entry removed / RFC changed / extra) reported; ruff, format, mypy --strict analizer/ without requests stubs | local | pass |
+| T94 | S24.3, S10.12 | ci_tlddb.checkDeadWhois: 9 keys private, cmc.iq whoisOnly WhoisPrivateRegistryError, mw/sx kept; DNS on 1.1.1.1 / 8.8.8.8 / 9.9.9.9 (also the 81 of S24.1: all NXDOMAIN), port 43 to the mw / sx IPs answers; analyzer report: only fj / gq (expected); regression 60/0 | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

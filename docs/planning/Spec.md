@@ -221,6 +221,9 @@ The whois (cli) path is out of scope unless stated.
   Default query answers from rdap; whoisOnly raises WhoisPrivateRegistryError.
 - S24.2 gi -> whois.identitydigital.services, sc -> whois.nic.sc, win -> whois.nic.win (IANA; old names NXDOMAIN);
   testdata gibtelecom.gi, nic.sc, nic.win.
+- S24.3 Whois dead also at IANA -> `_privateRegistry` with the reason in a comment: aco, gdn, gea, gop, fj (rdap only),
+  iq, xn--mgbtx2b, عراق, gq (no rdap). mw and sx kept: NXDOMAIN on the local resolver only, the servers answer
+  (testdata nic.sx; nic.mw not added: a personal e-mail address in the answer).
 
 
 ## S10 Analyzer (analizer/)
@@ -242,3 +245,6 @@ The whois (cli) path is out of scope unless stated.
   works behind a TLS-inspecting proxy with a non RFC 5280 strict CA (Python >= 3.13).
 - S10.11 investigateTld also reports: `_privateRegistry` entries for which IANA names a whois server; ZZ `_server` names
   that do not resolve (with the IANA server); ZZ `_reserved` entries against the IANA special-use registry (xml).
+- S10.12 investigateTld: a name resolves when the system resolver, 1.1.1.1 or 9.9.9.9 answers (a local resolver
+  gave NXDOMAIN for whois.nic.mw); `_privateRegistry` entries are reported only when the IANA whois name resolves,
+  not by processRow (`# MISSING`).

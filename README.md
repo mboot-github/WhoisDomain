@@ -189,3 +189,5 @@ see the Analizer directory and `make suggest`.
   `.pro`, `.zip`): marked private registry. The default query answers from rdap as before; `whoisOnly=True` now gives
   `WhoisPrivateRegistryError` instead of a failing whois command
 - `.gi`, `.sc`, `.win`: whois servers updated to the ones IANA lists (the old names no longer resolve)
+- `.aco`, `.gdn`, `.gea`, `.gop`, `.fj` (rdap only) and `.iq` / `.عراق`, `.gq` (no rdap): their whois servers are dead
+  also at IANA (NXDOMAIN, refused, or "this TLD has no whois server"): marked private registry

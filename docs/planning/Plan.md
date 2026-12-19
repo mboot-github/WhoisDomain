@@ -55,8 +55,9 @@
 - [x] rdap 429 backoff (branch rdap-429, S22, T89-T90); README notes for 429 + lazy imports (missed in #117/#118)
 - [x] Analyzer rerun (branch analyzer-rerun): S10.10-S10.11, S23 special-use names (user idea, WhoisReservedDomainError),
       S24 81 rdap-only tlds + gi/sc/win servers (user chose both recommended options 2026-12-19)
-- [ ] 10 ZZ servers dead and IANA's also dead/refusing: aco, gdn, gea, gop, mw, sx, iq + xn--mgbtx2b (whois.cmc.iq),
-      fj (www.whois.fj refuses), gq (Freenom: "no whois server"): decide later (private registry?)
+- [x] 10 dead tlds (branch dead-tlds, S24.3, T94): 8 private (9 keys + عراق); mw, sx kept (local resolver NXDOMAIN only);
+      analyzer asks public resolvers too (S10.12)
+- [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [ ] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
       check with live lookups before changing (rate limits)
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
