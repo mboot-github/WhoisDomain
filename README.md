@@ -6,8 +6,8 @@
     - whodap>=0.2.0 [![Spectra Assure Community Badge](https://secure.software/pypi/badge/whodap)](https://secure.software/pypi/packages/whodap).
     - tld>=0.13.2 [![Spectra Assure Community Badge](https://secure.software/pypi/badge/tld)](https://secure.software/pypi/packages/tld/0.13.2/tld-0.13.2-py2.py3-none-any.whl).
     - redis (optional, `pip install whoisdomain[redis]`) [![Spectra Assure Community Badge](https://secure.software/pypi/badge/redis)](https://secure.software/pypi/packages/redis).
-- v1 uses only whois and has been be moved to maintenance only
-- v2 will use whodap to first retrieve info with rdap, if no data is available try the classic whois approach.
+- v1 uses only whois and is no longer maintained.
+- v2 uses whodap to first retrieve info with rdap; if rdap has no answer it falls back to the classic whois cli.
   * This package will not support querying ip CIDR ranges or AS information.
   * This was a copy of the original DanyCork 'whois'.
       * Significantly refactored in 2023 (v1).
@@ -54,7 +54,8 @@ The release notes of a version are its section `## <version>` under Updates belo
   * See: [Features](docs/Features.md)
 
 ## Dependencies
-  * please install also the command line "whois" of your distribution as this library parses the output of the "whois" cli command of your operating system
+  * optional: the command line "whois" of your distribution; it is used when rdap has no answer (or with `whoisOnly`),
+    and this library parses its output
 
 ### Notes for Mac users
   * it has been observed that the default cli whois on Mac is showing each forward step in its output, this makes parsing the result very unreliable.
@@ -84,7 +85,7 @@ see the Analizer directory and `make suggest`.
 ---
 
 ## Support
- * Python 3.x is supported for x >= 10
+ * Python 3.11 to 3.15 (tested in CI)
 
 ## Author's
   * See: [Authors](docs/Authors.md)
@@ -189,3 +190,6 @@ see the Analizer directory and `make suggest`.
   line as its value (`.net` via GANDI gave `dnssec:` / `name` as name servers and `Domain Status:` as a status);
   a value on an indented next line (`.nl` registrar) still works
 - parser regression test in CI over all testdata domains
+- cli: `-h` and the new `--help` exit 0 (was 1); an unknown option prints the error and exits 2; `-h` documents
+  -t, -T, --withRedacted, --withPublicSuffix, --extractServers, --stripHttpStatus, --withNoIgnoreWww
+- docs updated for v2 (Usage, Features, whoisdomain-cli, Updates, Authors); unused docs/index.html removed

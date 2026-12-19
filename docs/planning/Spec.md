@@ -158,6 +158,16 @@ The whois (cli) path is out of scope unless stated.
   and status take the value from the same line, or from the next line only when that line is indented (`_VALUE`).
   An empty field followed by another `Label:` line gives no value (before: the next line was taken).
 
+## S17 Docs and cli help (R17, 2026-12-19)
+- S17.1 `whoisdomain -h` documents every option getopt accepts (adds -t, -T, --withRedacted, --withPublicSuffix,
+  --extractServers, --stripHttpStatus, --withNoIgnoreWww); examples use no non-existent files.
+- S17.2 `-h` / `--help`: usage on stdout, exit 0; unknown option: the getopt message on stderr, usage, exit 2;
+  no option: usage, exit 1.
+- S17.3 docs/ describe v2: Usage.md (requirements, query, ParameterContext, exceptions), Features.md,
+  whoisdomain-cli.md (current output, usage text from `-h`, exit codes), Updates.md points to the README for 2.x,
+  Authors.md link fixed. docs/index.html and docs/_config.yml removed (GitHub Pages is off: API 404).
+- S17.4 README: v2 wording, whois cli optional (fallback), Python 3.11-3.15.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

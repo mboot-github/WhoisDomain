@@ -78,6 +78,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T72 | S15.2 | CI step "Parser regression (testdata)" green on 3.11-3.15 | CI on the PR | first run: www.turkiye.gov.tr failed (absolute path in output) -> path replaced by <testdata>; rerun pass (#107) |
 | T73 | S16.1 | synthetic answer: empty Name Server / Domain Status skipped, registrar on indented next line kept | CI `tests/ci_parse.py` | pass; master fails 2 |
 | T74 | S16.1 | parser regression: only amnic.net changes (statuses, name servers); first try with [ \t]* only broke .nl registrar (google.nl, xs4all.nl) | bin/test.sh | pass |
+| T75 | S17.2 | tests/ci_cli.py: -h / --help exit 0, unknown option exit 2, no option exit 1 | CI | pass; master fails |
+| T76 | S17.3 | all relative links in README.md and docs/*.md resolve | local | pass |
+| T77 | S17.3 | Usage.md examples (ParameterContext, kwargs, validTlds, exception classes) run offline | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

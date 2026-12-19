@@ -51,6 +51,17 @@ def checkIgnoreReturncode() -> None:
     print("ok: whois exit 2 -> WhoisCommandFailed without -I; parsed with -I / --IgnoreReturncode")
 
 
+def checkExitCodes() -> None:
+    """-h / --help: usage on stdout, exit 0; unknown option: message on stderr, exit 2; no option: exit 1."""
+    for args, want in ((["-h"], 0), (["--help"], 0), (["--noSuchOption"], 2), ([], 1)):
+        # fixed command and options from this file, no untrusted input
+        r = subprocess.run([str(EXE), *args], capture_output=True, text=True, timeout=60, check=False)  # ruff: ignore[subprocess-without-shell-equals-true]
+        if r.returncode != want or "--help" not in r.stdout:
+            print(f"FAIL: whoisdomain {' '.join(args)}: exit {r.returncode} (expected {want}), usage shown: {'--help' in r.stdout}")
+            sys.exit(1)
+    print("ok: -h / --help exit 0, unknown option exit 2, no option exit 1")
+
+
 def main() -> None:
     version = whoisdomain.getVersion()
     for opt in ("-V", "--Version"):
@@ -67,6 +78,7 @@ def main() -> None:
 
     print(f"ok: -V / --Version = {version}; -S / --SupportedTld = {len(tlds)} tlds")
 
+    checkExitCodes()
     checkIgnoreReturncode()
 
 

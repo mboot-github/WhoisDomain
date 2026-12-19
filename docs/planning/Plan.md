@@ -46,7 +46,8 @@
       DataContext.originalDomain, -H/--having (no effect), stray TODO string, commented-out code, stale CLAUDE notes;
       IgnoreStrings/IgnoreStringsAdd exported; -r in usage. Kept: query() parameter list comment, noneStrings and
       tld_regexpr explanatory comments, public API that vulture flags (Domain fields, RedisCache, ProcFunc, remoteQ2)
-- [ ] Repo review R17 (docs), R18 rest (bug_report template)
+- [x] Repo review R17 (docs) (branch docs-r17, S17, T75-T77)
+- [ ] R18 rest (bug_report template)
 - [ ] From CLAUDE_TODO (removed): build the TLD regex table lazily on first use (helpers.py MY_TLD_INFO), faster import
 - [ ] From CLAUDE_TODO: module globals (MY_TLD_INFO, CACHE_STUB, LastWhois, main() globals) -> a client class,
       module functions as thin wrappers around a default instance
@@ -122,7 +123,11 @@ Repo hygiene (user decision):
 - [x] R16 tracked junk: test.db, sqlitekvstore.py-xx, pylint.txt (ignored but tracked), Future.txt, bin/jj.sh,
       bin/test.py, bin/test_adjust.py, root test*.py / t*.py / testProc.py, TODO, CLAUDE_TODO,
       tests/ legacy scripts + tests/Makefile (calls testFr.py, wrong case), whoisdomain-memory-soak/
-- [ ] R17 docs: Features.md (Python >= 3.9, command `domainwhois`), whoisdomain-cli.md missing options and
+- [x] R17 docs: Features.md (Python >= 3.9, command `domainwhois`), whoisdomain-cli.md missing options and
       examples on non-existent tests/ok-domains.txt, usage() lacks several options, index.html old query()
       signature, Updates.md stops at v1, Authors.md broken link to Historical.txt, README "v2 will use whodap"
 - [ ] R18 GitHub: ~~dependabot misses analizer/requirements.txt and docker~~ (done with R14, S8.16); bug_report template is boilerplate
+- [ ] rdap result shows registrant 'REDACTED FOR PRIVACY' (google.com) while withRedacted=False: the redacted
+      filter seems to apply to whois only; check and decide (found while writing Usage.md, 2026-12-19)
+- [ ] whois fallback without `stdbuf` on PATH fails with "stdbuf: failed to execute process" (seen locally on a
+      lookup where rdap failed): check when stdbuf is used and whether to fall back to plain whois
