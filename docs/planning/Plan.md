@@ -59,8 +59,8 @@
       analyzer asks public resolvers too (S10.12). #121 merged with lint red (161-char comment; fix commit was not
       pushed); #122 (branch sx-comment-length) fixed it, master CI green on 70066dd
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
-- [ ] Remote branches already merged (#112-#122), user to delete: analyzer-rerun, bug-template, cache-thread-test,
-      dead-tlds, lazy-tld, lazy-whodap, quick-wins, rdap-429, readme-trim, stdbuf-fallback, sx-comment-length
+- [x] Remote branches merged in #112-#123 deleted (user, 2026-12-19)
+- [ ] Remote branch cli-argparse merged (#124), user to delete
 - [ ] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
       check with live lookups before changing (rate limits)
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
@@ -68,7 +68,7 @@
       done below
 - [ ] From CLAUDE_TODO: module globals (MY_TLD_INFO, CACHE_STUB, LastWhois, main() globals) -> a client class,
       module functions as thin wrappers around a default instance
-- [x] From CLAUDE_TODO: getopt -> argparse in main.py (branch cli-argparse, S25, T95-T98); -D bug fixed;
+- [x] From CLAUDE_TODO: getopt -> argparse in main.py (#124, S25, T95-T98, CI green 3.11-3.15); -D bug fixed;
       user decisions 2026-12-19: A extra words exit 2, B no positional domain, C argparse help (recommended options)
 - [ ] Found in S25 (pre-existing): `-R` prints `<function R.<locals>.reFindAll ...>` instead of the regex
       (ShowRuleset expects re.compile reprs); `-f` silently skips a file not ending in .txt (getTestFileOne)
