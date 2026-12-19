@@ -129,3 +129,10 @@
 - Private: aco, gdn, gea, gop, iq (+ xn--mgbtx2b, عراق), fj (iana server refuses), gq (dominio.gq: "no whois server").
 - Analyzer: public resolvers in the resolve check; private entries no longer printed as "# MISSING".
 - nic.mw testdata not added: personal e-mail address in the answer.
+
+## dead-tlds CI + lint fix (#121, #122)
+- #121 CI: lint red, ruff E501 at tld_regexpr.py:2346 (161 > 160) on 2366e36; fix 6750d5d was local only (ahead 1).
+- User merged #121 meanwhile -> master CI red. Branch sx-comment-length from master, cherry-pick -> #122,
+  CI green (8 jobs); merged, master CI green on 70066dd. Local dead-tlds + sx-comment-length deleted.
+- Local system ruff 0.17.2 reports 10 other errors; CI pin 0.17.8 passes: use the venv / pinned version.
+- Docs update on branch docs-after-122 (Plan, Handover).

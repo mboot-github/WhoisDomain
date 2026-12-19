@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-19, dead-tlds branch)
+# Handover (snapshot 2026-12-19, after #122)
 
 ## State
-- master = 6084259 (#120 analyzer rerun), after #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 70066dd (#122 .sx comment line length), after #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -11,14 +11,18 @@
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
 - Released 2.20261218.2 (tag on 3f4f37a): PyPI, GitHub release (notes = README section), Docker Hub :2.20261218.2 =
   :latest (Python 3.15.2), Docker Hub page. The GitHub release job hung once in checkout; "Re-run failed jobs" fixed it.
-- Branch `dead-tlds` (on 6084259): 8 dead-whois tlds private (S24.3), analyzer public resolvers (S10.12), testdata nic.sx.
-- Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
+- #121 dead tlds merged: 8 dead-whois tlds private (S24.3), analyzer public resolvers (S10.12), testdata nic.sx.
+  It went in with lint red (fix commit 6750d5d not pushed); #122 carried the fix, master CI green on 70066dd.
+- Remote branches: master, v1-maintenance, v2-dev (kept). Merged, still on remote (user deletes): analyzer-rerun,
+  bug-template, cache-thread-test, dead-tlds, lazy-tld, lazy-whodap, quick-wins, rdap-429, readme-trim,
+  stdbuf-fallback, sx-comment-length. Local: master + this docs branch `docs-after-122`.
 
 ## Where work stopped
-- dead-tlds ready for push + PR. Only Python 3.14 on this host: CI covers 3.11-3.15.
+- Nothing in progress. Docs branch `docs-after-122` (Plan + Handover + log) to push + PR. Only Python 3.14 on
+  this host: CI covers 3.11-3.15.
 
 ## Next steps
-1. Merge dead-tlds. Then: 46 server-name differences (live check), parser gaps (nic.mw), getopt -> argparse, mocked-HTTP tests T9-T13, client class. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
+1. Pick next: 46 server-name differences (live check), parser gaps (nic.mw), getopt -> argparse, mocked-HTTP tests T9-T13, client class. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Next release: copy its README section to docs/Updates.md (S17.5) and drop the oldest README release section (S17.6).
 3. Analyzer: `cd analizer; rm IanaDb.sqlite; make IanaDb.sqlite; make test` -> report in analizer/1 (stderr in 2).
 4. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
@@ -52,6 +56,8 @@
 - Release: right after PyPI publish some CDN nodes serve an old index; Dockerfile retries (#93).
   `gh run rerun` by the user did not always take: check `attempt` in `gh run view`.
 - Claude's gh is read-only, no GitHub SSH key: user pushes; PR via compare URL. Check remote head after push.
+- Before saying "ready for push": `git status -sb` must not show `ahead` after the user's push, and the PR's
+  headRefOid must be the local HEAD; else a late fix commit is left out (happened with #121).
 - `git fetch origin` (SSH) fails for Claude: `git fetch https://github.com/mboot-github/WhoisDomain.git master:refs/remotes/origin/master`.
 - User squash-merges. Stacked PRs: merge the base PR only after the stacked one is merged into it, or
   (simpler) give each PR master as base and rebase with `git rebase --onto origin/master <old-base>`.
