@@ -85,3 +85,12 @@
   call `_getClient`. Checks: one creation, same client, reuse, own client per trust mode, failed creation not cached.
   Mutation: `_CLIENTS_LOCK` removed -> 6 checks fail. Already in CI (lint.yml runs ci_fixes.py).
 - vtmp/ venv broken (python3.11 gone from host): used a scratch venv (python3, ruff 0.17.8).
+## Lazy whodap import (branch lazy-whodap)
+- User pushed cache-thread-test (#116 open). Asked risk/gain of the lazy TLD table: measured import 220-330 ms,
+  TldInfo.init ~19 ms (60% domainToAscii), whodap + httpx2 45-70 ms, tld package ~30 ms -> lazy TLD table skipped,
+  lazy whodap done instead (user).
+- whois_rdap: whodap imported inside _makeClient, TYPE_CHECKING import for annotations. Import 121-147 -> 92-98 ms.
+- #116's test patched `whois_rdap.whodap`: extra commit on cache-thread-test patches `whodap.DNSClient` directly
+  (works before and after), so no stacked PR; both PRs based on master.
+- Test ci_package.checkLazyWhodap (subprocess, fresh import). Fails on master code. Live rdap google.com ok (truststore).
+- #116 merged (with c540236). #117 conflicted in planning docs: rebased on master, both entries kept.
