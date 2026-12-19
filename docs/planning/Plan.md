@@ -128,7 +128,6 @@ Repo hygiene (user decision):
       signature, Updates.md stops at v1, Authors.md broken link to Historical.txt, README "v2 will use whodap"
 - [ ] R18 GitHub: ~~dependabot misses analizer/requirements.txt and docker~~ (done with R14, S8.16); bug_report template is boilerplate
 - [x] rdap redacted registrant (branch rdap-redacted, S18, T79-T80)
-- [ ] whois fallback without `stdbuf` on PATH fails with "stdbuf: failed to execute process" (seen locally on a
-      lookup where rdap failed): check when stdbuf is used and whether to fall back to plain whois
+- [x] "stdbuf: failed to execute process" = whois cli missing (stdbuf fine): clear error (branch stdbuf-fallback, S19, T81)
 - [x] docs/Updates.md full history incl. 2.x (branch updates-history, S17.5, T78)
 - [ ] Later (user): drop the README release sections except the 2 most recent (docs/Updates.md has them all)

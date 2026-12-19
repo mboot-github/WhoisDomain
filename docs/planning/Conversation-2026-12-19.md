@@ -49,3 +49,9 @@
 - Fix: isIgnoredValue() shared (moved from whoisParser); rdap mapping drops placeholder contact values unless
   withRedacted; _rdap_ raw. Live: google.com next field was 'REDACTED REGISTRANT', cloudflare.net 'DATA REDACTED'
   -> both added to IgnoreStrings. Parser regression unchanged (56/0).
+
+## "stdbuf" error (branch stdbuf-fallback)
+- #111 merged. The code already used stdbuf only when on PATH. Real cause: the whois cli is not installed here;
+  uutils stdbuf reports that as "failed to execute process", exit 127 (without stdbuf: FileNotFoundError).
+- Fix: look up the whois command before running -> WhoisCommandFailedError "whois command not found ...";
+  FileNotFoundError mapped to the same. Test in ci_fixes.py (master fails 2).
