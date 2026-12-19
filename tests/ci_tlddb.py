@@ -1,0 +1,150 @@
+#! /usr/bin/env python3
+"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only tlds (S24) (no network)."""
+
+import json
+import os
+import pathlib
+import sys
+
+import whodap
+
+import whoisdomain
+from whoisdomain import doWhoisCommand
+from whoisdomain.data_response import DataResponse
+
+TESTDATA = pathlib.Path(__file__).resolve().parent.parent / "testdata"
+FAILED: list[str] = []
+NO_WHOIS = "/nonexistent/whois"  # a whois lookup would fail with "whois command not found"
+
+
+def check(what: str, got: object, *, expected: object) -> None:
+    ok = got == expected
+    print(f"{'ok  ' if ok else 'FAIL'} {what}: got={got!r} expected={expected!r}")
+    if not ok:
+        FAILED.append(what)
+
+
+class NoRdap:
+    # replaces WhoisRdap.do_one_domain: counts calls, answers like a real rdap failure or success
+    def __init__(self, answer: DataResponse | None = None) -> None:
+        self.calls: list[str] = []
+        self.answer = answer or DataResponse(status=False, message="no rdap (test)")
+
+    def __call__(self, domain: str) -> DataResponse:  # an instance on the class: not bound, no self of WhoisRdap
+        self.calls.append(domain)
+        return self.answer
+
+
+def withRdap(fake: NoRdap) -> object:
+    orig = whoisdomain.WhoisRdap.do_one_domain
+    whoisdomain.WhoisRdap.do_one_domain = fake  # type: ignore[method-assign,assignment]
+    return orig
+
+
+def errorName(domain: str, **kwargs: object) -> str:
+    doWhoisCommand.CACHE_STUB = None
+    try:
+        whoisdomain.query(domain, pc=whoisdomain.ParameterContext(cmd=NO_WHOIS, force=True, **kwargs))
+    except whoisdomain.WhoisExceptionError as e:
+        return type(e).__name__
+    return "no error"
+
+
+# S23 --------------------------------------------------------------------------------------------------
+def checkReserved() -> None:
+    reserved = {k: v["_reserved"] for k, v in whoisdomain.ZZ.items() if "_reserved" in v}
+    check(
+        "special-use names in ZZ",
+        sorted(reserved),
+        expected=sorted(
+            [
+                "alt",
+                "example",
+                "invalid",
+                "local",
+                "localhost",
+                "onion",
+                "test",
+                "6tisch.arpa",
+                "eap.arpa",
+                "eap-noob.arpa",
+                "home.arpa",
+                "ipv4only.arpa",
+                "resolver.arpa",
+                "service.arpa",
+            ]
+        ),
+    )
+    check("every entry names an RFC", [k for k, v in reserved.items() if not str(v).startswith("RFC ")], expected=[])
+
+    fake = NoRdap()
+    orig = withRdap(fake)
+    try:
+        got = {d: errorName(d) for d in ("foo.test", "x.local", "a.b.home.arpa", "site.onion", "x.alt", "printer.service.arpa")}
+        check("special-use names raise WhoisReservedDomainError", set(got.values()), expected={"WhoisReservedDomainError"})
+        check("no rdap lookup for special-use names", fake.calls, expected=[])
+        try:
+            whoisdomain.query("foo.test", pc=whoisdomain.ParameterContext(cmd=NO_WHOIS))
+        except whoisdomain.WhoisReservedDomainError as e:
+            check("message names domain and RFC", str(e), expected="foo.test: special-use domain name (RFC 6761), no whois or rdap data")
+        w = whoisdomain.query("foo.local", pc=whoisdomain.ParameterContext(cmd=NO_WHOIS, simplistic=True))
+        check(
+            "simplistic: message in _exception",
+            w.__dict__.get("_exception") if w else None,
+            expected="foo.local: special-use domain name (RFC 6762), no whois or rdap data",
+        )
+        check("other .arpa names keep the arpa whois entry", errorName("1.in-addr.arpa", whoisOnly=True), expected="WhoisCommandFailedError")
+    finally:
+        whoisdomain.WhoisRdap.do_one_domain = orig  # type: ignore[method-assign]
+
+    check(
+        "WhoisReservedDomainError exported, derives from WhoisExceptionError",
+        issubclass(whoisdomain.WhoisReservedDomainError, whoisdomain.WhoisExceptionError),
+        expected=True,
+    )
+
+    # example.com / .net / .org are special-use too, but have real whois data: not reserved
+    os.environ["TEST_WHOIS_PYTHON"] = str(TESTDATA)
+    try:
+        for d in ("example.com", "example.net", "example.org"):
+            doWhoisCommand.CACHE_STUB = None
+            w = whoisdomain.query(d, pc=whoisdomain.ParameterContext(whoisOnly=True, force=True))
+            check(f"{d} still looked up", w.name if w else None, expected=d)
+    finally:
+        os.environ.pop("TEST_WHOIS_PYTHON")
+
+
+# S24 --------------------------------------------------------------------------------------------------
+def checkRdapOnly() -> None:
+    # tlds whose whois server is gone and IANA lists none: rdap answers, whoisOnly gives WhoisPrivateRegistryError
+    for tld in ("google", "global", "zip", "pro", "xn--5tzm5g"):
+        check(f".{tld} rdap only", whoisdomain.ZZ[tld], expected={"_privateRegistry": True})
+
+    rdapJson = {"objectClassName": "domain", "ldhName": "nic.google", "rdapConformance": ["rdap_level_0"], "events": [], "entities": []}
+    data = whodap.DomainResponse.from_json(json.dumps(rdapJson)).to_whois_dict()
+    fake = NoRdap(DataResponse(status=True, data=dict(data)))
+    orig = withRdap(fake)
+    try:
+        doWhoisCommand.CACHE_STUB = None
+        w = whoisdomain.query("nic.google", pc=whoisdomain.ParameterContext(cmd=NO_WHOIS, force=True))
+        check("default query: rdap answer for an rdap-only tld", (w.name if w else None, fake.calls), expected=("nic.google", ["nic.google"]))
+    finally:
+        whoisdomain.WhoisRdap.do_one_domain = orig  # type: ignore[method-assign]
+    check("whoisOnly: WhoisPrivateRegistryError, no whois command run", errorName("nic.google", whoisOnly=True), expected="WhoisPrivateRegistryError")
+
+    # S22-like fixes of the same rerun: servers that moved (old names gone from DNS)
+    servers = {t: whoisdomain.ZZ[t]["_server"] for t in ("gi", "sc", "win")}
+    check("gi / sc / win servers as in IANA", servers, expected={"gi": "whois.identitydigital.services", "sc": "whois.nic.sc", "win": "whois.nic.win"})
+
+
+def main() -> None:
+    checkReserved()
+    checkRdapOnly()
+    if FAILED:
+        print(f"{len(FAILED)} failed")
+        sys.exit(1)
+    print("all ok")
+
+
+if __name__ == "__main__":
+    main()

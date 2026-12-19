@@ -16,4 +16,8 @@ run make
   Only the whois server names are looked up in DNS, to see whether they exist.
 - Names are checked with the library itself (`whoisdomain.idnDomain`, IDNA2008), so suggestions are only
   printed for the punycode name: the library converts every unicode lookup to punycode.
-- Behind a TLS-inspecting proxy with a non RFC 5280 strict CA, Python >= 3.13 refuses the IANA certificate.
+- https is verified with the OS trust store (`osTrust.py`, truststore): behind a TLS-inspecting proxy with a non
+  RFC 5280 strict CA, Python >= 3.13 with certifi refuses the IANA certificate.
+- `investigateTld.py` also reports `_privateRegistry` entries for which IANA now names a whois server, ZZ `_server`
+  names that do not resolve, and differences between the ZZ `_reserved` entries and the IANA special-use registry
+  (`specialUse.py`).

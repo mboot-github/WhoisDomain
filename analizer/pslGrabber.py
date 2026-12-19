@@ -4,6 +4,8 @@ from typing import (
 
 import requests_cache
 
+from osTrust import useOsTrust
+
 
 class PslGrabber:
     # notes: https://github.com/publicsuffix/list/wiki/Format
@@ -22,6 +24,7 @@ class PslGrabber:
             backend=self.cacheBackend,
             expire_after=self.CacheTime,  # without it requests_cache keeps responses forever
         )
+        useOsTrust(self.Session)
 
     def getUrl(self) -> str:
         return self.URL

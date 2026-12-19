@@ -209,6 +209,20 @@ The whois (cli) path is out of scope unless stated.
 - S22.3 The rdap httpx client is built by whoisdomain in both trust modes (follow_redirects, timeout 10, like whodap's
   default) with a response hook that reads `Retry-After`; cooldowns are shared by all threads (lock).
 
+## S23 IANA special-use domain names (2026-12-19)
+- S23.1 ZZ entries `{"_reserved": "RFC n"}` for the special-use names of at most 2 labels: alt, example, invalid,
+  local, localhost, onion, test, 6tisch.arpa, eap.arpa, eap-noob.arpa, home.arpa, ipv4only.arpa, resolver.arpa,
+  service.arpa. Not: example.com/.net/.org (real whois), reverse zones (> 2 labels).
+- S23.2 `q2` raises `WhoisReservedDomainError` (exported, base WhoisExceptionError) for such a name or a subdomain,
+  "<domain>: special-use domain name (<RFC>), no whois or rdap data", before rdap / whois; simplistic: `_exception`.
+
+## S24 tld database refresh from the analyzer rerun (2026-12-19)
+- S24.1 81 ZZ entries whose `_server` is NXDOMAIN and that IANA lists without whois (rdap only): `{"_privateRegistry": True}`.
+  Default query answers from rdap; whoisOnly raises WhoisPrivateRegistryError.
+- S24.2 gi -> whois.identitydigital.services, sc -> whois.nic.sc, win -> whois.nic.win (IANA; old names NXDOMAIN);
+  testdata gibtelecom.gi, nic.sc, nic.win.
+
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.
@@ -224,3 +238,7 @@ The whois (cli) path is out of scope unless stated.
 - S10.8 Analyzer code passes ruff 0.17.8 and mypy; Makefile uses the lowest installed Python >= 3.11.
 - S10.9 CI job `lint-analyzer`: `ruff check`, `ruff format --check` (config analizer/pyproject.toml, RUF201 ignored:
   rule codes kept) and `mypy --strict` on analizer/, Python 3.11, analizer/requirements.txt.
+- S10.10 Analyzer https uses the OS trust store (osTrust.OsTrustAdapter, truststore context on the requests sessions):
+  works behind a TLS-inspecting proxy with a non RFC 5280 strict CA (Python >= 3.13).
+- S10.11 investigateTld also reports: `_privateRegistry` entries for which IANA names a whois server; ZZ `_server` names
+  that do not resolve (with the IANA server); ZZ `_reserved` entries against the IANA special-use registry (xml).

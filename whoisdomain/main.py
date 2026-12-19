@@ -340,6 +340,8 @@ def testDomains(aList: list[str]) -> None:  # ruff: ignore[complex-structure]
             errorItem(dd, e, what="WhoisQuotaExceeded")
         except whois.WhoisPrivateRegistryError as e:
             errorItem(dd, e, what="WhoisPrivateRegistry")
+        except whois.WhoisReservedDomainError as e:
+            errorItem(dd, e, what="WhoisReservedDomain")
         except whois.WhoisCommandTimeoutError as e:
             errorItem(dd, e, what="WhoisCommandTimeout")
 

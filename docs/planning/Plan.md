@@ -53,6 +53,12 @@
 - [x] Lazy whodap / httpx2 import (branch lazy-whodap, S3.5, T87): import 121-147 ms -> 92-98 ms
 - [x] Lazy `tld` import (branch lazy-tld, S21.1, T88): ~10 ms, 31 modules (the 30 ms -X importtime figure counted shared stdlib)
 - [x] rdap 429 backoff (branch rdap-429, S22, T89-T90); README notes for 429 + lazy imports (missed in #117/#118)
+- [x] Analyzer rerun (branch analyzer-rerun): S10.10-S10.11, S23 special-use names (user idea, WhoisReservedDomainError),
+      S24 81 rdap-only tlds + gi/sc/win servers (user chose both recommended options 2026-12-19)
+- [ ] 10 ZZ servers dead and IANA's also dead/refusing: aco, gdn, gea, gop, mw, sx, iq + xn--mgbtx2b (whois.cmc.iq),
+      fj (www.whois.fj refuses), gq (Freenom: "no whois server"): decide later (private registry?)
+- [ ] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
+      check with live lookups before changing (rate limits)
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
       ~220 ms import, 4 entry points + lock + merge order to handle. Next candidate was lazy `tld` import:
       done below
@@ -73,8 +79,7 @@
 - [x] #103 ci-python315: CI matrix + classifier 3.15 (S8.17, T65-T66); dependabot #100 (Docker 3.15.2) merged already (#102 = same bump again)
 - [ ] T64: .jo answer format: whois.nic.net.jo resolves but does not answer (dead server, user 2026-12-19);
       on hold, keep the ZZ entry
-- [ ] Many `_privateRegistry` entries say "no whois server found in iana" (e.g. info, jm, kh): rerun the analyzer
-      and compare with IANA; some may have a server now
+- [x] Analyzer rerun 2026-12-19: none of the 160 `_privateRegistry` entries has an IANA whois server now (branch analyzer-rerun)
 
 ## Found in crosscheck
 - [x] `work/version` removed; version.py is the single source (S8.9, branch `work-version`).
@@ -91,7 +96,7 @@
       S8.9): releases go through the tag workflow, CI job `package` checks the wheel
 - [x] analyzer in CI: job lint-analyzer, ruff + format + mypy --strict (branch quick-wins, S10.9, T85)
 - [x] `is True` / `is False` comparisons (29) -> truthiness (branch quick-wins, S20.1, T84)
-- [ ] analyzer: `make` needs the TLS workaround behind the company proxy (requests uses certifi; Python >= 3.13 strict X.509)
+- [x] analyzer: TLS workaround behind the company proxy (osTrust adapter, S10.10)
 - [ ] whois `registrant_country` to ISO codes: decided NOT now (2026-12-18)
 - [ ] `.fi` / `.br` / `.is`: rdap has no registrar entity; whois has it for .fi. Whois fallback when
       registrar empty was declined; revisit if users ask

@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.sc >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.sc'
+tld                str               'sc'
+registrar          str               'VCS Pty Ltd'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'VCS (Pty) Ltd'
+registrant_country str               'SC'
+status             str               'serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited', 'serverTransferProhibited https://icann.org/epp#serverTransferProhibited', 'serverUpdateProhibited https://icann.org/epp#serverUpdateProhibited']
+emails             list              []
+name_servers       list              ['ns49.domaincontrol.com', 'ns50.domaincontrol.com']
+dnssec             bool              False
+updated_date       datetime.datetime 2026-12-05 06:44:46
+expiration_date    datetime.datetime 2028-12-01 05:00:00
+creation_date      datetime.datetime 2001-12-01 05:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

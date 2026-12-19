@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< gibtelecom.gi >>>>>>>>>>>>>>>>>>>>
+name               str               'gibtelecom.gi'
+tld                str               'gi'
+registrar          str               'GibNet Registrar'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               ''
+status             str               'ok https://icann.org/epp#ok'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ok https://icann.org/epp#ok']
+emails             list              []
+name_servers       list              ['ns1.gibtelecom.net', 'ns2.gibtelecom.net']
+dnssec             bool              False
+updated_date       datetime.datetime 2026-08-13 20:04:18
+expiration_date    datetime.datetime 2027-07-09 05:07:50
+creation_date      datetime.datetime 2002-07-09 04:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

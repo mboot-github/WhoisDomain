@@ -94,6 +94,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T88 | S21.1 | ci_package.checkLazyImports: fresh import has no tld in sys.modules, TLD_LIB_PRESENT True; ci_lookup.checkPublicSuffix: www.google.com.tr offline -> public_suffix com.tr (same as master), none without the flag; ci_cli; parser regression 56/0 | CI + local | pass; master fails 1 |
 | T89 | S22.1-S22.3 | tests/ci_rdap_429.py (real whodap + our httpx client over MockTransport, fake clock): Retry-After parsing; cooldown 120 / 60 / capped 3600 s, no request during it, cleared on success; rdapOnly retries 1 s + 2 s, Retry-After 3 s, > 10 s no retry, short cooldown waited; query() whois fallback without a 2nd rdap request; hook in both trust modes | CI | pass; hook removed: 6 fail, cooldown skip removed: 5 fail |
 | T90 | S22.3 | live rdapOnly + truststore: google.com, cloudflare.net registrar | local | pass |
+| T91 | S23.1-S23.2 | tests/ci_tlddb.checkReserved: list of _reserved, RFC per entry, 6 names raise WhoisReservedDomainError without rdap call, message, simplistic _exception, 1.in-addr.arpa keeps arpa entry, example.com/.net/.org still looked up | CI | pass; q2 check removed: 2 fail + crash |
+| T92 | S24.1-S24.2 | tests/ci_tlddb.checkRdapOnly: entries private, default query uses rdap answer, whoisOnly WhoisPrivateRegistryError; gi/sc/win servers; port 43 live answers saved as testdata; parser regression 59/0 | CI + local | pass |
+| T93 | S10.10-S10.11 | analyzer `make IanaDb.sqlite` + `make test` behind the proxy; special-use report empty, self-check (entry removed / RFC changed / extra) reported; ruff, format, mypy --strict analizer/ without requests stubs | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
