@@ -77,8 +77,8 @@
 
 ## Open questions / follow-ups
 - [x] CI parser regression (branch repo-cleanup, S15, T70-T72): outputs regenerated, bin/test.sh offline + exit code, CI step
-- [ ] Parser bug seen in the baseline: amnic.net (GANDI format) gives "Domain Status:" as a status and "dnssec:", "name"
-      as name servers
+- [x] Parser bug amnic.net (branch amnic-parser, S16, T73-T74): empty fields took the next line; `_VALUE` pattern
+- [x] #107 repo-cleanup: R16, dead code, parser regression in CI (S15)
 - [ ] `make build` runs stale bin/test.sh and live testLocalWhl.sh (decide after parser regression fix)
 - [ ] bin/build.sh does `git add .` + commit + tag + push: commits any loose file in the repo root
 - [ ] analyzer: not in CI (ruff/mypy on analizer/ only run locally)

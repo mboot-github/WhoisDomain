@@ -1,7 +1,7 @@
 # Handover (snapshot 2026-12-19, repo cleanup branch)
 
 ## State
-- master = 7b908aa (R16 cleanup, pushed directly), after #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = f563f9f (#107 repo cleanup + parser regression), after #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -11,15 +11,15 @@
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
 - Released 2.20261218.2 (tag on 3f4f37a): PyPI, GitHub release (notes = README section), Docker Hub :2.20261218.2 =
   :latest (Python 3.15.2), Docker Hub page. The GitHub release job hung once in checkout; "Re-run failed jobs" fixed it.
-- Branch `repo-cleanup` (on master 7b908aa): dead code removed (see Plan.md), IgnoreStringsAdd exported,
-  parser regression bin/test.sh + regenerated testdata outputs + CI step (S15).
+- Branch `amnic-parser`: com base patterns no longer let an empty field take the next line (`_VALUE`, S16);
+  amnic.net output updated; test in ci_parse.py.
 - Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
 
 ## Where work stopped
-- repo-cleanup ready for push + PR. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
+- amnic-parser ready for push + PR. Open: R9-R11, R16-R17, R18 bug template (Plan.md "Repo review").
 
 ## Next steps
-1. Merge repo-cleanup (check CI step 'Parser regression'). Then: R17 docs, R18 bug template, amnic.net parser bug. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
+1. Merge amnic-parser. Then: R17 docs, R18 bug template; CLAUDE_TODO follow-ups (Plan.md). Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Optional: export `WhoisExceptionError` from the package.
 3. R14-R15 (CI/pyproject), R9-R11 (low), R16-R18 (cleanup: user decides per file).
 4. Rerun the analyzer for stale `_privateRegistry` entries; .jo format (T64).

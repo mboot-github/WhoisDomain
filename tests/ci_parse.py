@@ -87,10 +87,39 @@ def checkDomainValidation() -> None:
         check(f"valid domain {d!r}", domainToAscii(d), expected=d)
 
 
+def checkEmptyFields() -> None:
+    # empty fields (GANDI: "Name Server: ", "Domain Status: ") must not take the next line as their value;
+    #   a value on an indented next line (.nl "Registrar:\n   Name") still counts
+    text = """Domain Name: empty-fields.net
+Registrar:
+   Example Registrar Inc.
+Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+Domain Status:
+Domain Status:
+Name Server: NS1.EXAMPLE.NET
+Name Server:
+Name Server:
+DNSSEC: signedDelegation
+"""
+    with tempfile.TemporaryDirectory() as d:
+        dd = pathlib.Path(d) / "empty-fields.net"
+        dd.mkdir()
+        (dd / "input").write_text(text)
+        w = queryOffline(pathlib.Path(d), "empty-fields.net")
+    check("empty Name Server fields skipped", w.name_servers if w else None, expected=["ns1.example.net"])
+    check(
+        "empty Domain Status fields skipped",
+        w.statuses if w else None,
+        expected=["clientTransferProhibited https://icann.org/epp#clientTransferProhibited"],
+    )
+    check("value on indented next line", w.registrar if w else None, expected="Example Registrar Inc.")
+
+
 def main() -> None:
     checkPrivacyFilter()
     checkDateOffsets()
     checkDomainValidation()
+    checkEmptyFields()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

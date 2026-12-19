@@ -92,16 +92,21 @@ ZZ["_gtldKnet"] = {
 # ======================================
 # start of regular entries, simple domains are at the end
 
+# a field value: on the same line, or on the next line if that line is indented; never an empty field's neighbour
+_VALUE = r"(?:[ \t]*|[ \t]*\n[ \t]+)(\S[^\n]*)"
+
 ZZ["com"] = {
-    "domain_name": R(r"Domain Name\s*:\s*(.+)"),
-    "registrar": R(r"Registrar:\s?(.+)"),
+    # _VALUE: the value is on the same line, or on the next line when that one is indented (.nl "Registrar:\n   Name").
+    #   An empty field ("Name Server:" after the trailing space was cleaned) must not take the next "Label:" line.
+    "domain_name": R(r"Domain Name[ \t]*:" + _VALUE),
+    "registrar": R(r"Registrar:" + _VALUE),
     "registrant": R(r"Registrant\s*Organi(?:s|z)ation:([^\n]*)"),
-    "registrant_country": R(r"Registrant Country:\s?(.+)"),
+    "registrant_country": R(r"Registrant Country:" + _VALUE),
     "creation_date": R(r"Creation Date:[ \t]*([^\n]*)"),
     "expiration_date": R(r"(?:Expiry|Expiration) Date:[ \t]*([^\n]*)"),
     "updated_date": R(r"Updated Date:[\t ]*([^\n]*)"),
-    "name_servers": R(r"Name Server:\s*(.+)\s*"),
-    "status": R(r"Status:\s?(.+)"),
+    "name_servers": R(r"Name Server:" + _VALUE),
+    "status": R(r"Status:" + _VALUE),
     "emails": R(r"([\w\.-]+@[\w\.-]+\.[\w]{2,4})"),
     "_test": "google.com",
 }

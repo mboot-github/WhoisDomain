@@ -153,6 +153,11 @@ The whois (cli) path is out of scope unless stated.
   including known parser bugs (e.g. amnic.net name servers / statuses): a change shows up as a diff to review.
 - S15.3 The testdata generators (`testdata/_make_testdata*.sh`) parse with `--whoisOnly`, like the test.
 
+## S16 Empty whois fields (2026-12-19)
+- S16.1 `.com` base patterns (and all TLDs that extend it) for domain_name, registrar, registrant_country, name_servers
+  and status take the value from the same line, or from the next line only when that line is indented (`_VALUE`).
+  An empty field followed by another `Label:` line gives no value (before: the next line was taken).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

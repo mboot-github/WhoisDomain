@@ -75,7 +75,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T69 | S14.3 | live rdap google.com / google.nl: name, tld, naive dates, ns lower case; registrant = master (all fields redacted) | local, useTruststore | pass |
 | T70 | S15.1 | bin/test.sh: stale outputs -> 49 of 56 fail, exit 1; after --update 0 failed, exit 0; broken registrar regex -> 12 fail, exit 1 | local | pass |
 | T71 | S15.1-S15.2 | outputs identical on repeat and under TZ=America/New_York; fresh venv `pip install .` 0 failed; ~17 s | local | pass |
-| T72 | S15.2 | CI step "Parser regression (testdata)" green on 3.11-3.15 | CI on the PR | first run: www.turkiye.gov.tr failed (absolute path in output) -> path replaced by <testdata>; rerun open |
+| T72 | S15.2 | CI step "Parser regression (testdata)" green on 3.11-3.15 | CI on the PR | first run: www.turkiye.gov.tr failed (absolute path in output) -> path replaced by <testdata>; rerun pass (#107) |
+| T73 | S16.1 | synthetic answer: empty Name Server / Domain Status skipped, registrar on indented next line kept | CI `tests/ci_parse.py` | pass; master fails 2 |
+| T74 | S16.1 | parser regression: only amnic.net changes (statuses, name servers); first try with [ \t]* only broke .nl registrar (google.nl, xs4all.nl) | bin/test.sh | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
