@@ -49,6 +49,7 @@
       tld_regexpr explanatory comments, public API that vulture flags (Domain fields, RedisCache, ProcFunc, remoteQ2)
 - [x] Repo review R17 (docs) (branch docs-r17, S17, T75-T77)
 - [x] R18 rest: bug_report template for whoisdomain (branch bug-template, S8.18, T82)
+- [x] Thread-safety test of the rdap client cache (branch cache-thread-test, S3.2, T86)
 - [ ] From CLAUDE_TODO (removed): build the TLD regex table lazily on first use (helpers.py MY_TLD_INFO), faster import
 - [ ] From CLAUDE_TODO: module globals (MY_TLD_INFO, CACHE_STUB, LastWhois, main() globals) -> a client class,
       module functions as thin wrappers around a default instance

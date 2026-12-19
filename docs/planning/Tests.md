@@ -89,7 +89,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T83 | S17.6 | removed README sections (2.20260709.1 - 2.20260806.3) identical in docs/Updates.md; release-notes awk for 2.20261218.2 = 26 lines before and after; relative links resolve | local | pass |
 | T84 | S20.1 | no `is True` / `is False` left in code; ruff, format, mypy --strict; offline CI tests + ci_cli; parser regression 56 domains 0 failed | local | pass |
 | T85 | S10.9 | fresh venv (Python 3.14, CI install line): ruff check, format --check, mypy --strict on analizer/ clean; actionlint | local + CI | pass local |
+| T86 | S3.2 | ci_fixes.checkRdapClientThreads: 16 threads at once (fake slow new_client): created once, same client for all, reused, own client per trust mode (truststore passes httpx client); first creation fails -> 1 error, next caller retries, 15 share it | CI | pass; without the lock 6 fail |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
-- No test for thread-safety of the client cache (S3.2).

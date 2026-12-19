@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-19, quick-wins branch)
+# Handover (snapshot 2026-12-19, cache-thread-test branch)
 
 ## State
-- master = 5d04eab (#114 readme trim), after #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = b13c8bc (#115 quick wins), after #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -11,15 +11,14 @@
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
 - Released 2.20261218.2 (tag on 3f4f37a): PyPI, GitHub release (notes = README section), Docker Hub :2.20261218.2 =
   :latest (Python 3.15.2), Docker Hub page. The GitHub release job hung once in checkout; "Re-run failed jobs" fixed it.
-- Branch `quick-wins` (on 5d04eab): build.sh/testLocalWhl.sh/`make build` removed (S8.9), `is True` cleanup (S20.1, T84),
-  analyzer ruff + mypy in CI (S10.9, T85), stale planning docs.
+- Branch `cache-thread-test` (on b13c8bc): tests/ci_fixes.py checkRdapClientThreads (S3.2, T86).
 - Remote branches: master, v1-maintenance, v2-dev (kept); merged branches deleted 2026-12-18.
 
 ## Where work stopped
-- quick-wins ready for push + PR. Repo review R1-R18 all done.
+- cache-thread-test ready for push + PR. Repo review R1-R18 all done.
 
 ## Next steps
-1. Merge quick-wins. Then (by size): cache thread-safety test, lazy TLD table, rdap 429 backoff, analyzer rerun
+1. Merge cache-thread-test. Then (by size): lazy TLD table, rdap 429 backoff, analyzer rerun
    (needs proxy TLS workaround), getopt -> argparse, mocked-HTTP tests T9-T13, client class. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Next release: copy its README section to docs/Updates.md (S17.5) and drop the oldest README release section (S17.6).
 3. Rerun the analyzer for stale `_privateRegistry` entries.
@@ -33,6 +32,7 @@
 ## How to run / test
 - Parser regression: `bin/test.sh` (PYTHON=<venv python>); after an intended parser change `bin/test.sh --update`
   and review `git diff testdata/`.
+- `vtmp/` venv is broken (points to removed python3.11): `rm -rf vtmp` and let make recreate it.
 - Local lint = CI lint: `make check`, `make format`, `make mypy` (venv, ruff 0.17.8, mypy 2.5.0, whoisdomain/ only).
   The system ruff is 0.17.2 and reports different rules: use the venv / pinned version.
 - CI tests (offline unless noted), from the repo root with the package importable (`PYTHONPATH=.` or installed):
