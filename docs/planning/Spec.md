@@ -167,6 +167,8 @@ The whois (cli) path is out of scope unless stated.
   whoisdomain-cli.md (current output, usage text from `-h`, exit codes), Updates.md points to the README for 2.x,
   Authors.md link fixed. docs/index.html and docs/_config.yml removed (GitHub Pages is off: API 404).
 - S17.4 README: v2 wording, whois cli optional (fallback), Python 3.11-3.15.
+- S17.5 docs/Updates.md holds the full release history (1.x and 2.x); at a release the README section of the version
+  is also copied to the end of docs/Updates.md. The release workflow keeps reading the notes from README.md.
 
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
