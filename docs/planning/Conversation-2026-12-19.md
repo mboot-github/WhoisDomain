@@ -38,3 +38,8 @@
 - Usage.md, Features.md, whoisdomain-cli.md rewritten for v2 (live rdap google.com via useTruststore: local proxy);
   Updates.md -> README for 2.x; Authors.md link ../Historical.txt; README v2 / dependency / Python lines.
 - Found: rdap registrant 'REDACTED FOR PRIVACY' with withRedacted=False; stdbuf missing breaks whois fallback. In Plan.
+
+## Full history in docs/Updates.md (branch updates-history)
+- #109 merged. User: Updates.md must have the full history, so the README can later keep only the last 2 releases.
+- The 8 released 2.x sections copied from README to docs/Updates.md (identical); README release procedure: also copy
+  the section to docs/Updates.md. Release workflow unchanged (notes from README).

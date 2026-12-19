@@ -81,6 +81,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T75 | S17.2 | tests/ci_cli.py: -h / --help exit 0, unknown option exit 2, no option exit 1 | CI | pass; master fails |
 | T76 | S17.3 | all relative links in README.md and docs/*.md resolve | local | pass |
 | T77 | S17.3 | Usage.md examples (ParameterContext, kwargs, validTlds, exception classes) run offline | local | pass |
+| T78 | S17.5 | the 8 released 2.x sections in docs/Updates.md are identical to README.md; relative links resolve | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

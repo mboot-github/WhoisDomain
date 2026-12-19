@@ -131,3 +131,5 @@ Repo hygiene (user decision):
       filter seems to apply to whois only; check and decide (found while writing Usage.md, 2026-12-19)
 - [ ] whois fallback without `stdbuf` on PATH fails with "stdbuf: failed to execute process" (seen locally on a
       lookup where rdap failed): check when stdbuf is used and whether to fall back to plain whois
+- [x] docs/Updates.md full history incl. 2.x (branch updates-history, S17.5, T78)
+- [ ] Later (user): drop the README release sections except the 2 most recent (docs/Updates.md has them all)
