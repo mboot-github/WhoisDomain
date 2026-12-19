@@ -144,3 +144,5 @@
   -f skips non-.txt files silently.
 - main() split (runPrintAndExit, setGlobals, runFiles) for ruff complex-structure; ruff 0.17.8 + mypy clean.
 - Baseline vs branch outputs compared (T98); ci_cli.checkArgparse fails on master main.py (-D rc 1).
+- #124 CI green (8 jobs; checkArgparse ok on 3.11-3.15), merged; master CI green on ffee674.
+- Docs update on branch docs-after-124 (Plan, Handover).
