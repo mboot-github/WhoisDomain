@@ -236,6 +236,13 @@ The whois (cli) path is out of scope unless stated.
   (user decision A: error, no positional domain, decision B), `--rdapOnly` with `--whoisOnly` (mutually exclusive).
 - S25.6 `-h` is the argparse help (decision C), examples in the epilog; docs/whoisdomain-cli.md shows it.
 
+## S26 cli: -R and -f fixes (2026-12-20)
+- S26.1 `-R -d <tld>` prints one line per key: plain values as they are, finders as their regex (R) or arguments
+  (from / to / lookFor, findFirst / section / extract, `split on \n\n`), with `IGNORECASE` only when the rule ignores
+  case; never a function repr. Finders carry `rule` and `ignoreCase` attributes (finders.describe).
+- S26.2 `-f` reads any file name (no .txt filter); a directory or missing path: message on stderr, exit 101.
+  The .txt filter applies only to `-D`; `-D` reads the files in sorted order.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

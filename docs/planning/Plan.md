@@ -70,8 +70,9 @@
       module functions as thin wrappers around a default instance
 - [x] From CLAUDE_TODO: getopt -> argparse in main.py (#124, S25, T95-T98, CI green 3.11-3.15); -D bug fixed;
       user decisions 2026-12-19: A extra words exit 2, B no positional domain, C argparse help (recommended options)
-- [ ] Found in S25 (pre-existing): `-R` prints `<function R.<locals>.reFindAll ...>` instead of the regex
+- [x] Found in S25 (pre-existing): `-R` prints `<function R.<locals>.reFindAll ...>` instead of the regex
       (ShowRuleset expects re.compile reprs); `-f` silently skips a file not ending in .txt (getTestFileOne)
+      -> branch cli-r-f-fix (S26, T99-T101): finders carry rule / ignoreCase, -f any file, -f dir exit 101
 - [ ] Ambiguous dd/mm vs mm/dd dates: per-TLD format needs data on which registries use mm/dd
 - [x] #105 release PR 2.20261218.2: version.py, README section renamed, Docker.md example
 - [x] Release 2.20261218.2 (#105, tag on 3f4f37a): PyPI (wheel + sdist, whodap>=0.2.0, redis extra), Docker Hub

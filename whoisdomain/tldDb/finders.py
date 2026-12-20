@@ -25,6 +25,17 @@ def make_pat(
     return pattern
 
 
+def describe(
+    fn: Callable[..., Any],
+    rule: str,
+    *,
+    ignoreCase: bool,
+) -> None:
+    # readable form of a finder for the cli -R (ShowRuleset): the closure repr says nothing
+    fn.__dict__["rule"] = rule
+    fn.__dict__["ignoreCase"] = ignoreCase
+
+
 def newLineSplit(
     *,
     ignoreCase: bool = True,
@@ -38,6 +49,7 @@ def newLineSplit(
         pattern = make_pat(reStr, flags)
         return pattern.split(whoisStr)
 
+    describe(xNewlineSplit, r"split on \n\n", ignoreCase=ignoreCase)
     return xNewlineSplit
 
 
@@ -55,6 +67,7 @@ def R(
         pattern = make_pat(reStr, flags)
         return pattern.findall(textStr)
 
+    describe(reFindAll, reStr, ignoreCase=ignoreCase)
     return reFindAll
 
 
@@ -102,6 +115,11 @@ def findFromToAndLookFor(
 
         return p3.findall(t3)
 
+    describe(
+        xFindFromToAndLookFor,
+        f"from {fromStr} to {toStr} lookFor {lookForStr}",
+        ignoreCase=ignoreCase,
+    )
     return xFindFromToAndLookFor
 
 
@@ -191,6 +209,11 @@ def findFromToAndLookForWithFindFirst(
 
         return re.findall(lookForStr, t3, flags=flags)
 
+    describe(
+        xFindFromToAndLookForWithFindFirst,
+        f"findFirst {findFirst} from {fromStr} to {toStr} lookFor {lookForStr}",
+        ignoreCase=ignoreCase,
+    )
     return xFindFromToAndLookForWithFindFirst
 
 
@@ -229,4 +252,9 @@ def findInSplitedLookForHavingFindFirst(
                 return re.findall(extract, section, flags=flags)
         return []
 
+    describe(
+        xfindInSplitedLookForHavingFindFirst,
+        f"findFirst {findFirst} section {lookForStr} extract {extract}",
+        ignoreCase=ignoreCase,
+    )
     return xfindInSplitedLookForHavingFindFirst
