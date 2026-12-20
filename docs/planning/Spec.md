@@ -250,6 +250,17 @@ The whois (cli) path is out of scope unless stated.
   `-d` values are still shown; exit 1 if any value had no ruleset, else 0.
 - S27.3 `filterTldToSupportedPattern` accepts a one-label list (`["com"]` -> `com`, unknown -> None), no IndexError.
 
+## S28 ZZ whois servers vs IANA (2026-12-20)
+- S28.1 A ZZ `_server` that differs from the IANA whois name is changed to the IANA name when IANA's server answers
+  for the tld and the ZZ one does not ("tld not supported", "does not exist", timeout): 42 tlds, live check 2026-12-20.
+- S28.2 Same backend (one CNAME chain reaches the other name, or the A/AAAA sets overlap): the IANA name is used,
+  without a live check (101 tlds); the IANA name follows a backend move.
+- S28.3 Kept when the live check is unclear (both fail, or IANA's server fails): sd, xn--55qw42g, xn--zfr164b,
+  xn--ses554g, xn--yfro4i67o.
+- S28.4 gf / mq: IANA's server is AFNIC; they extend `fr` (AFNIC format), not `si`.
+- S28.5 analizer/serverDiff.py: DNS classes A-E (CNAME chain, public resolvers) and `--live` port 43 check with a
+  delay per backend (final CNAME name), answers saved in a directory.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.
@@ -272,3 +283,4 @@ The whois (cli) path is out of scope unless stated.
 - S10.12 investigateTld: a name resolves when the system resolver, 1.1.1.1 or 9.9.9.9 answers (a local resolver
   gave NXDOMAIN for whois.nic.mw); `_privateRegistry` entries are reported only when the IANA whois name resolves,
   not by processRow (`# MISSING`).
+- S10.13 investigateTld.py runs its report only as a script (`if __name__ == "__main__"`): serverDiff.py imports it.

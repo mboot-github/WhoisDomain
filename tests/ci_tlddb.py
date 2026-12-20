@@ -148,10 +148,26 @@ def checkDeadWhois() -> None:
     check("mw / sx keep their whois server", kept, expected={"mw": "whois.nic.mw", "sx": "whois.sx"})
 
 
+def checkMovedServers() -> None:
+    # S28: ZZ servers that no longer serve the tld ("tld not supported", "does not exist", timeout); IANA's answers (live 2026-12-20)
+    moved = {
+        "whois.nic.{}": "bar blog fun host online press rest site space store tech uno website audio blackfriday christmas"
+        " diet flowers guitars help hosting photo tattoo creditunion gives nokia",
+        "whois.registry.click": "feedback forum country diy food hiv lifestyle living property sexy trust vana",
+    }
+    want = {t: srv.format(t) for srv, tlds in moved.items() for t in tlds.split()}
+    want |= {"gift": "whois.registry.gift", "bf": "whois.registre.bf", "gf": "whois.nic.gf", "mq": "whois.nic.mq"}
+    tldRe = whoisdomain.get_TLD_RE()
+    got = {t: tldRe[t].get("_server") for t in want}
+    check(f"{len(want)} moved servers as in IANA", {t: s for t, s in got.items() if s != want[t]}, expected={})
+    check("gf / mq parse like fr (AFNIC)", [t for t in ("gf", "mq") if whoisdomain.ZZ[t].get("extend") != "fr"], expected=[])
+
+
 def main() -> None:
     checkReserved()
     checkRdapOnly()
     checkDeadWhois()
+    checkMovedServers()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

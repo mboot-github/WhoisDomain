@@ -61,8 +61,16 @@
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [x] Remote branches merged in #112-#123 deleted (user, 2026-12-19)
 - [ ] Remote branch cli-argparse merged (#124), user to delete
-- [ ] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
-      check with live lookups before changing (rate limits)
+- [x] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
+      check with live lookups before changing (rate limits) -> branch zz-server-diff (S28, T105-T108): 148 differ;
+      CNAME chain: 101 same backend -> IANA name; 47 live: 42 moved to IANA's server, 5 kept (sd, 3 cn IDN, sg IDN)
+- [ ] Found in S28: ~240 tlds without whois at IANA (rdap only; academy, juegos, apple, desi, ...) keep a ZZ server
+      (whois.donuts.co 236 x) that answers "TLD is not supported": make them private like S24.1 (rdap only)? user decision
+- [ ] Found in S28: unicode alias keys override the punycode entry (tldInfo._initOne registers the punycode form
+      without the override check): онлайн -> xn--80asehdb loses its _server; 新闻 / 网址 / 联通 give whois.gtld.knet.cn
+      instead of whois.nic.<tld>. Fix: punycode key wins, or drop the alias keys (S6.4: not needed)
+- [ ] S28.3 kept: sd (both servers time out), xn--55qw42g / xn--zfr164b (test domain conac.cn is not in the tld),
+      xn--ses554g (IANA server timeout), xn--yfro4i67o (both error codes): recheck later
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
       ~220 ms import, 4 entry points + lock + merge order to handle. Next candidate was lazy `tld` import:
       done below

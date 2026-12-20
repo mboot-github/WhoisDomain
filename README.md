@@ -195,3 +195,10 @@ see the Analizer directory and `make suggest`.
   nothing); `--rdapOnly` with `--whoisOnly` and words without an option (`whoisdomain google.com`) now exit 2 with a
   message (were accepted, or ignored with exit 1); `-h` shows the argparse help. Print-and-exit options act in a fixed
   order (-h, -V, -S, -T, -C), no longer in argument order; `-f` wins over `-a` / `-r` / `-t` wherever it is
+- cli: `-R` shows the regex (or finder arguments) of each rule instead of `<function ...>`, and works with a domain
+  (`-R -d google.com` shows the rules of `com`); an unsupported tld gives a message and exit 1. `-f` reads any file
+  name (only `-D` keeps the `.txt` filter)
+- whois servers: 42 tlds whose ZZ server no longer serves them ("tld not supported" at the old uniregistry / tucows /
+  afilias / donuts names, "does not exist" at centralnic) now use the server IANA lists (checked live), e.g. `.fun`,
+  `.online`, `.store`, `.tech`, `.audio`, `.help`, `.sexy`; `.gf` / `.mq` moved to AFNIC (fr format). 101 more use
+  the IANA name of the same backend

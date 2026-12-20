@@ -108,6 +108,10 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T102 | S27.1 | ci_cli.checkRuleset: -R -d COM == -R -d com; google.com, www.bbc.co.uk, nic.рф = header + rules of com / co.uk / xn--p1ai; fails on master (COM empty) | CI + local | pass |
 | T103 | S27.2 | ci_cli: -R -d foo.unknowntld -> exit 1, stdout empty, message on stderr; -R -d com -d unknowntld -> com rules, exit 1 | CI + local | pass |
 | T104 | S27.3 | ci_cli: filterTldToSupportedPattern(["com"]) == "com", (["nope"]) is None; ruff 0.17.8, mypy --strict, ci tests, bin/test.sh 60/0 | CI + local | pass |
+| T105 | S28.5 | analizer/serverDiff.py on master ZZ: 148 differ, A=91 B=10 C=47 D=0 E=0; after the change: 5 differ, all C | local | pass |
+| T106 | S28.1, S28.3 | serverDiff.py --live (port 43, 5 s per backend): 47 C tlds; ZZ answer "tld not supported" / "does not exist" / timeout for 40, IANA answers with the nic.<tld> record; gf / mq old JWhoisServer data; 5 unclear | local | pass |
+| T107 | S28.1, S28.4 | saved IANA answers parsed offline (TEST_WHOIS_PYTHON) for the 42: name, registrar, creation, expiration, name servers all set; testdata nic.fun, nic.audio, nic.gf, nic.creditunion; bin/test.sh 64/0 | CI + local | pass |
+| T108 | S28.1, S28.4 | tests/ci_tlddb.checkMovedServers: 42 tlds have IANA's server; gf / mq extend fr | CI | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

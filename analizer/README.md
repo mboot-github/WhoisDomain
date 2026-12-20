@@ -21,3 +21,8 @@ run make
 - `investigateTld.py` also reports `_privateRegistry` entries for which IANA now names a whois server, ZZ `_server`
   names that do not resolve, and differences between the ZZ `_reserved` entries and the IANA special-use registry
   (`specialUse.py`).
+- `serverDiff.py` (needs `IanaDb.sqlite`): ZZ `_server` names that differ from the IANA whois name. It follows the
+  CNAME chain of both names (system resolver, 1.1.1.1, 9.9.9.9) and sorts them into classes: A same backend, B same addresses,
+  C different, D IANA name dead, E ZZ name dead. `--live` asks both servers on port 43 for C and E (or `--tld X`, repeatable)
+  for the tld's own `_test` (else `nic.<tld>`), with `--delay` seconds (default 5) between two queries to one backend.
+  The answers go to `--out` (default `serverDiff.out/`, not in git): `vtmp/bin/python serverDiff.py --live --out /tmp/<dir>`.

@@ -1,0 +1,94 @@
+%%
+%% This is the AFNIC Whois server.
+%%
+%% complete date format: YYYY-MM-DDThh:mm:ssZ
+%%
+%% Rights restricted by copyright.
+%% See https://www.afnic.fr/en/domain-names-and-support/everything-there-is-to-know-about-domain-names/find-a-domain-name-or-a-holder-using-whois/
+%%
+%%
+
+domain:                        nic.gf
+status:                        ACTIVE
+eppstatus:                     serverTransferProhibited
+eppstatus:                     serverDeleteProhibited
+hold:                          NO
+holder-c:                      ANO00-FRNIC
+admin-c:                       CTC6788001-FRNIC
+tech-c:                        CTC6788001-FRNIC
+registrar:                     Registry Operations
+Expiry Date:                   2027-07-01T00:00:00Z
+created:                       2009-07-01T00:00:00Z
+last-update:                   2026-11-26T13:34:33.941851Z
+source:                        FRNIC
+
+nserver:                       ns4.nic.fr
+nserver:                       ns6.ext.nic.fr
+nserver:                       ns7.ext.nic.fr
+source:                        FRNIC
+
+key1-tag:                      30098
+key1-algo:                     13 [ECDSAP256SHA256]
+key1-dgst-t:                   2 [SHA256]
+key1-dgst:                     f001c22d3fef7b836241284698ff9e43209f39948b7f04abf3d3cdd176e7fa65
+source:                        FRNIC
+
+registrar:                     Registry Operations
+address:                       AFNIC
+address:                       immeuble le Stephenson
+address:                       1, rue Stephenson
+address:                       78180 Montigny-Le-Bretonneux
+country:                       FR
+phone:                         +33.139308300
+fax-no:                        +33.139308301
+e-mail:                        support@afnic.fr
+website:                       https://www.afnic.fr
+anonymous:                     No
+registered:                    2014-07-29T15:35:33Z
+source:                        FRNIC
+
+nic-hdl:                       ANO00-FRNIC
+type:                          PERSON
+contact:                       Registry Contact
+address:                       7 avenue du 8 Mai 1945
+address:                       78260 Guyancourt
+country:                       FR
+phone:                         +33.139308300
+e-mail:                        support@nic.fr
+registrar:                     Registry Operations
+anonymous:                     YES
+remarks:                       -------------- WARNING --------------
+remarks:                       While the registrar knows him/her,
+remarks:                       this person chose to restrict access
+remarks:                       to his/her personal data. So PLEASE,
+remarks:                       don't send emails to Ano Nymous. This
+remarks:                       address is bogus and there is no hope
+remarks:                       of a reply.
+remarks:                       -------------- WARNING --------------
+obsoleted:                     NO
+eppstatus:                     associated
+eppstatus:                     active
+eligstatus:                    not identified
+reachstatus:                   not identified
+source:                        FRNIC
+
+nic-hdl:                       CTC6788001-FRNIC
+type:                          ORGANIZATION
+contact:                       Afnic Backend Registry Operator
+address:                       Afnic Backend Registry Operator
+address:                       7 avenue du 8 Mai 1945
+address:                       78260 Guyancourt
+country:                       FR
+phone:                         +33.139308300
+e-mail:                        support@nic.fr
+registrar:                     Registry Operations
+anonymous:                     NO
+obsoleted:                     NO
+eppstatus:                     associated
+eppstatus:                     active
+eligstatus:                    not identified
+reachstatus:                   not identified
+source:                        FRNIC
+
+>>> Last update of WHOIS database: 2026-12-20T11:52:36.649688Z <<<
+

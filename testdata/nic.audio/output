@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.audio >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.audio'
+tld                str               'audio'
+registrar          str               'XYZ.com, LLC'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               ''
+status             str               'serverRenewProhibited https://icann.org/epp#serverRenewProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited', 'serverRenewProhibited https://icann.org/epp#serverRenewProhibited', 'serverTransferProhibited https://icann.org/epp#serverTransferProhibited', 'serverUpdateProhibited https://icann.org/epp#serverUpdateProhibited']
+emails             list              ['xyz_abuse@gen.xyz']
+name_servers       list              ['a.nic.audio', 'b.nic.audio', 'c.nic.audio', 'd.nic.audio']
+dnssec             bool              True
+updated_date       datetime.datetime 2026-09-10 00:04:52
+expiration_date    datetime.datetime 2027-09-16 23:59:59
+creation_date      datetime.datetime 2013-09-16 14:21:26
+_rdap_             dict              {}
+__lookup__         str               'whois'
