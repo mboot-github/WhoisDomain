@@ -65,3 +65,9 @@
 - 236 ZZ lines -> `{"_privateRegistry": True}` with comment; `_donuts` kept with comment. ci_tlddb.checkDonutsRdapOnly
   (fails 3 on master ZZ). All ci tests, bin/test.sh 64/0, ruff, mypy ok; serverDiff 5 differ (unchanged).
 - Open: other ~120 rdap-only tlds with a ZZ server (later, same live check).
+- #132 CI green (8 jobs), user merged; master = 4f69d9d.
+
+## Crosscheck + handover (branch docs-after-132)
+- S29 vs code: 236 marked lines, all private, no tld with whois.donuts.co; ci_tlddb all ok; serverDiff 5 differ.
+  Plan: S29 ticked; open: other ~120 rdap-only tlds, unicode alias override, S28.3 kept 5.
+- Handover.md rewritten. Scratchpad cleaned (venv, live answers).
