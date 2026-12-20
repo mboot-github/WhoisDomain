@@ -51,3 +51,9 @@
 - investigateTld.py: xMain() only under __main__ (serverDiff imports makeResolvers).
 - Found: ~240 rdap-only tlds keep whois.donuts.co etc. ("TLD is not supported"); unicode alias keys override punycode
   entries (онлайн, 新闻, 网址, 联通). Both in Plan, not changed.
+- #130 CI green (8 jobs), user merged; master = 1e352a5.
+
+## Crosscheck + handover (branch docs-after-130)
+- S28 vs code: serverDiff on master: 5 differ, all C = the 5 kept of S28.3; ci_tlddb all ok (42 moved, gf / mq fr);
+  testdata 4 added. Plan: #130 ticked; open: rdap-only donuts tlds, unicode alias override, 5 kept (recheck).
+- Handover.md rewritten. Scratchpad cleaned (venv, live answers).

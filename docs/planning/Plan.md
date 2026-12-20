@@ -62,8 +62,9 @@
 - [x] Remote branches merged in #112-#123 deleted (user, 2026-12-19)
 - [ ] Remote branch cli-argparse merged (#124), user to delete
 - [x] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
-      check with live lookups before changing (rate limits) -> branch zz-server-diff (S28, T105-T108): 148 differ;
+      check with live lookups before changing (rate limits) -> #130 (branch zz-server-diff, S28, T105-T108): 148 differ;
       CNAME chain: 101 same backend -> IANA name; 47 live: 42 moved to IANA's server, 5 kept (sd, 3 cn IDN, sg IDN)
+      CI green. Crosscheck 2026-12-20: serverDiff on master = 5 differ (the kept C), ci_tlddb ok, S28 = code
 - [ ] Found in S28: ~240 tlds without whois at IANA (rdap only; academy, juegos, apple, desi, ...) keep a ZZ server
       (whois.donuts.co 236 x) that answers "TLD is not supported": make them private like S24.1 (rdap only)? user decision
 - [ ] Found in S28: unicode alias keys override the punycode entry (tldInfo._initOne registers the punycode form
