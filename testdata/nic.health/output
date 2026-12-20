@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.health >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.health'
+tld                str               'health'
+registrar          str               'DotHealth LLC'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               'US'
+status             str               'serverTransferProhibited https://icann.org/epp#serverTransferProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited', 'serverTransferProhibited https://icann.org/epp#serverTransferProhibited', 'serverUpdateProhibited https://icann.org/epp#serverUpdateProhibited']
+emails             list              []
+name_servers       list              ['ns1.dns.nic.health', 'ns2.dns.nic.health', 'ns3.dns.nic.health', 'ns4.dns.nic.health', 'ns5.dns.nic.health', 'ns6.dns.nic.health']
+dnssec             bool              True
+updated_date       datetime.datetime 2026-10-15 22:23:56
+expiration_date    datetime.datetime 2027-08-08 23:59:59
+creation_date      datetime.datetime 2013-08-09 23:52:24
+_rdap_             dict              {}
+__lookup__         str               'whois'

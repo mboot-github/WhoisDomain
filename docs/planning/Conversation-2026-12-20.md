@@ -71,3 +71,12 @@
 - S29 vs code: 236 marked lines, all private, no tld with whois.donuts.co; ci_tlddb all ok; serverDiff 5 differ.
   Plan: S29 ticked; open: other ~120 rdap-only tlds, unicode alias override, S28.3 kept 5.
 - Handover.md rewritten. Scratchpad cleaned (venv, live answers).
+
+## Other rdap-only tlds (branch rdap-only-rest)
+- User: "can we plan: live check the other ~120 rdap-only tlds"; plan accepted unchanged.
+- 134 tlds (IanaDb 2026-12-19: no whois, ZZ server, not private). Live port 43, 3 s per backend (~25 min, many
+  15 s timeouts). "Network is unreachable" = IPv4 failed, then IPv6 (no route here); retry IPv4 only: timeout /
+  refused on 3 backends (gmo 118.27.94.84, nic.br 200.160.2.70, 213.248.243.x for 64 whois.nic.<tld>);
+  gmo / nic.br answer on 80 / 443. rdap needs useTruststore here (proxy CA); answers for amazon, desi (EBERO), ...
+- 127 private + 7 unicode alias keys (alias overrides punycode); kept cd et sl za uk kred health, testdata added.
+- ci_tlddb.checkRdapOnlyRest (words() helper; ruff SIM905 flags literal .split()). All ci tests, 69/0, lint ok.

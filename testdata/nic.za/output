@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.za >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.za'
+tld                str               'za'
+registrar          str               '.ZADNA'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               '.ZA Domain Name Authority'
+registrant_country str               'ZA'
+status             str               'ok https://icann.org/epp#ok'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ok https://icann.org/epp#ok']
+emails             list              ['dnsadmin@zadna.org.za']
+name_servers       list              ['ns1.dns.net.za', 'ns1.dnservices.co.za', 'ns2.dns.business', 'nsp.netnod.se']
+dnssec             bool              False
+updated_date       datetime.datetime 2019-07-16 10:14:49
+expiration_date    datetime.datetime 2999-12-30 22:00:00
+creation_date      datetime.datetime 2017-06-15 07:33:10
+_rdap_             dict              {}
+__lookup__         str               'whois'
