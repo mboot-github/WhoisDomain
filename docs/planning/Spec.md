@@ -261,6 +261,13 @@ The whois (cli) path is out of scope unless stated.
 - S28.5 analizer/serverDiff.py: DNS classes A-E (CNAME chain, public resolvers) and `--live` port 43 check with a
   delay per backend (final CNAME name), answers saved in a directory.
 
+## S29 rdap-only Donuts tlds (2026-12-20)
+- S29.1 The 236 tlds with ZZ server whois.donuts.co (IANA: no whois, rdap.identitydigital.services) are private
+  registries (`{"_privateRegistry": True}`, as S24.1): live port 43 check 2026-12-20, whois.donuts.co and
+  whois.identitydigital.services answer "TLD is not supported." for nic.<tld> of all 236.
+- S29.2 Default query: rdap answers; `whoisOnly`: WhoisPrivateRegistryError, no whois command. charity / foundation /
+  gives keep whois.nic.<tld> (S28); `ZZ["_donuts"]` kept (external dicts may extend it), no tld uses whois.donuts.co.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.
