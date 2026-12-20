@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-19, after #124)
+# Handover (snapshot 2026-12-20, after #126)
 
 ## State
-- master = ffee674 (#124 cli argparse), after #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = bc42b7f (#126 cli -R / -f), after #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -16,16 +16,21 @@
 - #124 cli: argparse instead of getopt (S25, T95-T98): -D fixed (did nothing), repeatable -f/-d/-D deduplicated,
   exit 2 for --rdapOnly + --whoisOnly and words without an option, argparse help in docs/whoisdomain-cli.md.
   Open decisions A-C were not answered: recommended options taken (A exit 2, B no positional domain, C argparse help).
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-argparse merged, still on remote (user deletes);
-  the other merged branches are gone. Local: master + this docs branch `docs-after-124`.
+- #126 cli fixes (S26, T99-T101): `-R -d <tld>` prints the regex / finder arguments (finders.describe sets `rule`,
+  `ignoreCase` in the function `__dict__`), IGNORECASE only when the rule ignores case; `-f` reads any file name,
+  `.txt` filter only for `-D` (sorted); `-f <dir>` exit 101. Open question (IGNORECASE suffix) not answered: that choice taken.
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix merged, still on remote (user deletes).
+  Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
+  + this docs branch `docs-after-126`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-124` (Plan + Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-126` (Plan + Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
-1. Pick next: cli bugs found in S25 (`-R` prints function reprs, `-f` skips non-.txt files silently), 46 server-name
-   differences (live check), parser gaps (nic.mw), mocked-HTTP tests T9-T13, client class. Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
+1. Pick next: `-R` with a domain (google.com) or unknown tld prints nothing, exit 0 (found in crosscheck, Plan);
+   46 server-name differences (live check), parser gaps (nic.mw), mocked-HTTP tests T9-T13, client class.
+   Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Next release: copy its README section to docs/Updates.md (S17.5) and drop the oldest README release section (S17.6).
 3. Analyzer: `cd analizer; rm IanaDb.sqlite; make IanaDb.sqlite; make test` -> report in analizer/1 (stderr in 2).
 4. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
@@ -43,8 +48,8 @@
 - `vtmp/` venv is broken (points to removed python3.11): `rm -rf vtmp` and let make recreate it.
 - Local lint = CI lint: `make check`, `make format`, `make mypy` (venv, ruff 0.17.8, mypy 2.5.0, whoisdomain/ only).
   The system ruff is 0.17.2 and reports different rules: use the venv / pinned version.
-- tests/ci_cli.py needs `whoisdomain` on PATH: locally `pip install .` in a scratch venv, PATH=<venv>/bin:$PATH,
-  run from outside the repo; checkArgparse uses test2.py + TEST_WHOIS_PYTHON=<repo>/testdata.
+- tests/ci_cli.py needs `whoisdomain` on PATH: locally `pip install -e .` in a scratch venv, PATH=<venv>/bin:$PATH;
+  run it as `python tests/ci_cli.py` (REPO comes from __file__: a copy elsewhere breaks test2.py paths); checkArgparse uses test2.py + TEST_WHOIS_PYTHON=<repo>/testdata.
 - CI tests (offline unless noted), from the repo root with the package importable (`PYTHONPATH=.` or installed):
   `tests/ci_rdap_registrar.py`, `tests/ci_idn.py`, `tests/ci_cli.py` (needs `whoisdomain` on PATH),
   `tests/ci_parse.py`, `tests/ci_package.py`, `tests/ci_lookup.py` (fake whois via `cmd=`), live: `tests/ci_live_lookup.py`.
@@ -69,9 +74,11 @@
 - docs/planning Spec/Tests numbers collide between parallel branches: renumber on rebase.
 - Company proxy CA lacks critical basicConstraints: Python >= 3.13 rejects it (rdap, pip in containers, apk).
 - Tests that query offline must reset the global cache (`doWhoisCommand.CACHE_STUB`), else an earlier answer is used.
+- New finder in tldDb/finders.py: call `describe(fn, rule, ignoreCase=...)` before returning it, else `-R` shows only its name.
 - Invalid domains now raise `WhoisInvalidDomainError` (base WhoisExceptionError) also for HA (simplistic=False).
 
 ## Files to read first
 - `docs/planning/Plan.md` (Next, Repo review R4-R18), `Spec.md` (S8 release, S11 parsing), `Tests.md`
 - `.github/workflows/create-release-from-tag.yml`, `.github/workflows/lint.yml`
+- `whoisdomain/main.py` (cli), `whoisdomain/tldDb/finders.py`
 - `whoisdomain/whoisParser.py`, `handleDateStrings.py`, `idnDomain.py`, `doWhoisCommand.py` (cache, R5)
