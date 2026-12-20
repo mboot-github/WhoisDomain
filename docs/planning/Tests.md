@@ -105,6 +105,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T99 | S26.1 | tests/ci_cli.checkRuleset: -R -d com shows `_test google.com` and the domain_name regex, no `<function`; -R -d at shows `_split split on \n\n` and a findFirst rule; fails on master | CI + local | pass |
 | T100 | S26.2 | ci_cli.checkArgparse: -f d.lst -> google.nl looked up (master: 0 domains); -f on a directory exit 101; -D still skips c.lst | CI + local | pass |
 | T101 | S26 | ruff 0.17.8 check + format, mypy --strict whoisdomain/; ci_parse, ci_fixes, ci_tlddb, ci_idn, ci_package; bin/test.sh 60/0 | local | pass |
+| T102 | S27.1 | ci_cli.checkRuleset: -R -d COM == -R -d com; google.com, www.bbc.co.uk, nic.рф = header + rules of com / co.uk / xn--p1ai; fails on master (COM empty) | CI + local | pass |
+| T103 | S27.2 | ci_cli: -R -d foo.unknowntld -> exit 1, stdout empty, message on stderr; -R -d com -d unknowntld -> com rules, exit 1 | CI + local | pass |
+| T104 | S27.3 | ci_cli: filterTldToSupportedPattern(["com"]) == "com", (["nope"]) is None; ruff 0.17.8, mypy --strict, ci tests, bin/test.sh 60/0 | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

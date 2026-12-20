@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""Offline checks of the whoisdomain command line: short and long options, -I / --IgnoreReturncode, argparse (S25), -R and -f (S26)."""
+"""Offline checks of the whoisdomain command line: short and long options, -I / --IgnoreReturncode, argparse (S25), -R and -f (S26), -R with a domain (S27)."""
 
 import os
 import pathlib
@@ -142,8 +142,21 @@ def checkArgparse() -> None:
     print("ok: -D, -f / -d repeated, -a with -f, -t -r, -f .lst, missing path / -f dir 101, rdapOnly + whoisOnly exit 2, extra word exit 2, --Vers")
 
 
+def runRc(*args: str) -> tuple[int, str, str]:
+    """
+    Run whoisdomain without failing on a non-zero exit.
+
+    Returns:
+        exit code, stdout, stderr
+
+    """
+    # fixed command and options from this file, no untrusted input
+    r = subprocess.run([str(EXE), *args], capture_output=True, text=True, timeout=60, check=False)  # ruff: ignore[subprocess-without-shell-equals-true]
+    return r.returncode, r.stdout.strip(), r.stderr.strip()
+
+
 def checkRuleset() -> None:
-    """S26.1: -R -d com shows the regex of each key, no function repr; strings as they are."""
+    """S26.1, S27: -R shows the regex of each key, no function repr; a domain maps to its tld; unknown tld exit 1."""
     out = run("-R", "-d", "com")
     if "<function" in out:
         print(f"FAIL: -R -d com shows a function repr:\n{out}")
@@ -158,7 +171,23 @@ def checkRuleset() -> None:
     if "_split split on \\n\\n IGNORECASE" not in out.splitlines() or "registrant findFirst " not in out:
         print(f"FAIL: -R -d at: _split or findFirst rule not shown:\n{out}")
         sys.exit(1)
-    print("ok: -R -d com / at show regex and finder arguments")
+
+    com = run("-R", "-d", "com")
+    expect("-R -d COM", run("-R", "-d", "COM"), com)
+    expect("-R -d google.com", run("-R", "-d", "google.com"), f"# google.com -> com\n{com}")
+    couk = run("-R", "-d", "co.uk")
+    expect("-R -d www.bbc.co.uk", run("-R", "-d", "www.bbc.co.uk"), f"# www.bbc.co.uk -> co.uk\n{couk}")
+    rf = run("-R", "-d", "xn--p1ai")
+    expect("-R -d nic.рф", run("-R", "-d", "nic.рф"), f"# nic.рф -> xn--p1ai\n{rf}")
+
+    rc, out, err = runRc("-R", "-d", "foo.unknowntld")
+    expect("-R unknown tld", (rc, out, err), (1, "", "foo.unknowntld: no ruleset (tld not supported)"))
+    rc, out, err = runRc("-R", "-d", "com", "-d", "unknowntld")
+    expect("-R com + unknown tld", (rc, out, err), (1, com, "unknowntld: no ruleset (tld not supported)"))
+
+    expect("filterTldToSupportedPattern one label", whoisdomain.filterTldToSupportedPattern(["com"]), "com")
+    expect("filterTldToSupportedPattern unknown", whoisdomain.filterTldToSupportedPattern(["nope"]), None)
+    print("ok: -R regex / finder arguments; domain -> tld header, COM, co.uk, IDN; unknown tld exit 1; one-label filter")
 
 
 def main() -> None:

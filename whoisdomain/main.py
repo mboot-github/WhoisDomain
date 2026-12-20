@@ -13,6 +13,7 @@ from typing import (
 )
 
 import whoisdomain as whois  # to be compatible with dannycork
+from whoisdomain.idnDomain import domainToAscii
 
 log = logging.getLogger(__name__)
 
@@ -431,11 +432,32 @@ def makeTestAllCurrentTld(
     return rr
 
 
-def ShowRuleset(tld: str) -> None:
-    # one line per key: the regex (or finder arguments) and IGNORECASE when the rule ignores case
+def rulesetKey(arg: str) -> str | None:
+    # -R: the tld key for a tld or a domain (google.com -> com, www.bbc.co.uk -> co.uk, nic.рф -> рф / xn--p1ai)
     rr = whois.get_TLD_RE()
-    if tld not in rr:
-        return
+    name = arg.strip().lower().strip(".")
+    if not name:
+        return None
+    if name in rr:
+        return name
+    try:
+        name = domainToAscii(name)
+    except whois.WhoisExceptionError:
+        return None
+    key = whois.filterTldToSupportedPattern(name.split("."))
+    return key if key in rr else None
+
+
+def ShowRuleset(arg: str) -> bool:
+    # one line per key: the regex (or finder arguments) and IGNORECASE when the rule ignores case;
+    # a domain gets a header line with its tld; an unknown tld: message on stderr, False
+    tld = rulesetKey(arg)
+    if tld is None:
+        print(f"{arg}: no ruleset (tld not supported)", file=sys.stderr)
+        return False
+    if tld != arg.strip().lower().strip("."):
+        print(f"# {arg} -> {tld}")
+    rr = whois.get_TLD_RE()
     for key in sorted(rr[tld].keys()):
         value = rr[tld][key]
         if not callable(value):
@@ -447,6 +469,7 @@ def ShowRuleset(tld: str) -> None:
             continue
         suffix = " IGNORECASE" if getattr(value, "ignoreCase", False) else ""
         print(f"{key} {rule}{suffix}")
+    return True
 
 
 EPILOG = """examples:
@@ -511,7 +534,12 @@ def buildParser(name: str) -> CliParser:
     p.add_argument("-j", "--json", action="store_true", help="print each result as json")
     p.add_argument("-I", "--IgnoreReturncode", action="store_true", help="parse the whois answer even if the whois cli exits with an error code")
     p.add_argument("-p", "--print", action="store_true", help="also print the raw output of the cli whois")
-    p.add_argument("-R", "--Ruleset", action="store_true", help="dump the ruleset for the tld given with -d and exit")
+    p.add_argument(
+        "-R",
+        "--Ruleset",
+        action="store_true",
+        help="dump the ruleset for the tld of each -d (a tld or a domain) and exit; exit 1 if a tld is not supported",
+    )
     p.add_argument("-C", "--Cleanup", metavar="FILE", help="run the cleanup of whois.query on the file, print it and exit")
     only = p.add_mutually_exclusive_group()
     only.add_argument("--rdapOnly", action="store_true", help="only use rdap (https); default: rdap first, whois as fallback")
@@ -643,9 +671,8 @@ def main() -> None:
 
     domains = unique(args.domain)
     if Ruleset and domains:
-        for domain in domains:
-            ShowRuleset(domain)
-        sys.exit(0)
+        found = [ShowRuleset(domain) for domain in domains]
+        sys.exit(0 if all(found) else 1)
 
     if TestAllTld:
         # -t: only the _test entries, not the default meta.tld

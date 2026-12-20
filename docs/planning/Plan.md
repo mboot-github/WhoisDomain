@@ -74,8 +74,9 @@
       (ShowRuleset expects re.compile reprs); `-f` silently skips a file not ending in .txt (getTestFileOne)
       -> #126 (branch cli-r-f-fix, S26, T99-T101): finders carry rule / ignoreCase, -f any file, -f dir exit 101;
       CI green 3.11-3.15. Crosscheck 2026-12-20: S26 = code; all 13560 callable rules have `rule` (none fall back)
-- [ ] Found in crosscheck S26 (pre-existing): `-R -d google.com` / unknown tld prints nothing, exit 0: take the tld
-      of a domain, message + exit 1 for an unknown tld
+- [x] Found in crosscheck S26 (pre-existing): `-R -d google.com` / unknown tld prints nothing, exit 0: take the tld
+      of a domain, message + exit 1 for an unknown tld -> branch cli-ruleset-domain (S27, T102-T104); also
+      filterTldToSupportedPattern IndexError on one label fixed
 - [ ] Ambiguous dd/mm vs mm/dd dates: per-TLD format needs data on which registries use mm/dd
 - [x] #105 release PR 2.20261218.2: version.py, README section renamed, Docker.md example
 - [x] Release 2.20261218.2 (#105, tag on 3f4f37a): PyPI (wheel + sdist, whodap>=0.2.0, redis extra), Docker Hub
