@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.fun >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.fun'
+tld                str               'fun'
+registrar          str               'Radix Technologies Inc. SEZC / CO Services Cayman Limited'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               ''
+status             str               'serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited', 'serverRenewProhibited https://icann.org/epp#serverRenewProhibited', 'serverTransferProhibited https://icann.org/epp#serverTransferProhibited', 'serverUpdateProhibited https://icann.org/epp#serverUpdateProhibited']
+emails             list              ['admin@radix.emai']
+name_servers       list              ['ns03.trs-dns.com', 'ns03.trs-dns.net']
+dnssec             bool              True
+updated_date       datetime.datetime 2026-12-10 00:02:50.565000
+expiration_date    datetime.datetime 2027-10-25 23:59:59
+creation_date      datetime.datetime 2016-10-25 11:48:07
+_rdap_             dict              {}
+__lookup__         str               'whois'

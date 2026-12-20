@@ -162,4 +162,5 @@ def xMain() -> None:
     report_special_use()
 
 
-xMain()
+if __name__ == "__main__":
+    xMain()

@@ -34,3 +34,20 @@
   keys have a ruleset (no key found by filterTldToSupportedPattern without one). `-R -d localhost` shows the reserved
   entry (it is a key): fine.
 - Plan: #128 ticked. Handover.md rewritten. Scratch venv removed.
+- #129 merged, master = 80ecca9.
+
+## ZZ servers vs IANA, live check (branch zz-server-diff, S28)
+- User: plan the 46 server-name differences live check; "often following the cname chain helps". Plan in sidebar;
+  user: "Start the plan". Open questions not answered: defaults taken (same backend -> IANA name; live from this host).
+- Recount: 148 tlds differ by name (the 46 = differing IPs, list not saved). analizer/serverDiff.py: CNAME chain on
+  system + 1.1.1.1 + 9.9.9.9 -> A=91 same backend, B=10 same IPs (knet / zdns), C=47, no dead names.
+- No whois cli on this host: port 43 via socket; port 43 works behind the proxy.
+- First live run used inherited `_test` google.com (extend com): useless; now the tld's own `_test`, else nic.<tld>.
+- Live: uniregistry / tucows / afilias / donuts names answer "Tld not supported" (while giving a "Domain Name:" line),
+  centralnic "does not exist", nic.bf timeout; IANA servers give the nic.<tld> record. gf / mq: mediaserv JWhoisServer
+  with old data, IANA = AFNIC (fr format). 42 changed, 5 kept.
+- Saved IANA answers parsed offline: all fields set. 4 added to testdata.
+- A/B (101): `_server` set to the IANA name; serverDiff after: 5 differ (the kept C).
+- investigateTld.py: xMain() only under __main__ (serverDiff imports makeResolvers).
+- Found: ~240 rdap-only tlds keep whois.donuts.co etc. ("TLD is not supported"); unicode alias keys override punycode
+  entries (онлайн, 新闻, 网址, 联通). Both in Plan, not changed.

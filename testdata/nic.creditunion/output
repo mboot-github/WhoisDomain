@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.creditunion >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.creditunion'
+tld                str               'creditunion'
+registrar          str               'DotCoop'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'DootCoop'
+registrant_country str               'GB'
+status             str               'serverUpdateProhibited https://icann.org/epp#serverUpdateProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['serverDeleteProhibited https://icann.org/epp#serverDeleteProhibited', 'serverTransferProhibited https://icann.org/epp#serverTransferProhibited', 'serverUpdateProhibited https://icann.org/epp#serverUpdateProhibited']
+emails             list              ['whois@registry.coop']
+name_servers       list              ['ns03.trs-dns.com', 'ns03.trs-dns.net']
+dnssec             bool              True
+updated_date       datetime.datetime 2024-02-27 17:29:22.261000
+expiration_date    datetime.datetime 2031-02-18 19:38:26.913000
+creation_date      datetime.datetime 2021-02-18 19:38:26.913000
+_rdap_             dict              {}
+__lookup__         str               'whois'

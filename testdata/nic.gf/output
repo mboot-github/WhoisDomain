@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.gf >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.gf'
+tld                str               'gf'
+registrar          str               'Registry Operations'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'Registry Contact'
+registrant_country str               'FR'
+status             str               'ACTIVE'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ACTIVE', 'active', 'associated', 'not identified', 'serverDeleteProhibited', 'serverTransferProhibited']
+emails             list              ['support@afnic.fr', 'support@nic.fr']
+name_servers       list              ['ns4.nic.fr', 'ns6.ext.nic.fr', 'ns7.ext.nic.fr']
+dnssec             bool              False
+updated_date       datetime.datetime 2026-11-26 13:34:33.941851
+expiration_date    datetime.datetime 2027-07-01 00:00:00
+creation_date      datetime.datetime 2009-07-01 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'
