@@ -348,15 +348,9 @@ def testDomains(aList: list[str]) -> None:  # ruff: ignore[complex-structure]
 
 
 def getTestFileOne(fPath: str, fileData: dict[str, Any]) -> None:
-    if not pathlib.Path(fPath).is_file():  # only files
-        return
-
-    if not fPath.endswith(".txt"):  # ending in .txt
-        return
-
-    bName = fPath[:-4]
-    fileData[bName] = []
-    xx = fileData[bName]
+    # -f: any file name; the .txt filter is only for -D (getTestFilesAll)
+    fileData[fPath] = []
+    xx = fileData[fPath]
 
     with pathlib.Path(fPath).open(encoding="utf-8") as f:
         for line in f:
@@ -368,15 +362,14 @@ def getTestFileOne(fPath: str, fileData: dict[str, Any]) -> None:
             if aa[0] not in xx:
                 xx.append(aa[0])
 
-    return
-
 
 def getTestFilesAll(
     tDir: str,
     fileData: dict[str, Any],
 ) -> None:
-    for item in pathlib.Path(tDir).iterdir():
-        getTestFileOne(str(item), fileData)
+    for item in sorted(pathlib.Path(tDir).iterdir()):
+        if item.is_file() and item.name.endswith(".txt"):
+            getTestFileOne(str(item), fileData)
 
 
 def getAllCurrentTld() -> list[str]:
@@ -439,14 +432,21 @@ def makeTestAllCurrentTld(
 
 
 def ShowRuleset(tld: str) -> None:
+    # one line per key: the regex (or finder arguments) and IGNORECASE when the rule ignores case
     rr = whois.get_TLD_RE()
-    if tld in rr:
-        for key in sorted(rr[tld].keys()):
-            rule = f"{rr[tld][key]}"
-            if "re.compile" in rule:
-                rule = rule.split("re.compile(")[1]
-                rule = rule.split(", re.IGNORECASE)")[0]
-            print(key, rule, "IGNORECASE")
+    if tld not in rr:
+        return
+    for key in sorted(rr[tld].keys()):
+        value = rr[tld][key]
+        if not callable(value):
+            print(key, value)
+            continue
+        rule = getattr(value, "rule", None)
+        if rule is None:
+            print(key, getattr(value, "__qualname__", repr(value)).split(".")[0])
+            continue
+        suffix = " IGNORECASE" if getattr(value, "ignoreCase", False) else ""
+        print(f"{key} {rule}{suffix}")
 
 
 EPILOG = """examples:

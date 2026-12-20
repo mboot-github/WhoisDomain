@@ -102,6 +102,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T96 | S25.4-S25.5 | ci_cli: missing -f / -D path exit 101; --rdapOnly + --whoisOnly exit 2 with "not allowed with"; bare word exit 2; -h / --help 0, unknown option 2, no option 1 (kept) | CI + local | pass |
 | T97 | S25.1 | ci_cli: --Vers prints the version; -V / --Version, -S / --SupportedTld, -I kept | CI + local | pass |
 | T98 | S25.1, S25.4 | master vs branch: -T, -S, -V, --Vers, --Supp identical; -R -d com -d nl identical except object addresses; -d google.com -d nic.sx offline identical; bin/test.sh 60/0 | local | pass |
+| T99 | S26.1 | tests/ci_cli.checkRuleset: -R -d com shows `_test google.com` and the domain_name regex, no `<function`; -R -d at shows `_split split on \n\n` and a findFirst rule; fails on master | CI + local | pass |
+| T100 | S26.2 | ci_cli.checkArgparse: -f d.lst -> google.nl looked up (master: 0 domains); -f on a directory exit 101; -D still skips c.lst | CI + local | pass |
+| T101 | S26 | ruff 0.17.8 check + format, mypy --strict whoisdomain/; ci_parse, ci_fixes, ci_tlddb, ci_idn, ci_package; bin/test.sh 60/0 | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

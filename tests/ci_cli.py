@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""Offline checks of the whoisdomain command line: short and long options, -I / --IgnoreReturncode, argparse (S25)."""
+"""Offline checks of the whoisdomain command line: short and long options, -I / --IgnoreReturncode, argparse (S25), -R and -f (S26)."""
 
 import os
 import pathlib
@@ -118,9 +118,16 @@ def checkArgparse() -> None:
         rc, out, _ = runTest2("-t", "-r", "^(sx|win)$")
         expect("-t -r regex", (rc, tested(out)), (0, ["nic.sx", "nic.win"]))
 
+        (lists / "d.lst").write_text("google.nl\n")
+        rc, out, _ = runTest2("-f", str(lists / "d.lst"))
+        expect("-f file not ending in .txt (S26.2)", (rc, tested(out)), (0, ["google.nl"]))
+
         for opt in ("-D", "-f"):
             rc, _, _ = runTest2(opt, str(lists / "missing"))
             expect(f"{opt} missing path rc", rc, 101)
+
+        rc, _, _ = runTest2("-f", d)
+        expect("-f directory rc (S26.2)", rc, 101)
 
     rc, _, err = runTest2("--rdapOnly", "-d", "google.com")
     expect("--rdapOnly with --whoisOnly rc", rc, 2)
@@ -132,7 +139,26 @@ def checkArgparse() -> None:
     expect("extra word rc", rc, 2)
 
     expect("--Vers (prefix of --Version)", run("--Vers"), whoisdomain.getVersion())
-    print("ok: -D, -f / -d repeated, -a with -f, -t -r, missing path 101, rdapOnly + whoisOnly exit 2, extra word exit 2, --Vers")
+    print("ok: -D, -f / -d repeated, -a with -f, -t -r, -f .lst, missing path / -f dir 101, rdapOnly + whoisOnly exit 2, extra word exit 2, --Vers")
+
+
+def checkRuleset() -> None:
+    """S26.1: -R -d com shows the regex of each key, no function repr; strings as they are."""
+    out = run("-R", "-d", "com")
+    if "<function" in out:
+        print(f"FAIL: -R -d com shows a function repr:\n{out}")
+        sys.exit(1)
+    lines = out.splitlines()
+    want = ["_test google.com", "domain_name Domain Name[ \\t]*:(?:[ \\t]*|[ \\t]*\\n[ \\t]+)(\\S[^\\n]*) IGNORECASE"]
+    for w in want:
+        if w not in lines:
+            print(f"FAIL: -R -d com lacks line {w!r}:\n{out}")
+            sys.exit(1)
+    out = run("-R", "-d", "at")
+    if "_split split on \\n\\n IGNORECASE" not in out.splitlines() or "registrant findFirst " not in out:
+        print(f"FAIL: -R -d at: _split or findFirst rule not shown:\n{out}")
+        sys.exit(1)
+    print("ok: -R -d com / at show regex and finder arguments")
 
 
 def main() -> None:
@@ -154,6 +180,7 @@ def main() -> None:
     checkExitCodes()
     checkIgnoreReturncode()
     checkArgparse()
+    checkRuleset()
 
 
 if __name__ == "__main__":
