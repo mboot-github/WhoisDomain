@@ -27,3 +27,10 @@
 - filterTldToSupportedPattern raised IndexError for one label: guarded (`len(dList) > 1`, ruff magic value with 2).
 - docs/whoisdomain-cli.md help block regenerated with COLUMNS=100 (width the existing block matches).
 - New checks fail on master (-R -d COM empty), pass on branch; ruff, mypy, all offline ci tests, bin/test.sh 60/0.
+- #128 CI green (8 jobs), user merged; master = 7417144.
+
+## Crosscheck + handover (branch docs-after-128)
+- Spec S27 vs code: rulesetKey + exit code in main.py, guard in tldInfo.py, T102-T104 in ci_cli. All 1644 ZZ tld
+  keys have a ruleset (no key found by filterTldToSupportedPattern without one). `-R -d localhost` shows the reserved
+  entry (it is a key): fine.
+- Plan: #128 ticked. Handover.md rewritten. Scratch venv removed.

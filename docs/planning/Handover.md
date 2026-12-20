@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-20, after #126)
+# Handover (snapshot 2026-12-20, after #128)
 
 ## State
-- master = bc42b7f (#126 cli -R / -f), after #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 7417144 (#128 cli -R with a domain), after #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -19,17 +19,21 @@
 - #126 cli fixes (S26, T99-T101): `-R -d <tld>` prints the regex / finder arguments (finders.describe sets `rule`,
   `ignoreCase` in the function `__dict__`), IGNORECASE only when the rule ignores case; `-f` reads any file name,
   `.txt` filter only for `-D` (sorted); `-f <dir>` exit 101. Open question (IGNORECASE suffix) not answered: that choice taken.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix merged, still on remote (user deletes).
+- #128 cli -R (S27, T102-T104): `-R -d google.com` -> `# google.com -> com` + com rules; any case; co.uk, IDN
+  (nic.рф -> xn--p1ai); unsupported tld: message on stderr, other -d still shown, exit 1. rulesetKey() in main.py.
+  filterTldToSupportedPattern no IndexError on one label. Open questions not answered: defaults taken (header only when
+  the name differs from the tld, exit 1 not 101).
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain merged, maybe still on
+  remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-126`.
+  + this docs branch `docs-after-128`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-126` (Plan + Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-128` (Plan + Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
-1. Pick next: `-R` with a domain (google.com) or unknown tld prints nothing, exit 0 (found in crosscheck, Plan);
-   46 server-name differences (live check), parser gaps (nic.mw), mocked-HTTP tests T9-T13, client class.
+1. Pick next: 46 server-name differences (live check), parser gaps (nic.mw), mocked-HTTP tests T9-T13, client class.
    Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Next release: copy its README section to docs/Updates.md (S17.5) and drop the oldest README release section (S17.6).
 3. Analyzer: `cd analizer; rm IanaDb.sqlite; make IanaDb.sqlite; make test` -> report in analizer/1 (stderr in 2).
@@ -74,6 +78,8 @@
 - docs/planning Spec/Tests numbers collide between parallel branches: renumber on rebase.
 - Company proxy CA lacks critical basicConstraints: Python >= 3.13 rejects it (rdap, pip in containers, apk).
 - Tests that query offline must reset the global cache (`doWhoisCommand.CACHE_STUB`), else an earlier answer is used.
+- main.py imports domainToAscii from whoisdomain.idnDomain: the package does not export it (mypy --strict attr-defined).
+- docs/whoisdomain-cli.md help block = `COLUMNS=100 whoisdomain -h`, indented 4: regenerate after a help text change.
 - New finder in tldDb/finders.py: call `describe(fn, rule, ignoreCase=...)` before returning it, else `-R` shows only its name.
 - Invalid domains now raise `WhoisInvalidDomainError` (base WhoisExceptionError) also for HA (simplistic=False).
 
