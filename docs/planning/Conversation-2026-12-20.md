@@ -11,3 +11,9 @@
 - ruff: useless `return` at the end of getTestFileOne removed.
 - New ci_cli checks fail on master main.py (function repr; -f d.lst 0 domains), pass on branch. ruff, mypy, ci tests,
   bin/test.sh 60/0 ok. Test venv in the scratchpad (no whoisdomain on PATH locally).
+- #126 CI green (8 jobs), user merged; master = bc42b7f.
+
+## Crosscheck + handover (branch docs-after-126)
+- Spec S26 vs code: describe() in all 5 finders; 13560 callable rules, all with `rule`; .txt filter only in
+  getTestFilesAll; T99-T101 in ci_cli. Plan: #126 ticked; new follow-up: -R with a domain or unknown tld prints nothing.
+- Handover.md rewritten. Scratch venv removed.
