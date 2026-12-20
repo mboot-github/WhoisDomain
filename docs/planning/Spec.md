@@ -243,6 +243,13 @@ The whois (cli) path is out of scope unless stated.
 - S26.2 `-f` reads any file name (no .txt filter); a directory or missing path: message on stderr, exit 101.
   The .txt filter applies only to `-D`; `-D` reads the files in sorted order.
 
+## S27 cli: -R with a domain or an unknown tld (2026-12-20)
+- S27.1 `-R -d X`: X is a tld key (any case, `com`, `co.uk`, `рф`) or a domain; a domain maps to its tld like a
+  query (punycode via domainToAscii, last 2 labels, then last 1) and gets a header line `# <X> -> <tld>`.
+- S27.2 A tld without a ruleset (or an invalid name): `<X>: no ruleset (tld not supported)` on stderr; the other
+  `-d` values are still shown; exit 1 if any value had no ruleset, else 0.
+- S27.3 `filterTldToSupportedPattern` accepts a one-label list (`["com"]` -> `com`, unknown -> None), no IndexError.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

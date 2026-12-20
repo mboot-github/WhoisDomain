@@ -77,7 +77,8 @@ The output of `whoisdomain -h`:
       -I, --IgnoreReturncode
                             parse the whois answer even if the whois cli exits with an error code
       -p, --print           also print the raw output of the cli whois
-      -R, --Ruleset         dump the ruleset for the tld given with -d and exit
+      -R, --Ruleset         dump the ruleset for the tld of each -d (a tld or a domain) and exit; exit
+                            1 if a tld is not supported
       -C, --Cleanup FILE    run the cleanup of whois.query on the file, print it and exit
       --rdapOnly            only use rdap (https); default: rdap first, whois as fallback
       --whoisOnly           only use the whois cli

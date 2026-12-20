@@ -104,9 +104,10 @@ class TldInfo:
     ) -> str | None:
         # we have max 2 levels so first check if the last 2 are in our list
         # tldRegexDb also holds the punycode form of non-ASCII keys (lookups are always punycode)
-        tld = f"{dList[-2]}.{dList[-1]}"
-        if tld in self.zzDictRef or tld in self.tldRegexDb:
-            return tld
+        if len(dList) > 1:
+            tld = f"{dList[-2]}.{dList[-1]}"
+            if tld in self.zzDictRef or tld in self.tldRegexDb:
+                return tld
 
         # if not check if the last item  we have
         tld = f"{dList[-1]}"
