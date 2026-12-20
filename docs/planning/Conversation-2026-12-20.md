@@ -57,3 +57,11 @@
 - S28 vs code: serverDiff on master: 5 differ, all C = the 5 kept of S28.3; ci_tlddb all ok (42 moved, gf / mq fr);
   testdata 4 added. Plan: #130 ticked; open: rdap-only donuts tlds, unicode alias override, 5 kept (recheck).
 - Handover.md rewritten. Scratchpad cleaned (venv, live answers).
+
+## rdap-only Donuts tlds (branch donuts-rdap-only)
+- User: "can we plan: make the rdap-only donuts tlds private"; plan accepted unchanged ("Start the plan").
+- Live port 43, 2 s delay: whois.donuts.co nic.<tld> for 236 tlds + whois.identitydigital.services for 3: all
+  "TLD is not supported.". gi (same backend) still answers.
+- 236 ZZ lines -> `{"_privateRegistry": True}` with comment; `_donuts` kept with comment. ci_tlddb.checkDonutsRdapOnly
+  (fails 3 on master ZZ). All ci tests, bin/test.sh 64/0, ruff, mypy ok; serverDiff 5 differ (unchanged).
+- Open: other ~120 rdap-only tlds with a ZZ server (later, same live check).

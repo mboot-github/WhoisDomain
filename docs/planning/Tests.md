@@ -112,6 +112,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T106 | S28.1, S28.3 | serverDiff.py --live (port 43, 5 s per backend): 47 C tlds; ZZ answer "tld not supported" / "does not exist" / timeout for 40, IANA answers with the nic.<tld> record; gf / mq old JWhoisServer data; 5 unclear | local | pass |
 | T107 | S28.1, S28.4 | saved IANA answers parsed offline (TEST_WHOIS_PYTHON) for the 42: name, registrar, creation, expiration, name servers all set; testdata nic.fun, nic.audio, nic.gf, nic.creditunion; bin/test.sh 64/0 | CI + local | pass |
 | T108 | S28.1, S28.4 | tests/ci_tlddb.checkMovedServers: 42 tlds have IANA's server; gf / mq extend fr | CI | pass |
+| T109 | S29.1 | live port 43 (2 s delay): whois.donuts.co nic.<tld> for 236 tlds + whois.identitydigital.services for academy / email / agency: all 239 "TLD is not supported."; gi on identitydigital still answers | local | pass |
+| T110 | S29.1, S29.2 | tests/ci_tlddb.checkDonutsRdapOnly: 236 marked lines, all private, no tld with whois.donuts.co, nic.academy whoisOnly WhoisPrivateRegistryError, default query rdap answer (fake), charity / foundation / gives kept; master ZZ: 3 fail | CI + local | pass |
+| T111 | S29 | ruff 0.17.8 check + format, mypy --strict; ci_cli, ci_fixes, ci_idn, ci_lookup, ci_package, ci_parse, ci_rdap_registrar, ci_tlddb; bin/test.sh 64/0; serverDiff still 5 differ (S28.3) | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

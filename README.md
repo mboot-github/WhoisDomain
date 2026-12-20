@@ -202,3 +202,7 @@ see the Analizer directory and `make suggest`.
   afilias / donuts names, "does not exist" at centralnic) now use the server IANA lists (checked live), e.g. `.fun`,
   `.online`, `.store`, `.tech`, `.audio`, `.help`, `.sexy`; `.gf` / `.mq` moved to AFNIC (fr format). 101 more use
   the IANA name of the same backend
+- 236 Donuts / Identity Digital tlds (`.academy`, `.agency`, `.email`, ...): whois.donuts.co answers "TLD is not
+  supported" for all of them (checked live) and IANA lists no whois server: marked private registry (rdap only). The
+  default query answers from rdap as before; `whoisOnly=True` gives `WhoisPrivateRegistryError` instead of an empty
+  result

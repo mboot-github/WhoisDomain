@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only and dead-whois tlds (S24) (no network)."""
+"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only and dead-whois tlds (S24), donuts (S29) (no network)."""
 
 import json
 import os
@@ -163,11 +163,37 @@ def checkMovedServers() -> None:
     check("gf / mq parse like fr (AFNIC)", [t for t in ("gf", "mq") if whoisdomain.ZZ[t].get("extend") != "fr"], expected=[])
 
 
+# S29 --------------------------------------------------------------------------------------------------
+def checkDonutsRdapOnly() -> None:
+    # whois.donuts.co answers "TLD is not supported" for all its tlds (live 2026-12-20): private, rdap only
+    src = (pathlib.Path(whoisdomain.__file__).parent / "tldDb" / "tld_regexpr.py").read_text()
+    donuts = [line.split('"')[1] for line in src.splitlines() if line.endswith('# donuts: whois "TLD is not supported", rdap only (iana), 2026-12')]
+    check("236 donuts tlds marked", len(donuts), expected=236)
+    check("donuts tlds are private registries", [t for t in donuts if whoisdomain.ZZ[t] != {"_privateRegistry": True}], expected=[])
+    tldRe = whoisdomain.get_TLD_RE()
+    check("no tld uses whois.donuts.co", sorted(t for t, v in tldRe.items() if v.get("_server") == "whois.donuts.co"), expected=[])
+    check("whoisOnly on a donuts tld: WhoisPrivateRegistryError", errorName("nic.academy", whoisOnly=True), expected="WhoisPrivateRegistryError")
+    kept = {t: tldRe[t].get("_server") for t in ("charity", "foundation", "gives")}
+    check("charity / foundation / gives keep whois.nic.<tld>", kept, expected={t: f"whois.nic.{t}" for t in kept})
+
+    rdapJson = {"objectClassName": "domain", "ldhName": "nic.academy", "rdapConformance": ["rdap_level_0"], "events": [], "entities": []}
+    data = whodap.DomainResponse.from_json(json.dumps(rdapJson)).to_whois_dict()
+    fake = NoRdap(DataResponse(status=True, data=dict(data)))
+    orig = withRdap(fake)
+    try:
+        doWhoisCommand.CACHE_STUB = None
+        w = whoisdomain.query("nic.academy", pc=whoisdomain.ParameterContext(cmd=NO_WHOIS, force=True))
+        check("default query on a donuts tld: rdap answer", (w.name if w else None, fake.calls), expected=("nic.academy", ["nic.academy"]))
+    finally:
+        whoisdomain.WhoisRdap.do_one_domain = orig  # type: ignore[method-assign]
+
+
 def main() -> None:
     checkReserved()
     checkRdapOnly()
     checkDeadWhois()
     checkMovedServers()
+    checkDonutsRdapOnly()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)
