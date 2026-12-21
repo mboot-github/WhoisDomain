@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< xn--blq35eru2b4ynehd87sxlz.xn--j6w193g >>>>>>>>>>>>>>>>>>>>
+name               str               '香港互聯網註冊.hk'
+tld                str               'xn--j6w193g'
+registrar          str               'Hong Kong Domain Name Registration Company Limited'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'HONG KONG INTERNET REGISTRATION CORPORATION LIMITED'
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
+emails             list              ['domainmgt@hkdnr.hk', 'enquiry@hkdnr.hk']
+name_servers       list              ['ns7.hkirc.net.hk', 'ns8.hkirc.net.hk']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    datetime.datetime 2035-11-16 00:00:00
+creation_date      datetime.datetime 2006-11-30 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

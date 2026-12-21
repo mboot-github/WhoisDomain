@@ -518,7 +518,7 @@ ZZ["fr"] = {
 ZZ["hk"] = {
     "extend": "com",
     "_server": "whois.hkirc.hk",
-    "domain_name": R(r"Domain Name:\s+(.+)"),
+    "domain_name": R(r"Domain Name:\s+(\S+)"),  # the line goes on with "Bundled Domain Name: ..."
     "registrar": R(r"Registrar Name:\s?(.+)"),
     "registrant": R(r"Company English Name.*:\s?(.+)"),
     "registrant_country": None,
@@ -2520,7 +2520,8 @@ ZZ["xn--hxt814e"] = {"extend": "_gtldKnet", "_server": "whois.gtld.zdns.cn", "_t
 ZZ["xn--i1b6b1a6a2e"] = {"_server": "whois.nic.xn--i1b6b1a6a2e", "extend": "com", "_test": "nic.xn--i1b6b1a6a2e"}
 ZZ["xn--io0a7i"] = {"_server": "whois.ngtld.cn", "extend": "com"}
 ZZ["xn--j1aef"] = {"_server": "whois.nic.xn--j1aef", "extend": "com", "_test": "nic.xn--j1aef"}
-ZZ["xn--j6w193g"] = {"_server": "whois.hkirc.hk", "extend": "hk", "_test": "hkirc.hk"}
+# _test 香港互聯網註冊.香港: hkirc.hk right after hk runs into the hkirc rate limit
+ZZ["xn--j6w193g"] = {"_server": "whois.hkirc.hk", "extend": "hk", "_test": "xn--blq35eru2b4ynehd87sxlz.xn--j6w193g"}
 ZZ["xn--jlq480n2rg"] = {"_privateRegistry": True}  # whois port 43 timeout / refused, rdap only (iana), 2026-12
 ZZ["xn--jvr189m"] = {"_server": "whois.nic.xn--jvr189m", "_test": "nic.xn--jvr189m", "extend": "com"}
 ZZ["xn--kcrx77d1x4a"] = {"_server": "whois.nic.xn--kcrx77d1x4a", "extend": "com", "_test": "nic.xn--kcrx77d1x4a"}

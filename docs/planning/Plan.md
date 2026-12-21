@@ -86,7 +86,15 @@
       all ci tests, bin/test.sh 69/0; docs/Usage.md WhoisCommandFailedError line extended. T121 (live make test) open
 - [ ] hm (whois.registry.hm: 43 refused, 80 / 443 timeout) and sy (whois.tld.sy: 43 refused, 80 / 443 open; worked
       2026-12-19, testdata): IANA lists both, no rdap. Recheck in a few days; still down -> private registry (S24.3 way)
-- [ ] make test: xn--j6w193g (香港) uses the same `_test` hkirc.hk as hk -> hkirc rate limit; own test domain or none
+- [x] make test: xn--j6w193g (香港) used the same `_test` hkirc.hk as hk -> branch hk-idn-test-domain (S33, T122-T123):
+      _test 香港互聯網註冊.香港 + testdata; hk domain_name no longer includes "Bundled Domain Name: ..."
+- [ ] Found in S33: testdata/hkirc.hk/input is a rate-limit answer ("Please maintain at least 10-second time before
+      starting another enquiry"), expected output FailedParsingWhoisOutput: add that text to QuotaStrings
+      (-> WhoisQuotaExceededError, not cached) and/or refresh hkirc.hk testdata with a real answer (wait > 1 min)
+- [ ] Found in S33: hk dnssec False although the answer has "DNSSEC: signedDelegation"
+- [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
+      ir / xn--mgba3a4f16a (nic.ir), sy / xn--ogbpf8fl (tld.sy), co.th / th, xn--55qw42g / xn--zfr164b (conac.cn,
+      not in the tld, S28.3), 10 India IDN tlds (nixiregistry.in); only hkirc is known to rate limit
 - [ ] S28.3 kept: sd (both servers time out), xn--55qw42g / xn--zfr164b (test domain conac.cn is not in the tld),
       xn--yfro4i67o (both error codes): recheck later. xn--ses554g: settled in S31 (knet, IANA server port 43 timeout)
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of

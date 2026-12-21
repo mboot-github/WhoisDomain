@@ -297,6 +297,12 @@ The whois (cli) path is out of scope unless stated.
 - S32.2 With an answer before the reset / refused message: the message is removed and the answer parsed (as before).
 - S32.3 Other cli failures unchanged (WhoisCommandFailedError; simplistic: raw output to the parser).
 
+## S33 香港 test domain (2026-12-21)
+- S33.1 xn--j6w193g (香港) `_test` = xn--blq35eru2b4ynehd87sxlz.xn--j6w193g (香港互聯網註冊.香港, HKIRC's own, live
+  record), not hkirc.hk: hk and 香港 back to back hit the hkirc rate limit (reset / "Please maintain at least
+  10-second time"). Its answer is testdata.
+- S33.2 hk `domain_name` takes the first word after "Domain Name:" (the line goes on with "Bundled Domain Name: ...").
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

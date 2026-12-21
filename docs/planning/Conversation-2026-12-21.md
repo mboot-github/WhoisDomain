@@ -43,3 +43,12 @@
 - #139 merged (8f7d501 = branch tree). Crosscheck: S32 = code; ruff, mypy, ci tests, bin/test.sh 69/0.
   docs/Usage.md: WhoisCommandFailedError line names refused / reset. T121 (live make test on master) still open.
 - Plan + Handover updated.
+
+## 香港 own test domain (branch hk-idn-test-domain)
+- #140 docs merged. User: give 香港 its own test domain.
+- Live (hkirc rate limit: resets even 15 s apart): hkirc.香港 / nic.香港 reset; 政府.香港 "not available";
+  香港互聯網註冊.香港 (xn--blq35eru2b4ynehd87sxlz.xn--j6w193g) full record (bundled with hkirc.hk) -> _test + testdata.
+- Its parse showed hk name = whole line incl. "Bundled Domain Name: HKIRC.HK": domain_name regex -> first word.
+- Found: testdata/hkirc.hk is a rate-limit answer (expected FailedParsingWhoisOutput); hk dnssec not parsed;
+  6 more groups of tlds share one _test. In Plan, not done (scope).
+- ci_tlddb.checkHkIdnTest; bin/test.sh 70/0; ruff, mypy, ci tests ok. Spec S33, Tests T122-T123, README.
