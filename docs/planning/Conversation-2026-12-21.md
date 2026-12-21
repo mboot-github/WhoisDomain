@@ -52,3 +52,8 @@
 - Found: testdata/hkirc.hk is a rate-limit answer (expected FailedParsingWhoisOutput); hk dnssec not parsed;
   6 more groups of tlds share one _test. In Plan, not done (scope).
 - ci_tlddb.checkHkIdnTest; bin/test.sh 70/0; ruff, mypy, ci tests ok. Spec S33, Tests T122-T123, README.
+
+## S33 merged; crosscheck + handover (branch docs-after-141)
+- First "merged": #141 still open, BLOCKED (checks green) -> told user. Then merged (e5ac6a2 = branch tree).
+- Crosscheck: S33 = code (_test, hk domain_name rule, testdata); ruff, mypy, ci tests, bin/test.sh 70/0.
+- Plan + Handover updated.
