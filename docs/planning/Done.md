@@ -186,3 +186,4 @@ Repo hygiene (user decision):
 - [x] README keeps the 2 most recent releases + next (branch readme-trim, S17.6, T83); docs/Updates.md has them all
 - [x] #113 merged (bug-template, R18); #114 merged (readme-trim)
 - [x] #153 merged (td-unreachable, S39, T132): "Network is unreachable" named in the did-not-answer message
+- [x] xn--55qw42g / xn--zfr164b: IANA server (CNNIC), `_test` nic.<tld> (branch conac-idn-test, S40, T133)

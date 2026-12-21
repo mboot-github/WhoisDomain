@@ -255,7 +255,7 @@ The whois (cli) path is out of scope unless stated.
   for the tld and the ZZ one does not ("tld not supported", "does not exist", timeout): 42 tlds, live check 2026-12-20.
 - S28.2 Same backend (one CNAME chain reaches the other name, or the A/AAAA sets overlap): the IANA name is used,
   without a live check (101 tlds); the IANA name follows a backend move.
-- S28.3 Kept when the live check is unclear (both fail, or IANA's server fails): sd, xn--55qw42g, xn--zfr164b,
+- S28.3 Kept when the live check is unclear (both fail, or IANA's server fails): sd, xn--55qw42g, xn--zfr164b (settled in S40),
   xn--ses554g, xn--yfro4i67o (settled in S38: whois.zh.sgnic.sg).
 - S28.4 gf / mq: IANA's server is AFNIC; they extend `fr` (AFNIC format), not `si`.
 - S28.5 analizer/serverDiff.py: DNS classes A-E (CNAME chain, public resolvers) and `--live` port 43 check with a
@@ -367,3 +367,12 @@ The whois (cli) path is out of scope unless stated.
   gave NXDOMAIN for whois.nic.mw); `_privateRegistry` entries are reported only when the IANA whois name resolves,
   not by processRow (`# MISSING`).
 - S10.13 investigateTld.py runs its report only as a script (`if __name__ == "__main__"`): serverDiff.py imports it.
+
+## S40 .公益 / .政务 whois server (2026-12-21)
+- S40.1 xn--55qw42g (公益) and xn--zfr164b (政务) use the IANA whois name whois.nic.<tld> (CNAME whois.ngtld.cn,
+  CNNIC), not whois.conac.cn. Live 2026-12-21: both answer for nic.<tld>; conac.cn's record of nic.政务 / nic.公益
+  was last updated 2024-10-15 with expiry 2025-11-13 (stale), CNNIC's updated 2026-11-13, expiry 2027-11-12.
+- S40.2 `_test` = nic.<tld> (registry domain, in the tld; conac.cn was not). No other registered domain found:
+  likely names (中国.政务, 中国机构编制网.政务, ...) do not exist in DNS or whois.
+- S40.3 The CNNIC answer is the ICANN layout (`extend: com` unchanged): name, registrar, status, 5 name servers,
+  dnssec (`unsigned` -> False), 3 dates. `Sponsoring Registrar IANA ID` is not read (registrar_iana_id empty).
