@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-21, after #141)
+# Handover (snapshot 2026-12-21, after #143)
 
 ## State
-- master = e5ac6a2 (#141 香港 test domain), after #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = d135ee1 (#143 hkirc rate limit = quota), after #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -47,21 +47,22 @@
 - #141 香港 (S33, T122-T123): xn--j6w193g `_test` = xn--blq35eru2b4ynehd87sxlz.xn--j6w193g (香港互聯網註冊.香港, live
   record, testdata); hk domain_name `Domain Name:\s+(\S+)` (line goes on with "Bundled Domain Name"). bin/test.sh 70/0.
   #141 was first "blocked" on GitHub (all checks green); merged on a second try.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain merged,
+- #143 hkirc quota (S34, T124-T125): QuotaStrings "time before starting another enquiry" -> WhoisQuotaExceededError,
+  not cached (ci_lookup.checkCache); testdata/hkirc.hk now a real answer (was the rate-limit text).
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-141`.
+  + this docs branch `docs-after-143`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-141` (Plan + Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-143` (Plan + Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
 1. T121: user reruns `make test` on master: hm / sy / hk should show WhoisCommandFailed (did not answer), not
    FailedParsingWhoisOutput. Recheck hm / sy in a few days (w43.py-style socket check, IANA); still refused ->
    `{"_privateRegistry": True}` with comment, as S24.3 (ci_tlddb.checkDeadWhois).
-   Found in S33 (Plan): hkirc rate-limit text "Please maintain at least 10-second time" -> QuotaStrings, and
-   testdata/hkirc.hk is that text (refresh with a real answer); hk dnssec not parsed; 6 groups share one `_test`.
+   Found in S33 (Plan): hk dnssec not parsed ("DNSSEC: signedDelegation"); 6 groups of tlds share one `_test`.
    From Plan: recheck S28.3 kept 4 (sd, xn--55qw42g, xn--zfr164b, xn--yfro4i67o); parser gap nic.mw
    (expiration_date None); mocked-HTTP tests T9-T13; client class (module globals).
    Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).

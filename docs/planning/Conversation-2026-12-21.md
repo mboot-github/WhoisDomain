@@ -63,3 +63,7 @@
 - Added "time before starting another enquiry" (only in that answer in testdata). ci_lookup.checkCache: hkirc text
   -> WhoisQuotaExceededError, not cached (2 fail without it). testdata/hkirc.hk: real answer (live, after a 70 s
   wait) replaces the rate-limit text; parses fully. bin/test.sh 70/0; ruff, mypy, ci tests ok. Spec S34, T124-T125.
+
+## S34 merged; crosscheck + handover (branch docs-after-143)
+- #143 merged (d135ee1 = branch tree). Crosscheck: S34 = code; ruff, mypy, ci tests, bin/test.sh 70/0.
+- Plan + Handover updated.
