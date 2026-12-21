@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-20, after #132)
+# Handover (snapshot 2026-12-21, after #135)
 
 ## State
-- master = 4f69d9d (#132 rdap-only Donuts tlds private), after #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = a6277de (#135 = empty second merge of #134), after #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -30,19 +30,22 @@
 - #132 Donuts (S29, T109-T111): live check 236 tlds on whois.donuts.co (+3 on whois.identitydigital.services) all
   "TLD is not supported." -> `{"_privateRegistry": True}` with comment `# donuts: ...`; `_donuts` kept; charity /
   foundation / gives keep whois.nic.<tld>; gi on identitydigital still answers. ci_tlddb.checkDonutsRdapOnly. CI green.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only merged,
+- #134 other rdap-only (S30, T112-T114): 134 tlds live; 127 private (11 "not supported", 114 port 43 timeout / refused
+  on gmo / nic.br / 213.248.243.x, desi EBERO, versicherung empty) + 7 unicode alias keys; kept cd et sl za uk kred
+  health (testdata added, 69/0). ci_tlddb.checkRdapOnlyRest. CI green. Now no tld without IANA whois has a dead ZZ server.
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-132`.
+  + this docs branch `docs-after-135`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-132` (Plan + Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-135` (Plan + Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
-1. From Plan: other ~120 rdap-only tlds with a ZZ server (gmo, nic.br, whois.nic.<tld>, ...): live check like S29
-   (script pattern: whois43 per tld, 2 s delay, count "not supported") before making private; unicode alias keys
-   override punycode entries (онлайн no server; 新闻 / 网址 / 联通 wrong server).
+1. From Plan: unicode alias keys override punycode entries (онлайн no server; 新闻 / 网址 / 联通 wrong server): fix in
+   tldInfo._initOne (punycode key wins) or drop alias keys (S6.4); S30 had to mark 7 alias keys private for this.
+   Recheck S28.3 kept 5. Then parser gaps (nic.mw), mocked-HTTP tests T9-T13, client class.
    Then: parser gaps (nic.mw), mocked-HTTP tests T9-T13, client class.
    Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Next release: copy its README section to docs/Updates.md (S17.5) and drop the oldest README release section (S17.6).
@@ -96,6 +99,11 @@
 - No whois cli on this host: live port 43 via socket (serverDiff.whois43); port 43 works behind the proxy.
 - A server that answers "not supported" for every tld (whois.donuts.co): mark the tlds private, keep the `_` meta entry
   (external dicts may extend it). A test that finds marked lines by their comment breaks if the comment text changes.
+- Python socket.create_connection raises the LAST address error: "Network is unreachable" = IPv6 (no route here)
+  after IPv4 already failed; test IPv4 only to see timeout / refused.
+- rdap behind the company proxy: `ParameterContext(useTruststore=True)` (pip install truststore), else CERT_VERIFY_FAILED.
+- Changing a tld in ZZ: also change its unicode alias keys (they override the punycode entry).
+- ruff SIM905 flags `"a b".split()` literals: tests/ci_tlddb.words() helper for long tld lists.
 - Old backends (uniregistry, tucows, afilias-srs, donuts) answer "Tld not supported" but still print `Domain Name:`:
   check the text, not only the domain line.
 - New finder in tldDb/finders.py: call `describe(fn, rule, ignoreCase=...)` before returning it, else `-R` shows only its name.
