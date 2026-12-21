@@ -187,3 +187,4 @@ Repo hygiene (user decision):
 - [x] #113 merged (bug-template, R18); #114 merged (readme-trim)
 - [x] #153 merged (td-unreachable, S39, T132): "Network is unreachable" named in the did-not-answer message
 - [x] xn--55qw42g / xn--zfr164b: IANA server (CNNIC), `_test` nic.<tld> (branch conac-idn-test, S40, T133)
+- [x] #155 merged (conac-idn-test, S40, T133): .公益 / .政务 IANA server, `_test` nic.<tld>

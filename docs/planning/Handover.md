@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-21, after #153)
+# Handover (snapshot 2026-12-21, after #155)
 
 ## State
-- master = 06002c1 (#153 td unreachable), after #152 (docs), #151 (sg IDN tlds), #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 001acb7 (#155 .公益 / .政务), after #154 (docs), #153 (td unreachable), #152 (docs), #151 (sg IDN tlds), #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -64,24 +64,27 @@
   testdata only for the zh domain (ta registrant = private person). bin/test.sh 72/0. Crosscheck 2026-12-21: S38 = code.
 - #153 td (S39, T132): "connect: Network is unreachable" without answer -> WhoisCommandFailedError "did not answer
   (Network is unreachable)" like S32; refused / reset named first when several. Crosscheck 2026-12-21: S39 = code.
+- #155 公益 / 政务 (S40, T133): xn--55qw42g / xn--zfr164b -> IANA server whois.nic.<tld> (CNAME whois.ngtld.cn, CNNIC);
+  whois.conac.cn still answers but stale (nic.<tld> updated 2024-10-15, expiry 2025-11-13). `_test` nic.<tld> (no
+  other registered domain found). testdata nic.xn--zfr164b; bin/test.sh 73/0. Crosscheck 2026-12-21: S40 = code.
 - User (2026-12-21): whois timeouts can be per-source-IP rate limiting; some servers say "try again" without a time
   limit, so no hard rate-limit rules. Never mark a tld dead on a timeout alone; prefer rdap where it behaves better.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout / docs-after-149 / sg-idn-servers / docs-after-151 / td-unreachable merged,
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout / docs-after-149 / sg-idn-servers / docs-after-151 / td-unreachable / docs-after-153 / conac-idn-test merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-153`.
+  + this docs branch `docs-after-155`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-153` (Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-155` (Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
 Open items are all in Plan.md (grouped: live checks, code, release, housekeeping, waiting). First ones:
-1. xn--55qw42g / xn--zfr164b (S28.3 kept): find a real domain of each tld, then compare ZZ vs IANA server (S38 way).
-2. Live check script outside CI: parse every `_test` domain, flag name None / no dates (skip known date-less tlds,
+1. Live check script outside CI: parse every `_test` domain, flag name None / no dates (skip known date-less tlds,
    list in Plan.md). Found sg and kz so far.
-3. Recheck hm / sy (refused) and timeouts gp / ir / pf / ws from a quiet state; check rdap for them. Dead only when
+2. Recheck hm / sy (refused) and timeouts gp / ir / pf / ws from a quiet state; check rdap for them. Dead only when
    refused / NXDOMAIN repeatedly, never on timeout alone. Next make test: td should show "(Network is unreachable)".
+3. Small: registrar_iana_id for the CNNIC ngtld layout (`Sponsoring Registrar IANA ID:`, S40.3).
 4. Release: README section rename + Updates.md copy + drop oldest section; T46 in the Docker job log.
 
 ## Open decisions (user)
@@ -94,6 +97,7 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
   and review `git diff testdata/`.
 - rdap tests without network: tests/ci_rdap_429.py pattern (httpx2.MockTransport + patched whodap.DNSClient.new_client,
   `whois_rdap._sleep` / `_now` patched).
+- vtmp may lack requirements (2026-12-21: whodap missing -> ci_tlddb import error): `vtmp/bin/pip install -r requirements.txt`.
 - Root `vtmp/` venv may be missing or broken (2026-12-21: vtmp/bin/python -> missing python3.11; make test rebuilds it with python3.11 on the user's side): `rm -rf vtmp; make mypy`, or a scratch venv:
   `python3.14 -m venv <scratch>/venv; <scratch>/venv/bin/pip install -r requirements.txt ruff==0.17.8 mypy==2.5.0 redis types-redis; pip install -e .`
 - Local lint = CI lint: `make check`, `make format`, `make mypy` (venv, ruff 0.17.8, mypy 2.5.0, whoisdomain/ only).
@@ -133,6 +137,7 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
 - Tests that query offline must reset the global cache (`doWhoisCommand.CACHE_STUB`), else an earlier answer is used.
 - main.py imports domainToAscii from whoisdomain.idnDomain: the package does not export it (mypy --strict attr-defined).
 - docs/whoisdomain-cli.md help block = `COLUMNS=100 whoisdomain -h`, indented 4: regenerate after a help text change.
+- A server that answers is not proof it is current: compare dates of the same record on both servers (conac.cn stale, S40).
 - Live check of a tld: find a real domain of it first. nic.<tld> / <registry>.<tld> may be blocked ("usage
   restrictions", SGNIC 01044); a server's "must end with .<tld>" error means wrong server, not dead.
 - Test data from live answers: no private persons as registrant (public repo); pick a company domain.
