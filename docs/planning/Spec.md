@@ -256,7 +256,7 @@ The whois (cli) path is out of scope unless stated.
 - S28.2 Same backend (one CNAME chain reaches the other name, or the A/AAAA sets overlap): the IANA name is used,
   without a live check (101 tlds); the IANA name follows a backend move.
 - S28.3 Kept when the live check is unclear (both fail, or IANA's server fails): sd, xn--55qw42g, xn--zfr164b,
-  xn--ses554g, xn--yfro4i67o.
+  xn--ses554g, xn--yfro4i67o (settled in S38: whois.zh.sgnic.sg).
 - S28.4 gf / mq: IANA's server is AFNIC; they extend `fr` (AFNIC format), not `si`.
 - S28.5 analizer/serverDiff.py: DNS classes A-E (CNAME chain, public resolvers) and `--live` port 43 check with a
   delay per backend (final CNAME name), answers saved in a directory.

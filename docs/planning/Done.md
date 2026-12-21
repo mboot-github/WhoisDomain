@@ -102,6 +102,9 @@ Sections as they were in Plan.md; newest work at the end of "Next".
 - [x] Found in make test 2026-12-21: kz registrar + all dates None (whois.nic.kz pads keys with dots, adds
       `Expiration date`; no testdata) -> #149 (branch kz-layout, S37, T129): ZZ["kz"] padded keys, testdata/nic.kz.
       CI green 3.11-3.15. Crosscheck 2026-12-21: S37 = code; xn--80ao21a extends kz; bin/test.sh 71/0
+- [x] xn--yfro4i67o (新加坡) / xn--clchc0ea0b2g2a9gcd (சிங்கப்பூர்) live check with the S36 layout -> #151 (branch
+      sg-idn-servers, S38, T130-T131): 新加坡 -> whois.zh.sgnic.sg (whois.sgnic.sg: "must end with .sg"), own `_test`
+      for both, testdata 联合早报.新加坡. CI green 3.11-3.15. Crosscheck 2026-12-21: S38 = code; bin/test.sh 72/0
 - [x] From CLAUDE_TODO: getopt -> argparse in main.py (#124, S25, T95-T98, CI green 3.11-3.15); -D bug fixed;
       user decisions 2026-12-19: A extra words exit 2, B no positional domain, C argparse help (recommended options)
 - [x] Found in S25 (pre-existing): `-R` prints `<function R.<locals>.reFindAll ...>` instead of the regex

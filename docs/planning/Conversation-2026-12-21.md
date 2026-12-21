@@ -121,3 +121,8 @@
 - ZZ: xn--yfro4i67o -> whois.zh.sgnic.sg + `_test`, xn--clchc0ea0b2g2a9gcd `_test` fixed. testdata for the zh domain
   only (the ta registrant is a private person). bin/test.sh 72/0; ruff, mypy, ci_tlddb / ci_parse / ci_idn ok.
   Spec S38, T130-T131.
+
+## S38 merged; crosscheck + handover (branch docs-after-151)
+- #151 merged (2eeecd1 = branch tree), master CI green. Crosscheck: S38 = code (xn--yfro4i67o whois.zh.sgnic.sg +
+  `_test`, xn--clchc0ea0b2g2a9gcd `_test`); bin/test.sh 72/0; ruff, mypy, ci_tlddb / ci_parse / ci_lookup / ci_idn /
+  ci_package / ci_rdap_registrar ok; ZZ 1531 keys, 606 private. Spec S28.3 note, Plan item moved to Done, Handover.
