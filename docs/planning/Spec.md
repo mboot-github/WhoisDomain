@@ -376,3 +376,17 @@ The whois (cli) path is out of scope unless stated.
   likely names (中国.政务, 中国机构编制网.政务, ...) do not exist in DNS or whois.
 - S40.3 The CNNIC answer is the ICANN layout (`extend: com` unchanged): name, registrar, status, 5 name servers,
   dnssec (`unsigned` -> False), 3 dates. `Sponsoring Registrar IANA ID` is not read (registrar_iana_id empty).
+
+## S41 live check of the test domains (2026-12-21)
+- S41.1 bin/liveTestCheck.py (not in CI): queries whois only (no rdap, no cache, strictDates) every tld's own `_test`
+  (private registries and `_test: None` skipped: pt, ki, knet IDNs) and the domains of testdata/DOMAINS.txt
+  (`--file`; covers tlds without own `_test`, e.g. kz). A domain shared by several tlds on one server is asked once.
+- S41.2 Flags (exit 1): None, no name, no dates (except known date-less tlds nl be at jp bg lu om qa lv sa ae dz,
+  tlds extending them, and the bg / dz / sa IDN tlds), any other library exception (`ERR_<name>`). Timeout / did not answer / quota are listed, not
+  flagged (may be rate limiting; never "dead" on this alone).
+- S41.3 Spacing: `--gap` seconds between queries to one server (default 15; whois.hkirc.hk 75); servers interleaved
+  round robin; tlds without `_server` count as one server per tld. `--tld REGEX`, `--limit N`, `--timeout`.
+- S41.4 `--out DIR`: report.tsv (status, tlds, domain, server, detail) + raw answers (raw/<domain>).
+- S41.5 bin/whois43.py: whois cli stand-in for hosts without it (`--cmd "python3 bin/whois43.py"`): `[-h server]
+  domain` on port 43, no -h -> server from whois.iana.org; connect errors as `connect: <reason>` on stderr, exit 2.
+  whois.jprs.jp gets `<domain>/e` (English answer, like the whois cli).
