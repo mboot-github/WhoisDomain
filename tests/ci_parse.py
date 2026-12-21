@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""Offline checks of whois parsing: privacy filter, date offsets, domain validation (no network)."""
+"""Offline checks of whois parsing: privacy filter, date offsets, domain validation, dnssec wording (no network)."""
 
 import datetime as dt
 import os
@@ -115,11 +115,33 @@ DNSSEC: signedDelegation
     check("value on indented next line", w.registrar if w else None, expected="Example Registrar Inc.")
 
 
+def checkDnsSecWording() -> None:
+    # S36: .sg "DNSSEC: signedDelegation" / "unsigned", .bg "DNSSEC: active" / "inactive" (live wording 2026-12-21);
+    #   each case under its own domain name, so the cache of an earlier query is not used
+    cases = [
+        ("sgnic.sg", "signed-sg.sg", None, True),
+        ("sgnic.sg", "unsigned-sg.sg", ("DNSSEC: signedDelegation", "DNSSEC: unsigned"), False),
+        ("register.bg", "active-bg.bg", None, True),
+        ("register.bg", "inactive-bg.bg", ("DNSSEC: active", "DNSSEC: inactive"), False),
+    ]
+    with tempfile.TemporaryDirectory() as d:
+        for src, name, repl, expected in cases:
+            text = (REPO / "testdata" / src / "input").read_text().replace(src, name)
+            if repl:
+                text = text.replace(*repl)
+            dd = pathlib.Path(d) / name
+            dd.mkdir()
+            (dd / "input").write_text(text)
+            w = queryOffline(pathlib.Path(d), name)
+            check(f"dnssec {name}", w.dnssec if w else None, expected=expected)
+
+
 def main() -> None:
     checkPrivacyFilter()
     checkDateOffsets()
     checkDomainValidation()
     checkEmptyFields()
+    checkDnsSecWording()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)
