@@ -79,6 +79,12 @@
       whois.nic.xn--80asehdb (live ok). Old note "新闻 / 联通 wrong server" was wrong: only `_test` None.
       #137 merged, CI green. Crosscheck 2026-12-21: ZZ 1531 keys, 0 non-ascii, 606 private (13 were unicode keys),
       1526 tld entries; all ci tests, bin/test.sh 69/0, ruff, mypy ok; serverDiff 5 differ (xn--ses554g now by choice); S31 = code
+- [x] make test 2026-12-21: hm / sy / hk gave FailedParsingWhoisOutput with an empty answer -> branch whois-refused-reset
+      (S32, T119-T121): refused / reset without answer raised as WhoisCommandFailedError (was: message cut out,
+      header parsed, since 2023). hk = hkirc rate limit (2 quick queries, then reset; hk + xn--j6w193g both test hkirc.hk)
+- [ ] hm (whois.registry.hm: 43 refused, 80 / 443 timeout) and sy (whois.tld.sy: 43 refused, 80 / 443 open; worked
+      2026-12-19, testdata): IANA lists both, no rdap. Recheck in a few days; still down -> private registry (S24.3 way)
+- [ ] make test: xn--j6w193g (香港) uses the same `_test` hkirc.hk as hk -> hkirc rate limit; own test domain or none
 - [ ] S28.3 kept: sd (both servers time out), xn--55qw42g / xn--zfr164b (test domain conac.cn is not in the tld),
       xn--yfro4i67o (both error codes): recheck later. xn--ses554g: settled in S31 (knet, IANA server port 43 timeout)
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of

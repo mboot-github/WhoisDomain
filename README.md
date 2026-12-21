@@ -215,3 +215,6 @@ see the Analizer directory and `make suggest`.
   form, so unicode domains work as before. A unicode key no longer overrides the data of its punycode key (an
   external dict with a unicode key still overrides on purpose). `.онлайн` (`xn--80asehdb`) had no whois server
   this way and now uses whois.nic.xn--80asehdb; `get_TLD_RE()` / `validTlds()` / `-S` list punycode names only
+- whois server refuses or resets the connection without an answer: `WhoisCommandFailedError` "whois server did not
+  answer (Connection refused)" instead of `FailedParsingWhoisOutputError` (simplistic: in `_exception`); an answer
+  received before a reset is still parsed

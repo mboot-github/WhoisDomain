@@ -2,6 +2,7 @@ import logging
 import os
 import pathlib
 import platform
+import re
 import shlex
 import shutil
 import subprocess
@@ -18,6 +19,21 @@ log = logging.getLogger(__name__)
 
 
 class WhoisCliInterface:
+    # messages of the whois cli when the server refuses or drops the connection
+    CONNECTION_ERRORS: tuple[str, ...] = (
+        "connect: Connection refused",
+        "fgets: Connection reset by peer",
+    )
+    # lines the whois cli prints itself: header before the answer, connect errors (e.g. IPv6 tried first)
+    CLI_HEADER = re.compile(
+        r"^\s*(Using server .*|Query string: .*|\[Querying .*\]|\[[\w.-]+\]|connect: .*|fgets: .*)\s*$",
+        re.IGNORECASE,
+    )
+
+    @classmethod
+    def _hasAnswer(cls, text: str) -> bool:
+        return any(line.strip() and not cls.CLI_HEADER.match(line) for line in text.splitlines())
+
     def _specificOnNonWindowsPlatforms(self) -> None:
         self.IS_WINDOWS: bool = platform.system() == "Windows"
         self.STDBUF_OFF_CMD: list[str] = []
@@ -102,11 +118,15 @@ class WhoisCliInterface:
 
         # a child killed after a timeout (parse_partial_response) has returncode -9: not a failure of whois
         if not self.pc.ignore_returncode and not self.partialAfterTimeout and self.processHandle.returncode not in {0, 1}:
-            if "fgets: Connection reset by peer" in self.rawWhoisResultString:
-                return self.rawWhoisResultString.replace("fgets: Connection reset by peer", "")
-
-            if "connect: Connection refused" in self.rawWhoisResultString:
-                return self.rawWhoisResultString.replace("connect: Connection refused", "")
+            # refused / reset: an answer received before the reset is still parsed;
+            #   without one (only the cli's own header) it is a failed command, not a parse error (S32)
+            for err in self.CONNECTION_ERRORS:
+                if err in self.rawWhoisResultString:
+                    answer = self.rawWhoisResultString.replace(err, "")
+                    if self._hasAnswer(answer):
+                        return answer
+                    msg = f"whois server did not answer ({err.split(': ', 1)[1]}): {self.rawWhoisResultString.strip()}"
+                    raise WhoisCommandFailedError(msg)
 
             if self.pc.simplistic:
                 return self.rawWhoisResultString

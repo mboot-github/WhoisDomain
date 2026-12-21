@@ -122,6 +122,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T116 | S31.3 | effective tld table master vs branch (flattened, 1526 punycode keys): only xn--80asehdb `_server` and 9 `_test` differ; ci_tlddb idn tld servers / `_test` checks | CI + local | pass |
 | T117 | S31.3 | live port 43 answers parsed offline (TEST_WHOIS_PYTHON): nic.онлайн, google.台灣, google.台湾, nic.网址, nic.新闻, nic.联通 -> name, registrar, creation, expiration set; IANA whois for the 10 changed / checked tlds | local | pass |
 | T118 | S31 | ruff 0.17.8 check + format, mypy --strict; ci_tlddb, ci_idn, ci_package, ci_lookup, ci_fixes, ci_rdap_registrar, ci_rdap_429, ci_cli, ci_parse; bin/test.sh 69/0 | local | pass |
+| T119 | S32.1-S32.3 | tests/ci_lookup.checkRefusedReset (fake whois: header + error on stderr, exit 2): refused / reset without answer -> WhoisCommandFailedError naming the reason, simplistic `_exception`; unreachable (IPv6) + refused -> WhoisCommandFailedError; reset after google.com answer -> parsed; No route to host -> WhoisCommandFailedError; on master 6 fail (FailedParsingWhoisOutputError) | CI + local | pass |
+| T120 | S32 | ruff 0.17.8 check + format, mypy --strict; all ci tests; bin/test.sh 69/0 | local | pass |
+| T121 | S32.1 | `make test` (live): hm / sy (port 43 refused) and hk (hkirc rate limit: reset) show WhoisCommandFailed, not FailedParsingWhoisOutput | live (user) | open |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
