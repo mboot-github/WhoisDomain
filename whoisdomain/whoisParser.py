@@ -166,8 +166,13 @@ class WhoisParser:
             msg = "DEGUG: i have seen dnssec: {whoisDnsSecStr}"
             log.debug(msg)
 
-            whoisDnsSecStr: str = whoisDnsSecList[1].split("\n")[0]
-            if whoisDnsSecStr.strip() == "signedDelegation" or whoisDnsSecStr.strip() == "yes":
+            lines = whoisDnsSecList[1].split("\n")
+            whoisDnsSecStr: str = lines[0].strip()
+            if not whoisDnsSecStr:  # .hk: the value is on the next line (S35)
+                whoisDnsSecStr = next((line.strip() for line in lines[1:] if line.strip()), "")
+            # .香港 / bundled .hk names: "signedDelegation / signedDelegation"
+            values = {v.strip() for v in whoisDnsSecStr.split("/")}
+            if values & {"signedDelegation", "yes"}:
                 return True
 
         return False

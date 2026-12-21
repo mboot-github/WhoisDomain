@@ -129,6 +129,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T123 | S33.1-S33.2 | testdata xn--blq35eru2b4ynehd87sxlz.xn--j6w193g (live answer 2026-12-21): name 香港互聯網註冊.hk (was the whole line incl. "Bundled Domain Name"), registrar, registrant, dates, name servers; bin/test.sh 70/0, other outputs unchanged; ruff, mypy, ci tests | CI + local | pass |
 | T124 | S34.1 | tests/ci_lookup.checkCache: hkirc rate-limit answer -> WhoisQuotaExceededError, cache empty; without the new string: FailedParsingWhoisOutputError + cached (2 fail) | CI + local | pass |
 | T125 | S34.2 | testdata/hkirc.hk real answer (live 2026-12-21): name hkirc.hk, registrar, registrant, dates, 4 name servers; bin/test.sh 70/0; ruff, mypy, ci tests | CI + local | pass |
+| T126 | S35.1-S35.2 | bin/test.sh / ci_parse: hkirc.hk and 香港互聯網註冊.香港 dnssec True (was False); the other 68 outputs unchanged (sgnic.sg / register.bg stay False); ruff, mypy, ci tests | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

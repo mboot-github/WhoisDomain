@@ -13,7 +13,7 @@ admin              str               ''
 statuses           list              []
 emails             list              ['domainmgt@hkdnr.hk', 'enquiry@hkdnr.hk']
 name_servers       list              ['hk-ns.pch.net', 'ns7.hkirc.net.hk', 'ns8.hkirc.net.hk', 'z.hkirc.net.hk']
-dnssec             bool              False
+dnssec             bool              True
 updated_date       NoneType          None
 expiration_date    datetime.datetime 2035-11-16 00:00:00
 creation_date      datetime.datetime 2004-05-04 00:00:00

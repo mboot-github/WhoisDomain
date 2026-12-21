@@ -94,7 +94,10 @@
       "time before starting another enquiry" in QuotaStrings (WhoisQuotaExceededError, not cached; ci_lookup test),
       testdata/hkirc.hk refreshed with a real answer. #143 merged. Crosscheck 2026-12-21: S34 = code; ruff, mypy,
       all ci tests, bin/test.sh 70/0 (hkirc.hk parses fully)
-- [ ] Found in S33: hk dnssec False although the answer has "DNSSEC: signedDelegation"
+- [x] Found in S33: hk dnssec False although the answer has "DNSSEC: signedDelegation" -> branch hk-dnssec (S35, T126):
+      value on the next line, "/"-separated parts; only the 2 hk testdata outputs change
+- [ ] Found in S35: sgnic.sg "DNSSEC:" next line "signed", register.bg "DNSSEC: active": both give dnssec False; check
+      what these registries print for an unsigned domain before accepting "signed" / "active"
 - [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
       ir / xn--mgba3a4f16a (nic.ir), sy / xn--ogbpf8fl (tld.sy), co.th / th, xn--55qw42g / xn--zfr164b (conac.cn,
       not in the tld, S28.3), 10 India IDN tlds (nixiregistry.in); only hkirc is known to rate limit

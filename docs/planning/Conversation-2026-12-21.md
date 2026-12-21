@@ -67,3 +67,10 @@
 ## S34 merged; crosscheck + handover (branch docs-after-143)
 - #143 merged (d135ee1 = branch tree). Crosscheck: S34 = code; ruff, mypy, ci tests, bin/test.sh 70/0.
 - Plan + Handover updated.
+
+## hk dnssec (branch hk-dnssec)
+- #144 docs merged. User: fix the hk dnssec parsing.
+- hk prints "DNSSEC:" with the value on the next line ("signedDelegation"; 香港 bundled: "signedDelegation /
+  signedDelegation"); _doDnsSec read only the same line. Fix: empty value -> next non-empty line; "/" parts.
+- bin/test.sh: only hkirc.hk + 香港互聯網註冊.香港 change (dnssec True); outputs updated; 70/0, ruff, mypy, ci ok.
+- Seen, not changed: sgnic.sg (next line "signed") and register.bg ("active") stay False -> Plan.
