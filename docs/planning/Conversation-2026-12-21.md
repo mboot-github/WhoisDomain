@@ -74,3 +74,7 @@
   signedDelegation"); _doDnsSec read only the same line. Fix: empty value -> next non-empty line; "/" parts.
 - bin/test.sh: only hkirc.hk + 香港互聯網註冊.香港 change (dnssec True); outputs updated; 70/0, ruff, mypy, ci ok.
 - Seen, not changed: sgnic.sg (next line "signed") and register.bg ("active") stay False -> Plan.
+
+## S35 merged; crosscheck + handover (branch docs-after-145)
+- #145 merged (c2fb3ce = branch tree). Crosscheck: S35 = code; ruff, mypy, ci tests, bin/test.sh 70/0.
+- Plan + Handover updated.

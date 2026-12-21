@@ -60,7 +60,7 @@
       pushed); #122 (branch sx-comment-length) fixed it, master CI green on 70066dd
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [x] Remote branches merged in #112-#123 deleted (user, 2026-12-19)
-- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only, docs-after-132, rdap-only-rest, docs-after-135, unicode-alias-keys, docs-after-137, whois-refused-reset, docs-after-139, hk-idn-test-domain, docs-after-141, hkirc-quota merged: user to delete
+- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only, docs-after-132, rdap-only-rest, docs-after-135, unicode-alias-keys, docs-after-137, whois-refused-reset, docs-after-139, hk-idn-test-domain, docs-after-141, hkirc-quota, docs-after-143, hk-dnssec merged: user to delete
 - [x] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
       check with live lookups before changing (rate limits) -> #130 (branch zz-server-diff, S28, T105-T108): 148 differ;
       CNAME chain: 101 same backend -> IANA name; 47 live: 42 moved to IANA's server, 5 kept (sd, 3 cn IDN, sg IDN)
@@ -95,7 +95,8 @@
       testdata/hkirc.hk refreshed with a real answer. #143 merged. Crosscheck 2026-12-21: S34 = code; ruff, mypy,
       all ci tests, bin/test.sh 70/0 (hkirc.hk parses fully)
 - [x] Found in S33: hk dnssec False although the answer has "DNSSEC: signedDelegation" -> branch hk-dnssec (S35, T126):
-      value on the next line, "/"-separated parts; only the 2 hk testdata outputs change
+      value on the next line, "/"-separated parts; only the 2 hk testdata outputs change. #145 merged. Crosscheck
+      2026-12-21: S35 = code; ruff, mypy, all ci tests, bin/test.sh 70/0; testdata dnssec True 13, False 51
 - [ ] Found in S35: sgnic.sg "DNSSEC:" next line "signed", register.bg "DNSSEC: active": both give dnssec False; check
       what these registries print for an unsigned domain before accepting "signed" / "active"
 - [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
