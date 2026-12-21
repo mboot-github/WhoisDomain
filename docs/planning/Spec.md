@@ -49,7 +49,7 @@ The whois (cli) path is out of scope unless stated.
   U+2066-9, U+FEFF removed; ZWNJ/ZWJ kept; NFC; fullwidth/ideographic dots to "."; lowercase; trailing dot removed.
 - S6.2 Non-ASCII labels are converted to punycode with IDNA2008 + UTS46 (`idna` package); ASCII labels unchanged.
 - S6.3 The whois cli always receives punycode (decision 2026-12-18); `internationalized` has no effect.
-- S6.4 TLD detection works on the punycode form; unicode ZZ keys are also registered under punycode.
+- S6.4 TLD detection works on the punycode form; unicode ZZ keys are also registered under punycode (S31: ZZ has none).
 - S6.5 rdap receives the cleaned punycode domain, with the same `www.` rule as the whois path.
 - S6.6 A domain that cannot be converted raises `WhoisInvalidDomainError` (with `simplistic`: Domain with `_exception`).
 
@@ -275,9 +275,19 @@ The whois (cli) path is out of scope unless stated.
   4 IDN); 114 port 43 timeout / refused (45 whois.gmoregistry.net, 5 whois.gtlds.nic.br, 64 whois.nic.<tld> on
   213.248.243.x); desi (centralnic "DOMAIN NOT FOUND", tld now at ICANN EBERO); versicherung (empty answer).
   gmo / nic.br hosts answer on 80 / 443, not on 43: port 43 closed (ICANN gTLD whois sunset).
-- S30.3 Unicode alias keys of those tlds (همراه, アマゾン, 亚马逊, 企业, 商店, 娱乐, 游戏) are private too, since an alias key
+- S30.3 (void since S31) Unicode alias keys of those tlds (همراه, アマゾン, 亚马逊, 企业, 商店, 娱乐, 游戏) are private too, since an alias key
   overrides its punycode entry.
 - S30.4 Kept (a real record): cd, et, sl, za, uk, kred, health; their answers are testdata (nic.cd / sl / za / kred / health).
+
+## S31 punycode keys only (2026-12-21)
+- S31.1 ZZ has no unicode keys: all 118 had a punycode key too; lookups always use punycode (S6.4).
+- S31.2 TldInfo._initOne registers the punycode form of a unicode key only when ZZ has no entry for it, or with
+  override (mergeExternalDictWithRegex): the punycode entry wins whatever the key order; a user unicode key still overrides.
+- S31.3 The effective data stays as it was (the alias data won before), except: xn--80asehdb gets whois.nic.xn--80asehdb
+  (IANA, live ok; had no server); `_test` from the punycode entries. Moved into the punycode entries: xn--kprw13d /
+  xn--kpry57d server whois.twnic.net.tw (IANA, live ok); xn--y9a3aq / xn--4dbrk0ce / xn--mgbaam7a8h / xn--mgba3a4f16a
+  extend am / co.il / ae / ir; xn--ses554g keeps whois.gtld.knet.cn (IANA's whois.nic.xn--ses554g resolves, port 43 timeout).
+- S31.4 S30.3 is void (no alias keys); `عراق` dropped from S24.3 (xn--mgbtx2b stays private).
 
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with

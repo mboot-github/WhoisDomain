@@ -8,3 +8,14 @@
   619 private entries; 72 testdata dirs; serverDiff 5 differ (S28.3).
 - Plan: S30 ticked; open: unicode alias override (root fix), S28.3 kept 5, nic.mw parser gap, T9-T13, client class.
 - Handover.md rewritten. Scratchpad cleaned (venv, live answers, scripts).
+
+## S31 unicode alias keys (branch unicode-alias-keys)
+- User asked plan: fix unicode alias keys overriding punycode entries; plan approved ("Start the plan").
+- Found: all 118 unicode ZZ keys have a punycode key; flattened, 12 pairs differ. Old note "新闻 / 联通 wrong server"
+  was wrong (only `_test` None); онлайн really had no server; 台湾 / 台灣 server only in the unicode entry.
+- IANA whois checked for 10; live port 43: whois.nic.xn--80asehdb ok, twnic ok, whois.nic.xn--ses554g timeout
+  (DNS fine on 1.1.1.1 / 9.9.9.9) -> keep knet.
+- Done: 118 unicode keys dropped, 7 punycode entries took the data that won before; _initOne punycode rule;
+  ci_tlddb.checkUnicodeAliasKeys; عراق dropped from checkDeadWhois. Effective table master vs branch: only
+  xn--80asehdb server + 9 `_test`. Live answers parsed offline (no whois cli on host; rdap needs truststore).
+- ruff, mypy, all ci tests ok. Docs: Spec S31, Plan, Tests T115-T118, README.

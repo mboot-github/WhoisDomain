@@ -118,6 +118,10 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T112 | S30.1-S30.2 | live port 43 (3 s per backend): 134 tlds; 11 "TLD is not supported", 114 connect errors, 9 answers; retry IPv4 only: 114 timeout / refused (3 backends); gmo / nic.br 80 / 443 open; rdap (truststore) answers nic.amazon / desi / globo / juegos / apple / versicherung | local | pass |
 | T113 | S30.2-S30.4 | tests/ci_tlddb.checkRdapOnlyRest: 127 private, 7 alias keys private, nic.amazon whoisOnly WhoisPrivateRegistryError, 7 kept servers; master ZZ: 3 fail | CI + local | pass |
 | T114 | S30.4 | testdata nic.cd / sl / za / kred / health: name, registrar, dates, name servers parsed; bin/test.sh 69/0 (other outputs unchanged); ruff, mypy, all ci tests; serverDiff 5 differ | CI + local | pass |
+| T115 | S31.1-S31.2 | tests/ci_tlddb.checkUnicodeAliasKeys: ZZ keys all ascii; TldInfo with "äzz" + its punycode in both orders -> punycode entry wins, user dict with "äzz" overrides | CI + local | pass |
+| T116 | S31.3 | effective tld table master vs branch (flattened, 1526 punycode keys): only xn--80asehdb `_server` and 9 `_test` differ; ci_tlddb idn tld servers / `_test` checks | CI + local | pass |
+| T117 | S31.3 | live port 43 answers parsed offline (TEST_WHOIS_PYTHON): nic.онлайн, google.台灣, google.台湾, nic.网址, nic.新闻, nic.联通 -> name, registrar, creation, expiration set; IANA whois for the 10 changed / checked tlds | local | pass |
+| T118 | S31 | ruff 0.17.8 check + format, mypy --strict; ci_tlddb, ci_idn, ci_package, ci_lookup, ci_fixes, ci_rdap_registrar, ci_rdap_429, ci_cli, ci_parse; bin/test.sh 69/0 | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

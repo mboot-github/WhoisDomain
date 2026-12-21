@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only, dead-whois tlds (S24, S29, S30) (no network)."""
+"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only, dead-whois tlds (S24, S29, S30), punycode keys only (S31) (no network)."""
 
 import json
 import os
@@ -11,6 +11,8 @@ import whodap
 import whoisdomain
 from whoisdomain import doWhoisCommand
 from whoisdomain.data_response import DataResponse
+from whoisdomain.idnDomain import domainToAscii
+from whoisdomain.tldInfo import TldInfo
 
 TESTDATA = pathlib.Path(__file__).resolve().parent.parent / "testdata"
 FAILED: list[str] = []
@@ -140,7 +142,7 @@ def checkRdapOnly() -> None:
 # S24.3 ------------------------------------------------------------------------------------------------
 def checkDeadWhois() -> None:
     # whois server dead also at IANA (NXDOMAIN on public resolvers too, refused, or "no whois server")
-    dead = ("aco", "gdn", "gea", "gop", "iq", "xn--mgbtx2b", "عراق", "fj", "gq")
+    dead = ("aco", "gdn", "gea", "gop", "iq", "xn--mgbtx2b", "fj", "gq")
     check("dead whois tlds are private registries", [t for t in dead if whoisdomain.ZZ[t] != {"_privateRegistry": True}], expected=[])
     check("whoisOnly on a dead whois tld: WhoisPrivateRegistryError", errorName("cmc.iq", whoisOnly=True), expected="WhoisPrivateRegistryError")
     # NXDOMAIN on the local resolver only: kept (whois.nic.mw, whois.sx answer)
@@ -216,14 +218,40 @@ def checkRdapOnlyRest() -> None:
     private = [*notSupported, *gmo, *nicBr, *nicTld, "desi", "versicherung"]  # desi: EBERO, versicherung: empty answer
     check("127 rdap-only tlds", len(set(private)), expected=127)
     tldRe = whoisdomain.get_TLD_RE()
-    check("all private (also via unicode alias keys)", [t for t in private if not tldRe[t].get("_privateRegistry")], expected=[])
-    aliases = ("همراه", "アマゾン", "亚马逊", "企业", "商店", "娱乐", "游戏")
-    check("unicode alias keys private", [a for a in aliases if whoisdomain.ZZ[a] != {"_privateRegistry": True}], expected=[])
+    check("all private", [t for t in private if not tldRe[t].get("_privateRegistry")], expected=[])
     check("whoisOnly on nic.amazon: WhoisPrivateRegistryError", errorName("nic.amazon", whoisOnly=True), expected="WhoisPrivateRegistryError")
     # answer live with a record: kept
     kept = {t: tldRe[t].get("_server") for t in ("cd", "et", "sl", "za", "uk", "kred", "health")}
     want = {"cd": "whois.nic.cd", "et": "whois.ethiotelecom.et", "sl": "whois.nic.sl", "za": "whois.nic.za", "uk": "whois.nic.uk"}
     check("whois that answers is kept", kept, expected=want | {"kred": "whois.centralnic.com", "health": "whois.nic.health"})
+
+
+def checkUnicodeAliasKeys() -> None:
+    # S31: ZZ has punycode keys only; a unicode key never overrides the punycode entry, except on purpose
+    check("ZZ keys all ascii", [k for k in whoisdomain.ZZ if not k.isascii()], expected=[])
+    tldRe = whoisdomain.get_TLD_RE()
+    got = {t: tldRe[t].get("_server") for t in ("xn--80asehdb", "xn--efvy88h", "xn--ses554g", "xn--8y0a063a", "xn--kprw13d")}
+    want = {
+        "xn--80asehdb": "whois.nic.xn--80asehdb",  # онлайн
+        "xn--efvy88h": "whois.gtld.zdns.cn",  # 新闻
+        "xn--ses554g": "whois.gtld.knet.cn",  # 网址: IANA server port 43 timeout
+        "xn--8y0a063a": "whois.nic.xn--8y0a063a",  # 联通
+        "xn--kprw13d": "whois.twnic.net.tw",  # 台湾
+    }
+    check("idn tld servers", got, expected=want)
+    ext = {t: tldRe[t].get("_test") for t in ("xn--80asehdb", "xn--efvy88h", "xn--8y0a063a")}
+    check("idn tld _test from punycode entry", ext, expected={t: f"nic.{t}" for t in ext})
+
+    # key order: a unicode key before or after its punycode key, the punycode entry wins
+    uni = "\u00e4zz"
+    puny = domainToAscii(uni)
+    pair = [(uni, {"_server": "uni"}), (puny, {"_server": "puny"})]
+    for order in ("unicode first", "punycode first"):
+        info = TldInfo(dict(pair if order == "unicode first" else pair[::-1]))
+        info.init()
+        check(f"punycode entry wins ({order})", info.tldRegexDb[puny]["_server"], expected="puny")
+        info.mergeExternalDictWithRegex({uni: {"_server": "user"}})
+        check(f"user unicode key overrides ({order})", info.tldRegexDb[puny]["_server"], expected="user")
 
 
 def main() -> None:
@@ -233,6 +261,7 @@ def main() -> None:
     checkMovedServers()
     checkDonutsRdapOnly()
     checkRdapOnlyRest()
+    checkUnicodeAliasKeys()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)
