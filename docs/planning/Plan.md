@@ -6,12 +6,11 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
 - [ ] hm (whois.registry.hm: 43 refused, 80 / 443 timeout) and sy (whois.tld.sy: 43 refused, 80 / 443 open; worked
       2026-12-19, testdata): IANA lists both, no rdap. Still refused in make test 2026-12-21. Recheck in a few days; still down -> private
       registry (S24.3 way)
-- [ ] S28.3 kept: sd (both servers time out), xn--55qw42g / xn--zfr164b (test domain conac.cn is not in the tld),
-      xn--yfro4i67o: settled in S38 (whois.zh.sgnic.sg). Next for xn--55qw42g / xn--zfr164b: find a real domain
-      of the tld first (S38 way), then compare the servers. xn--ses554g: settled in S31 (knet, IANA server port 43 timeout)
+- [ ] S28.3 kept: sd (both servers time out). xn--yfro4i67o settled in S38, xn--55qw42g / xn--zfr164b in S40,
+      xn--ses554g in S31 (knet, IANA server port 43 timeout)
 - [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
-      ir / xn--mgba3a4f16a (nic.ir), sy / xn--ogbpf8fl (tld.sy), co.th / th, xn--55qw42g / xn--zfr164b (conac.cn,
-      not in the tld, S28.3), 10 India IDN tlds (nixiregistry.in); only hkirc is known to rate limit
+      ir / xn--mgba3a4f16a (nic.ir), sy / xn--ogbpf8fl (tld.sy), co.th / th,
+      10 India IDN tlds (nixiregistry.in); only hkirc is known to rate limit
 - [ ] make test 2026-12-21 timeouts: gp, ir, pf, ws (jo known dead). May be rate limiting per source IP (user: some
       servers say "try again" without a time limit, so no hard limits): recheck from a quiet state, never mark dead on
       a timeout alone; check whether rdap exists and behaves better for them

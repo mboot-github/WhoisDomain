@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.xn--zfr164b >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.xn--zfr164b'
+tld                str               'xn--zfr164b'
+registrar          str               'Reserved for non-billable transactions where Registry Operator acts as Registrar'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               ''
+status             str               'ok https://icann.org/epp#ok'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ok https://icann.org/epp#ok']
+emails             list              []
+name_servers       list              ['ta.ngtld.cn', 'tb.ngtld.cn', 'tc.ngtld.cn', 'td.ngtld.cn', 'te.ngtld.cn']
+dnssec             bool              False
+updated_date       datetime.datetime 2026-11-13 16:05:02
+expiration_date    datetime.datetime 2027-11-12 20:28:18
+creation_date      datetime.datetime 2013-11-12 20:28:18
+_rdap_             dict              {}
+__lookup__         str               'whois'

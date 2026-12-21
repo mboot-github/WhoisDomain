@@ -137,3 +137,11 @@
 - #153 merged (06002c1 = branch tree), master CI green. Crosscheck: S39 = code (CONNECTION_ERRORS 3rd entry, order
   refused / reset / unreachable), README line; ci_lookup / ci_parse / ci_tlddb / ci_idn / ci_package /
   ci_rdap_registrar / ci_cli ok, ruff, mypy, bin/test.sh 72/0. Plan td item -> live check only; Done, Handover.
+
+## .公益 / .政务 server (branch conac-idn-test)
+- #154 (docs-after-153) already merged. CI cleanup check: 8 releases, 7 artifacts all 2026-12-18 -> nothing.
+- User: start with xn--55qw42g / xn--zfr164b (Plan S28.3). IANA: whois.nic.<tld> (CNAME whois.ngtld.cn, CNNIC),
+  ZZ had whois.conac.cn + `_test` conac.cn (not in the tld). No real domain found by DNS (中国.政务, 中国机构编制网.政务,
+  ...); nic.<tld> exists on both servers. conac.cn data stale (updated 2024-10-15, expiry 2025-11-13), CNNIC current
+  (updated 2026-11-13, expiry 2027-11-12) -> IANA server, `_test` nic.<tld>. testdata nic.xn--zfr164b, bin/test.sh 73/0;
+  ruff, mypy, ci_tlddb / ci_parse / ci_idn / ci_lookup ok. README next release line. Spec S40, T133.
