@@ -309,6 +309,11 @@ The whois (cli) path is out of scope unless stated.
   FailedParsingWhoisOutput; not cached.
 - S34.2 testdata/hkirc.hk holds a real answer (was that rate-limit text); the rate-limit text is a ci_lookup test.
 
+## S35 dnssec value on the next line (2026-12-21)
+- S35.1 whois `DNSSEC:` with nothing after it on the line: the next non-empty line is the value (.hk).
+- S35.2 A value of parts split by `/` (bundled .hk / .香港 names: "signedDelegation / signedDelegation") is signed when
+  a part is `signedDelegation` or `yes`. Other values unchanged (sg "signed", bg "active" still False: see Plan).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

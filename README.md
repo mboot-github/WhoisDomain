@@ -222,3 +222,4 @@ see the Analizer directory and `make suggest`.
   domain (`-t` / `make test` no longer asks whois.hkirc.hk twice in a row)
 - `.hk`: the whois.hkirc.hk rate-limit answer ("Please maintain at least 10-second time ...") gives
   `WhoisQuotaExceededError` instead of `FailedParsingWhoisOutputError`, and is not cached
+- `.hk` / `.香港`: `dnssec` is True for signed domains (the value is on the line after `DNSSEC:`)
