@@ -60,7 +60,7 @@
       pushed); #122 (branch sx-comment-length) fixed it, master CI green on 70066dd
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [x] Remote branches merged in #112-#123 deleted (user, 2026-12-19)
-- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only, docs-after-132, rdap-only-rest, docs-after-135, unicode-alias-keys, docs-after-137, whois-refused-reset merged: user to delete
+- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only, docs-after-132, rdap-only-rest, docs-after-135, unicode-alias-keys, docs-after-137, whois-refused-reset, docs-after-139, hk-idn-test-domain merged: user to delete
 - [x] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
       check with live lookups before changing (rate limits) -> #130 (branch zz-server-diff, S28, T105-T108): 148 differ;
       CNAME chain: 101 same backend -> IANA name; 47 live: 42 moved to IANA's server, 5 kept (sd, 3 cn IDN, sg IDN)
@@ -88,6 +88,8 @@
       2026-12-19, testdata): IANA lists both, no rdap. Recheck in a few days; still down -> private registry (S24.3 way)
 - [x] make test: xn--j6w193g (香港) used the same `_test` hkirc.hk as hk -> branch hk-idn-test-domain (S33, T122-T123):
       _test 香港互聯網註冊.香港 + testdata; hk domain_name no longer includes "Bundled Domain Name: ..."
+      #141 merged (needed a second try: first blocked). Crosscheck 2026-12-21: S33 = code; ruff, mypy, all ci tests,
+      bin/test.sh 70/0; ZZ 1531 keys, 606 private
 - [ ] Found in S33: testdata/hkirc.hk/input is a rate-limit answer ("Please maintain at least 10-second time before
       starting another enquiry"), expected output FailedParsingWhoisOutput: add that text to QuotaStrings
       (-> WhoisQuotaExceededError, not cached) and/or refresh hkirc.hk testdata with a real answer (wait > 1 min)
