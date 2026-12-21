@@ -27,3 +27,14 @@
   README "next release" line ok; analizer/oneTld.py comment already says alias keys not needed.
 - Root vtmp/ was gone: scratch venv used. CI rule: 8 releases, 7 artifacts, none older than 14 days -> no cleanup.
 - Plan + Handover updated.
+
+## make test: hm / sy / hk FailedParsingWhoisOutput (branch whois-refused-reset)
+- #138 docs merged. User ran make test: hkirc.hk, registry.hm, tld.sy -> FailedParsingWhoisOutput, empty answer.
+- Live: hkirc answers 1-2 quick queries, then "Connection reset by peer" (rate limit; hk + xn--j6w193g both test
+  hkirc.hk). whois.registry.hm 43 refused, 80/443 timeout; whois.tld.sy 43 refused, 80/443 open (testdata 2026-12-19
+  ok). IANA lists both servers, no rdap.
+- User asked why refused is not "connection refused" like timeouts: whoisCliInterface._postProcessingResult cut
+  "connect: Connection refused" / "fgets: Connection reset by peer" out of the cli output and returned the header
+  as the answer (since 2023) -> parser: FailedParsingWhoisOutput. User: fix on a new branch.
+- Fix (S32): no answer beyond the cli header -> WhoisCommandFailedError "whois server did not answer (<reason>)";
+  answer before the reset still parsed. ci_lookup.checkRefusedReset (6 fail on master). ruff, mypy, ci tests, 69/0.

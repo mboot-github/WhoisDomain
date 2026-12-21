@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""Offline checks of the lookup path: unknown dates, cache, reused ParameterContext, partial answers (no network)."""
+"""Offline checks of the lookup path: unknown dates, cache, reused ParameterContext, partial answers, refused / reset (S32) (no network)."""
 
 import contextlib
 import dataclasses
@@ -185,6 +185,43 @@ def checkPartial() -> None:
         check("without parse_partial_response: timeout error", got, expected="WhoisCommandTimeoutError")
 
 
+# S32: refused / reset by the whois server ------------------------------------------------------------
+HEADER = 'echo "Using server whois.example.com."; echo "Query string: \\"$last\\""; echo'
+
+
+def outcome(cmd: str, **kwargs: object) -> str:
+    freshCache()
+    try:
+        w = whoisdomain.query("google.com", pc=whoisdomain.ParameterContext(whoisOnly=True, cmd=cmd, **kwargs))  # type: ignore[arg-type]
+    except WhoisExceptionError as e:
+        return f"{type(e).__name__}: {e}"
+    if w is None:
+        return "None"
+    return f"_exception: {w._exception}" if getattr(w, "_exception", None) else f"name: {w.name}"
+
+
+def checkRefusedReset() -> None:
+    with tempfile.TemporaryDirectory() as d:
+        last = 'for a in "$@"; do last="$a"; done'
+        for err in ("connect: Connection refused", "fgets: Connection reset by peer"):
+            reason = err.split(": ", 1)[1]
+            cmd = fakeWhois(d, f'{last}\n{HEADER}\necho "{err}" >&2\nexit 2')
+            got = outcome(cmd)
+            check(f"{reason}, no answer: WhoisCommandFailedError", got.split(":", 1)[0], expected="WhoisCommandFailedError")
+            check(f"{reason}: message names it", f"did not answer ({reason})" in got, expected=True)
+            got = outcome(cmd, simplistic=True)
+            check(f"{reason}, simplistic: message in _exception", got.startswith("_exception:") and reason in got, expected=True)
+        # an answer received before the reset is still parsed
+        cmd = fakeWhois(d, f'{last}\n{HEADER}\ncat "{TESTDATA}/google.com/input"\necho "fgets: Connection reset by peer" >&2\nexit 2')
+        check("reset after an answer: parsed", outcome(cmd), expected="name: google.com")
+        # IPv6 tried first, then refused on IPv4: still no answer
+        cmd = fakeWhois(d, f'{last}\n{HEADER}\necho "connect: Network is unreachable" >&2\necho "connect: Connection refused" >&2\nexit 2')
+        check("unreachable + refused: WhoisCommandFailedError", outcome(cmd).split(":", 1)[0], expected="WhoisCommandFailedError")
+        # another failure keeps its old error
+        cmd = fakeWhois(d, f'{last}\n{HEADER}\necho "connect: No route to host" >&2\nexit 2')
+        check("other connect error: WhoisCommandFailedError", outcome(cmd).split(":", 1)[0], expected="WhoisCommandFailedError")
+
+
 # S21.1: tld is imported only for withPublicSuffix ------------------------------------------------------
 def checkPublicSuffix() -> None:
     freshCache()
@@ -200,6 +237,7 @@ def main() -> None:
     checkCache()
     checkReusedPc()
     checkPartial()
+    checkRefusedReset()
     checkPublicSuffix()
     if FAILED:
         print(f"{len(FAILED)} failed")

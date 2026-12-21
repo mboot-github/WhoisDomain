@@ -289,6 +289,14 @@ The whois (cli) path is out of scope unless stated.
   extend am / co.il / ae / ir; xn--ses554g keeps whois.gtld.knet.cn (IANA's whois.nic.xn--ses554g resolves, port 43 timeout).
 - S31.4 S30.3 is void (no alias keys); `عراق` dropped from S24.3 (xn--mgbtx2b stays private).
 
+## S32 whois server refused / reset (2026-12-21)
+- S32.1 whois cli exit not 0 / 1 with `connect: Connection refused` or `fgets: Connection reset by peer` and no answer
+  (only the cli's own lines: Using server, Query string, [Querying ...], [server], other `connect:` / `fgets:` errors): WhoisCommandFailedError
+  "whois server did not answer (<reason>): <cli output>", not FailedParsingWhoisOutput (the message used to be cut
+  out and the header parsed). simplistic: the message in `_exception`. Not cached (raised before the cache stores it).
+- S32.2 With an answer before the reset / refused message: the message is removed and the answer parsed (as before).
+- S32.3 Other cli failures unchanged (WhoisCommandFailedError; simplistic: raw output to the parser).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.
