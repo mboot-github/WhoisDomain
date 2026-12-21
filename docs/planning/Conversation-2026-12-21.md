@@ -111,3 +111,13 @@
 - #149 merged (71ebf85 = branch tree). Crosscheck: S37 = code (ZZ["kz"] padded keys, xn--80ao21a extends kz);
   bin/test.sh 71/0; ruff, ci_parse / ci_tlddb / ci_lookup / ci_idn / ci_package / ci_rdap_registrar ok; ZZ 1531 keys,
   606 private. T121 pass (user's make test). Plan, Done, Tests, Handover updated.
+
+## sg IDN tlds live check (branch sg-idn-servers)
+- Live port 43 (socket): IANA whois for xn--yfro4i67o = whois.zh.sgnic.sg, for xn--clchc0ea0b2g2a9gcd = whois.ta.sgnic.sg.
+  whois.sgnic.sg (ZZ server of xn--yfro4i67o) answers "Error code: 10110 ... must end with .sg": wrong server.
+  ta.sgnic.sg (old `_test`) rejected by the ta server; nic.* / sgnic.* in the IDN tlds: "usage restrictions" (01044).
+- Real domains found: 联合早报.新加坡 (SPH Media, CSC) and தமிழ்.சிங்கப்பூர். Both answers in the S36 sg layout,
+  parsed fully with the current rules (offline, TEST_WHOIS_PYTHON).
+- ZZ: xn--yfro4i67o -> whois.zh.sgnic.sg + `_test`, xn--clchc0ea0b2g2a9gcd `_test` fixed. testdata for the zh domain
+  only (the ta registrant is a private person). bin/test.sh 72/0; ruff, mypy, ci_tlddb / ci_parse / ci_idn ok.
+  Spec S38, T130-T131.

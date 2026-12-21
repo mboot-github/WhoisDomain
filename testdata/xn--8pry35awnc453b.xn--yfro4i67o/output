@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< xn--8pry35awnc453b.xn--yfro4i67o >>>>>>>>>>>>>>>>>>>>
+name               str               'xn--8pry35awnc453b.xn--yfro4i67o'
+tld                str               'xn--yfro4i67o'
+registrar          str               'CSC Corporate Domains Inc'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'SPH MEDIA LIMITED'
+registrant_country str               ''
+status             str               'clientTransferProhibited https://icann.org/epp#clientTransferProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['VerifiedID@SG-OK', 'clientTransferProhibited https://icann.org/epp#clientTransferProhibited']
+emails             list              ['nmssp@sph.com.sg']
+name_servers       list              ['ns-1265.awsdns-30.org', 'ns-2018.awsdns-60.co.uk', 'ns-267.awsdns-33.com', 'ns-531.awsdns-02.net']
+dnssec             bool              False
+updated_date       datetime.datetime 2026-08-04 16:56:36
+expiration_date    datetime.datetime 2027-09-09 05:49:28
+creation_date      datetime.datetime 2011-09-09 05:49:28
+_rdap_             dict              {}
+__lookup__         str               'whois'
