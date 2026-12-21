@@ -649,15 +649,16 @@ ZZ["kr"] = {
 }
 
 ZZ["kz"] = {
-    "domain_name": R(r"Domain name\.+:\s(.+)"),
-    "registrar": R(r"Current Registar:\s(.+)"),
+    # layout since 2026 or earlier: "Key....: value", dots pad the key
+    "domain_name": R(r"Domain Name\.+:\s(.+)"),
+    "registrar": R(r"Current Registrar\.+:\s(.+)"),
     "registrant_country": R(r"Country\.+:\s?(.+)"),
-    "expiration_date": None,
-    "creation_date": R(r"Domain created:\s(.+)"),
-    "updated_date": R(r"Last modified :\s(.+)"),
-    "name_servers": R(r"ary server\.+:\s+(\S+)"),
-    "status": R(r"Domain status :(?:\s+([^\n]+)\n)"),
-    "registrant": R(r"Organization Using Domain Name\s*\n.*\n\s*Organization Name\.*:\s*([^\n]*)\n"),
+    "expiration_date": R(r"Expiration date\.+:\s(\S+ \S+)"),
+    "creation_date": R(r"Domain created\.+:\s(\S+ \S+)"),
+    "updated_date": R(r"Last modified\.+:\s(\S+ \S+)"),
+    "name_servers": R(r"Name Server\.+:\s+(\S+)"),
+    "status": R(r"Domain status\.+:\s(.+)"),
+    "registrant": R(r"Registrant\s*\n(?:.*\n)*?Organization Name\.+:\s*([^\n]*)\n"),
 }
 
 ZZ["lt"] = {

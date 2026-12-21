@@ -12,6 +12,11 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
 - [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
       ir / xn--mgba3a4f16a (nic.ir), sy / xn--ogbpf8fl (tld.sy), co.th / th, xn--55qw42g / xn--zfr164b (conac.cn,
       not in the tld, S28.3), 10 India IDN tlds (nixiregistry.in); only hkirc is known to rate limit
+- [ ] make test 2026-12-21 timeouts: gp, ir, pf, ws (jo known dead). May be rate limiting per source IP (user: some
+      servers say "try again" without a time limit, so no hard limits): recheck from a quiet state, never mark dead on
+      a timeout alone; check whether rdap exists and behaves better for them
+- [ ] td: "connect: Network is unreachable" (IPv6) gives WhoisCommandFailed without the "(reason)" text that
+      refused / reset get (S32): add it
 - [ ] Found in S36: testdata can hide a registry format change (sg: old layout in testdata, live answer gave None).
       Idea: a live check (outside CI) that parses each `_test` domain and flags name None / no dates
 - [ ] xn--yfro4i67o (新加坡) and xn--clchc0ea0b2g2a9gcd (சிங்கப்பூர்) extend sg: not checked live with the S36 layout

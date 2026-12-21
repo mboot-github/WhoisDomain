@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.kz >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.kz'
+tld                str               'kz'
+registrar          str               'KAZNIC'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'KazNIC'
+registrant_country str               'KZ'
+status             str               'ok - Normal state.'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ok - Normal state.']
+emails             list              []
+name_servers       list              ['ns.nic.kz', 'ns.relcom.kz', 'ns1.nic.kz']
+dnssec             bool              False
+updated_date       datetime.datetime 2022-12-05 17:28:31
+expiration_date    datetime.datetime 2031-01-01 18:59:59
+creation_date      datetime.datetime 1999-08-17 21:34:57
+_rdap_             dict              {}
+__lookup__         str               'whois'
