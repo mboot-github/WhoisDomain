@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-21, after #155)
+# Handover (snapshot 2026-12-21, after #157)
 
 ## State
-- master = 001acb7 (#155 .公益 / .政务), after #154 (docs), #153 (td unreachable), #152 (docs), #151 (sg IDN tlds), #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = a46ca82 (#157 liveTestCheck), after #156 (docs), #155 (.公益 / .政务), #154 (docs), #153 (td unreachable), #152 (docs), #151 (sg IDN tlds), #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -67,25 +67,30 @@
 - #155 公益 / 政务 (S40, T133): xn--55qw42g / xn--zfr164b -> IANA server whois.nic.<tld> (CNAME whois.ngtld.cn, CNNIC);
   whois.conac.cn still answers but stale (nic.<tld> updated 2024-10-15, expiry 2025-11-13). `_test` nic.<tld> (no
   other registered domain found). testdata nic.xn--zfr164b; bin/test.sh 73/0. Crosscheck 2026-12-21: S40 = code.
+- #157 liveTestCheck (S41, T134-T136): bin/liveTestCheck.py queries every non-private tld's own `_test` + testdata/
+  DOMAINS.txt, whois only, flags None / no name / no dates / errors (exit 1), lists timeouts / refused / reset.
+  bin/whois43.py = port 43 stand-in for the cli (JPRS `/e`). First run: 540 domains, 503 ok, 6 real findings (Plan.md:
+  ac.uk parser, test domains vg / tw / spb.ru / com.ru / xn--ygbi2ammx). T136 commit missed the merge: in docs-after-157.
 - User (2026-12-21): whois timeouts can be per-source-IP rate limiting; some servers say "try again" without a time
   limit, so no hard rate-limit rules. Never mark a tld dead on a timeout alone; prefer rdap where it behaves better.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout / docs-after-149 / sg-idn-servers / docs-after-151 / td-unreachable / docs-after-153 / conac-idn-test merged,
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout / docs-after-149 / sg-idn-servers / docs-after-151 / td-unreachable / docs-after-153 / conac-idn-test / docs-after-155 / live-test-check merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-155`.
+  + this docs branch `docs-after-157`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-155` (Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-157` (Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
 Open items are all in Plan.md (grouped: live checks, code, release, housekeeping, waiting). First ones:
-1. Live check script outside CI: parse every `_test` domain, flag name None / no dates (skip known date-less tlds,
-   list in Plan.md). Found sg and kz so far.
-2. Recheck hm / sy (refused) and timeouts gp / ir / pf / ws from a quiet state; check rdap for them. Dead only when
-   refused / NXDOMAIN repeatedly, never on timeout alone. Next make test: td should show "(Network is unreachable)".
-3. Small: registrar_iana_id for the CNNIC ngtld layout (`Sponsoring Registrar IANA ID:`, S40.3).
-4. Release: README section rename + Updates.md copy + drop oldest section; T46 in the Docker job log.
+1. ac.uk: whois.nic.ac.uk answers in the ICANN layout, query gives None (raw: rerun `bin/liveTestCheck.py --tld
+   '^ac\.uk$' --out <dir>`); rules + testdata (S36 / S37 way).
+2. Fix the test domains liveTestCheck flagged: vg (nic.vg not found), tw (net.tw reserved), spb.ru / com.ru (not at
+   whois.nic.ru), xn--ygbi2ammx (pnina.ps is in private ps). Find real domains first.
+3. Recheck hm / sy (refused) and timeouts from a quiet state (liveTestCheck list in Plan.md); never dead on timeout alone.
+4. Small: registrar_iana_id for the CNNIC ngtld layout (S40.3).
+5. Release: README section rename + Updates.md copy + drop oldest section; T46 in the Docker job log.
 
 ## Open decisions (user)
 - Telling Home Assistant maintainers (they pin 2.20260806.3): later (user).
@@ -97,6 +102,8 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
   and review `git diff testdata/`.
 - rdap tests without network: tests/ci_rdap_429.py pattern (httpx2.MockTransport + patched whodap.DNSClient.new_client,
   `whois_rdap._sleep` / `_now` patched).
+- `make check` / `make format` / `make mypy` do `rm -rf vtmp` and reinstall only their tools: run tests after
+  `vtmp/bin/pip install -r requirements.txt`. ruff for files outside whoisdomain/: a scratch venv with ruff==0.17.8.
 - vtmp may lack requirements (2026-12-21: whodap missing -> ci_tlddb import error): `vtmp/bin/pip install -r requirements.txt`.
 - Root `vtmp/` venv may be missing or broken (2026-12-21: vtmp/bin/python -> missing python3.11; make test rebuilds it with python3.11 on the user's side): `rm -rf vtmp; make mypy`, or a scratch venv:
   `python3.14 -m venv <scratch>/venv; <scratch>/venv/bin/pip install -r requirements.txt ruff==0.17.8 mypy==2.5.0 redis types-redis; pip install -e .`
@@ -107,6 +114,8 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
 - CI tests (offline unless noted), from the repo root with the package importable (`PYTHONPATH=.` or installed):
   `tests/ci_rdap_registrar.py`, `tests/ci_idn.py`, `tests/ci_cli.py` (needs `whoisdomain` on PATH),
   `tests/ci_parse.py`, `tests/ci_package.py`, `tests/ci_lookup.py` (fake whois via `cmd=`), live: `tests/ci_live_lookup.py`.
+- Live check (not CI, ~25 min): `vtmp/bin/python bin/liveTestCheck.py --out <scratch dir>` (`--tld REGEX` for a subset,
+  `--cmd "python3 bin/whois43.py"` without the cli); exit 1 = something flagged, see `# flagged` at the end.
 - Offline whois parse: `TEST_WHOIS_PYTHON=testdata ./test2.py --whoisOnly -d google.com`.
   Compare branches: run that for every testdata domain on master (git archive) and the branch, also with
   `TZ=America/New_York`, and diff.
@@ -127,6 +136,8 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
 - Release: right after PyPI publish some CDN nodes serve an old index; Dockerfile retries (#93).
   `gh run rerun` by the user did not always take: check `attempt` in `gh run view`.
 - Claude's gh is read-only, no GitHub SSH key: user pushes; PR via compare URL. Check remote head after push.
+- A commit pushed while the PR is being merged can miss the squash (T136, #157): check `git diff <local> origin/master`
+  after each merge; carry a missed commit into the next docs branch.
 - Before saying "ready for push": `git status -sb` must not show `ahead` after the user's push, and the PR's
   headRefOid must be the local HEAD; else a late fix commit is left out (happened with #121).
 - `git fetch origin` (SSH) fails for Claude: `git fetch https://github.com/mboot-github/WhoisDomain.git master:refs/remotes/origin/master`.
@@ -143,7 +154,8 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
 - Test data from live answers: no private persons as registrant (public repo); pick a company domain.
 - Inherited `_test` (extend com -> google.com) is not a domain of the tld: for live checks use the tld's own
   `_test` from tld_regexpr.ZZ, else nic.<tld> (serverDiff does).
-- No whois cli on this host: live port 43 via socket (serverDiff.whois43); port 43 works behind the proxy.
+- whois cli 5.6.6 installed on this host since 2026-12-21 (before: none; bin/whois43.py / serverDiff.whois43 via socket).
+  Port 43 works behind the proxy.
   Cli behaviour (exit codes, `connect:` lines) is tested with a fake whois shell script (tests/ci_lookup.fakeWhois, `cmd=`).
 - whois.hkirc.hk resets the connection after 1-2 quick queries (even 15 s apart): wait > 1 min between live hk checks.
 - GitHub may show a PR "BLOCKED" with all checks green: user retries the merge; verify master head before a crosscheck.
