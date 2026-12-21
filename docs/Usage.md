@@ -56,7 +56,8 @@ All derive from `WhoisExceptionError`; the main ones:
   * `WhoisInvalidDomainError`: the domain name is not valid
 
   * `UnknownTldError`: the tld is not supported
-  * `WhoisCommandFailedError`: the whois cli failed (not found, error code)
+  * `WhoisCommandFailedError`: the whois cli failed (not found, error code, or the server refused / reset the
+    connection without an answer: "whois server did not answer (...)")
   * `WhoisQuotaExceededError`: the whois server refuses because of too many queries
   * `WhoisPrivateRegistryError`: the registry gives no public data
   * `WhoisCommandTimeoutError`: the whois cli took longer than `timeout`

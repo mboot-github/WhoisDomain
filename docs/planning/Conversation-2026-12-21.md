@@ -38,3 +38,8 @@
   as the answer (since 2023) -> parser: FailedParsingWhoisOutput. User: fix on a new branch.
 - Fix (S32): no answer beyond the cli header -> WhoisCommandFailedError "whois server did not answer (<reason>)";
   answer before the reset still parsed. ci_lookup.checkRefusedReset (6 fail on master). ruff, mypy, ci tests, 69/0.
+
+## S32 merged; crosscheck + handover (branch docs-after-139)
+- #139 merged (8f7d501 = branch tree). Crosscheck: S32 = code; ruff, mypy, ci tests, bin/test.sh 69/0.
+  docs/Usage.md: WhoisCommandFailedError line names refused / reset. T121 (live make test on master) still open.
+- Plan + Handover updated.
