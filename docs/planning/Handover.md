@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-21, after #145)
+# Handover (snapshot 2026-12-21, after #147)
 
 ## State
-- master = c2fb3ce (#145 hk dnssec), after #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 3b7fa1c (#147 sg / bg dnssec + Plan split), after #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -51,28 +51,27 @@
   not cached (ci_lookup.checkCache); testdata/hkirc.hk now a real answer (was the rate-limit text).
 - #145 hk dnssec (S35, T126): whoisParser._doDnsSec: empty value after `DNSSEC:` -> next non-empty line; parts split
   on "/" (bundled "signedDelegation / signedDelegation"). Only the 2 hk testdata outputs changed (True).
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec merged,
+- #147 sg / bg (S36, T127-T128): whois.sgnic.sg answers in the ICANN layout (live answer parsed to None before);
+  ZZ["sg"] extends com + `Registrant Name:`; testdata/sgnic.sg = live answer 2026-12-21. `DNSSEC: active` (.bg)
+  counts as signed, `inactive` / `unsigned` False (ci_parse.checkDnsSecWording). docs/planning: Plan.md = open items
+  only, finished items in Done.md. Crosscheck 2026-12-21: S36 = code, bin/test.sh 70/0, dnssec True in 15 outputs.
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-145`.
+  + this docs branch `docs-after-147`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-145` (Plan + Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-147` (Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
-1. T121: user reruns `make test` on master: hm / sy / hk should show WhoisCommandFailed (did not answer), not
-   FailedParsingWhoisOutput. Recheck hm / sy in a few days (w43.py-style socket check, IANA); still refused ->
-   `{"_privateRegistry": True}` with comment, as S24.3 (ci_tlddb.checkDeadWhois).
-   Found in S33 (Plan): 6 groups of tlds share one `_test`. Found in S35 (Plan): sg ("signed" on the next line) and
-   bg ("DNSSEC: active") give dnssec False: check their unsigned wording live before accepting those values.
-   From Plan: recheck S28.3 kept 4 (sd, xn--55qw42g, xn--zfr164b, xn--yfro4i67o); parser gap nic.mw
-   (expiration_date None); mocked-HTTP tests T9-T13; client class (module globals).
-   Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
-2. Next release: copy its README section to docs/Updates.md (S17.5) and drop the oldest README release section (S17.6).
-3. Analyzer: `cd analizer; rm IanaDb.sqlite; make IanaDb.sqlite; make test` -> report in analizer/1 (stderr in 2).
-   Server diff: `cd analizer; vtmp/bin/python serverDiff.py [--live --out <scratch dir>]`.
-4. Next release: confirm T46 (Docker retry) in the job log if PyPI lags.
+Open items are all in Plan.md (grouped: live checks, code, release, housekeeping, waiting). First ones:
+1. T121: user reruns `make test` on master (hm / sy / hk: WhoisCommandFailed, not FailedParsingWhoisOutput).
+2. Recheck hm / sy live; still refused -> `{"_privateRegistry": True}` with comment (S24.3, ci_tlddb.checkDeadWhois).
+3. Live check of the 2 IDN tlds that extend sg (xn--yfro4i67o, xn--clchc0ea0b2g2a9gcd) with the S36 rules.
+4. Idea from S36: live check outside CI that parses every `_test` domain and flags name None / no dates (testdata can
+   hide a format change, as sg did).
+5. Release: README section rename + Updates.md copy + drop oldest section; T46 in the Docker job log.
 
 ## Open decisions (user)
 - Telling Home Assistant maintainers (they pin 2.20260806.3): later (user).
@@ -84,7 +83,7 @@
   and review `git diff testdata/`.
 - rdap tests without network: tests/ci_rdap_429.py pattern (httpx2.MockTransport + patched whodap.DNSClient.new_client,
   `whois_rdap._sleep` / `_now` patched).
-- Root `vtmp/` venv may be missing (was gone 2026-12-21): `make mypy` recreates it, or a scratch venv:
+- Root `vtmp/` venv may be missing or broken (2026-12-21: vtmp/bin/python -> missing python3.11): `rm -rf vtmp; make mypy`, or a scratch venv:
   `python3.14 -m venv <scratch>/venv; <scratch>/venv/bin/pip install -r requirements.txt ruff==0.17.8 mypy==2.5.0 redis types-redis; pip install -e .`
 - Local lint = CI lint: `make check`, `make format`, `make mypy` (venv, ruff 0.17.8, mypy 2.5.0, whoisdomain/ only).
   The system ruff is 0.17.2 and reports different rules: use the venv / pinned version.
@@ -100,6 +99,8 @@
 - Workflows: `actionlint`.
 
 ## Gotchas
+- testdata is a snapshot: a registry format change (sg 2026) keeps bin/test.sh green while live lookups give None.
+- Plan.md = open items only: move an item to Done.md when it is merged.
 - DNS on this host (192.168.122.1) can give NXDOMAIN where public resolvers answer: check 1.1.1.1 / 9.9.9.9 before calling a server dead.
 - Local `master` goes stale (no SSH fetch): branch from origin/master after the https fetch, not from `master`.
 - CI runs on pull_request and master pushes only: a pushed branch without PR has no CI run.

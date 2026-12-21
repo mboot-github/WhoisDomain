@@ -38,7 +38,7 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
 ## Housekeeping (user)
 - [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only,
       docs-after-132, rdap-only-rest, docs-after-135, unicode-alias-keys, docs-after-137, whois-refused-reset,
-      docs-after-139, hk-idn-test-domain, docs-after-141, hkirc-quota, docs-after-143, hk-dnssec, docs-after-145
+      docs-after-139, hk-idn-test-domain, docs-after-141, hkirc-quota, docs-after-143, hk-dnssec, docs-after-145, sg-bg-dnssec
       merged: user to delete
 - [ ] Root `vtmp/bin/python` points to a missing python3.11: `rm -rf vtmp; make mypy` recreates it
 
