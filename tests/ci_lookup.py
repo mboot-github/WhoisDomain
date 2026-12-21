@@ -106,6 +106,18 @@ def checkCache() -> None:
         check("cached quota answer ignored, fresh answer used", w.name if w else None, expected="google.com")
         check("good answer cached", "google.com" in cache.memCache, expected=True)
 
+    # S34: the hkirc rate-limit answer is a quota answer, not a parse failure, and not cached
+    hkirc = "[Querying whois.hkirc.hk]\n[whois.hkirc.hk]\nPlease maintain at least 10-second time before starting another enquiry.\n"
+    with withAnswer("hkirc.hk", hkirc) as d:
+        cache = freshCache()
+        try:
+            queryOffline(d, "hkirc.hk")
+            got = "no error"
+        except WhoisExceptionError as e:
+            got = type(e).__name__
+        check("hkirc rate limit: WhoisQuotaExceededError", got, expected="WhoisQuotaExceededError")
+        check("hkirc rate limit not cached", list(cache.memCache), expected=[])
+
     with tempfile.TemporaryDirectory() as d:
         f = str(pathlib.Path(d) / "cache.dbm")
         c = whoisdomain.DBMCache(dbmFile=f, cache_max_age=100)

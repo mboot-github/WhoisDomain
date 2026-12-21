@@ -57,3 +57,9 @@
 - First "merged": #141 still open, BLOCKED (checks green) -> told user. Then merged (e5ac6a2 = branch tree).
 - Crosscheck: S33 = code (_test, hk domain_name rule, testdata); ruff, mypy, ci tests, bin/test.sh 70/0.
 - Plan + Handover updated.
+
+## hkirc rate limit in QuotaStrings (branch hkirc-quota)
+- #142 docs merged. User: add the hkirc rate-limit text to QuotaStrings.
+- Added "time before starting another enquiry" (only in that answer in testdata). ci_lookup.checkCache: hkirc text
+  -> WhoisQuotaExceededError, not cached (2 fail without it). testdata/hkirc.hk: real answer (live, after a 70 s
+  wait) replaces the rate-limit text; parses fully. bin/test.sh 70/0; ruff, mypy, ci tests ok. Spec S34, T124-T125.

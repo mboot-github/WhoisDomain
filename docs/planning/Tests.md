@@ -127,6 +127,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T121 | S32.1 | `make test` (live): hm / sy (port 43 refused) and hk (hkirc rate limit: reset) show WhoisCommandFailed, not FailedParsingWhoisOutput | live (user) | open |
 | T122 | S33.1 | tests/ci_tlddb.checkHkIdnTest: 香港 _test is the new domain, hk keeps hkirc.hk, testdata input + output present | CI + local | pass |
 | T123 | S33.1-S33.2 | testdata xn--blq35eru2b4ynehd87sxlz.xn--j6w193g (live answer 2026-12-21): name 香港互聯網註冊.hk (was the whole line incl. "Bundled Domain Name"), registrar, registrant, dates, name servers; bin/test.sh 70/0, other outputs unchanged; ruff, mypy, ci tests | CI + local | pass |
+| T124 | S34.1 | tests/ci_lookup.checkCache: hkirc rate-limit answer -> WhoisQuotaExceededError, cache empty; without the new string: FailedParsingWhoisOutputError + cached (2 fail) | CI + local | pass |
+| T125 | S34.2 | testdata/hkirc.hk real answer (live 2026-12-21): name hkirc.hk, registrar, registrant, dates, 4 name servers; bin/test.sh 70/0; ruff, mypy, ci tests | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
