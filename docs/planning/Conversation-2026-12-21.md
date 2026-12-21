@@ -159,3 +159,5 @@
   exceptions; timeouts / refused / reset listed, not flagged. bin/whois43.py: port 43 stand-in (no whois cli here),
   `/e` for JPRS. Fake whois test: flagged + exit 1. Full run 540 domains: 503 ok, 12 flagged -> Plan (ac.uk new
   layout = parser, vg / tw / spb.ru / com.ru / فلسطين test domains, bg / dz / sa IDN extend com). Spec S41, T134-T135.
+- PR #157 open, CI green. User installed the whois cli (5.6.6): it sends `/e` to JPRS like whois43.py; rerun of the
+  12 flagged with the cli: same 6 real findings (T136). Handover gotcha "no whois cli on this host" is outdated.
