@@ -60,7 +60,7 @@
       pushed); #122 (branch sx-comment-length) fixed it, master CI green on 70066dd
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [x] Remote branches merged in #112-#123 deleted (user, 2026-12-19)
-- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only, docs-after-132, rdap-only-rest, docs-after-135, unicode-alias-keys merged: user to delete
+- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only, docs-after-132, rdap-only-rest, docs-after-135, unicode-alias-keys, docs-after-137, whois-refused-reset merged: user to delete
 - [x] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
       check with live lookups before changing (rate limits) -> #130 (branch zz-server-diff, S28, T105-T108): 148 differ;
       CNAME chain: 101 same backend -> IANA name; 47 live: 42 moved to IANA's server, 5 kept (sd, 3 cn IDN, sg IDN)
@@ -82,6 +82,8 @@
 - [x] make test 2026-12-21: hm / sy / hk gave FailedParsingWhoisOutput with an empty answer -> branch whois-refused-reset
       (S32, T119-T121): refused / reset without answer raised as WhoisCommandFailedError (was: message cut out,
       header parsed, since 2023). hk = hkirc rate limit (2 quick queries, then reset; hk + xn--j6w193g both test hkirc.hk)
+      #139 merged. Crosscheck 2026-12-21: S32 = code (raise before cache put, other failures unchanged); ruff, mypy,
+      all ci tests, bin/test.sh 69/0; docs/Usage.md WhoisCommandFailedError line extended. T121 (live make test) open
 - [ ] hm (whois.registry.hm: 43 refused, 80 / 443 timeout) and sy (whois.tld.sy: 43 refused, 80 / 443 open; worked
       2026-12-19, testdata): IANA lists both, no rdap. Recheck in a few days; still down -> private registry (S24.3 way)
 - [ ] make test: xn--j6w193g (香港) uses the same `_test` hkirc.hk as hk -> hkirc rate limit; own test domain or none
