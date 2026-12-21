@@ -145,3 +145,9 @@
   ...); nic.<tld> exists on both servers. conac.cn data stale (updated 2024-10-15, expiry 2025-11-13), CNNIC current
   (updated 2026-11-13, expiry 2027-11-12) -> IANA server, `_test` nic.<tld>. testdata nic.xn--zfr164b, bin/test.sh 73/0;
   ruff, mypy, ci_tlddb / ci_parse / ci_idn / ci_lookup ok. README next release line. Spec S40, T133.
+
+## S40 merged; crosscheck + handover (branch docs-after-155)
+- #155 merged (001acb7 = branch tree), master CI green. Crosscheck: S40 = code (both ZZ entries whois.nic.<tld> +
+  `_test` nic.<tld>, no conac left in ZZ); bin/test.sh 73/0; ruff, mypy, ci_tlddb / ci_parse / ci_idn / ci_lookup /
+  ci_package / ci_rdap_registrar ok (ci_cli not run: needs whoisdomain on PATH, CI green); ZZ 1531 keys, 606 private.
+  Plan: small follow-up registrar_iana_id (Sponsoring Registrar IANA ID). Done, Handover.
