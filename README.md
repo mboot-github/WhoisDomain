@@ -211,3 +211,7 @@ see the Analizer directory and `make suggest`.
   `.zara`, `.juegos`, `.forex`, ...) or no data (`.desi`, `.versicherung`): marked private registry (rdap only), also
   their unicode names (`.アマゾン`, `.商店`, ...). `.uk`, `.za`, `.cd`, `.sl`, `.et`, `.kred`, `.health` still answer
   whois and are unchanged
+- tld database: the 118 unicode tld keys (`онлайн`, `台灣`, `网址`, ...) removed; lookups always use the punycode
+  form, so unicode domains work as before. A unicode key no longer overrides the data of its punycode key (an
+  external dict with a unicode key still overrides on purpose). `.онлайн` (`xn--80asehdb`) had no whois server
+  this way and now uses whois.nic.xn--80asehdb; `get_TLD_RE()` / `validTlds()` / `-S` list punycode names only

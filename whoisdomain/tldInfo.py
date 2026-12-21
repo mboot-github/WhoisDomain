@@ -54,6 +54,10 @@ class TldInfo:
         if tld == tld2:
             return
 
+        # the punycode key's own ZZ entry wins, whatever the key order; an explicit override still wins (S31)
+        if not override and (tld2 in self.zzDictRef or tld2 in self.tldRegexDb):
+            return
+
         if self.withStore:
             self.tldRegexDb[tld2] = what
 

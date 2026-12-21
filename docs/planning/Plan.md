@@ -73,12 +73,12 @@
       (not supported / port 43 timeout or refused / no data) + 7 unicode alias keys; 7 kept (cd et sl za uk kred health),
       their answers as testdata; #134 CI green (#135 empty second merge). Crosscheck 2026-12-21: rdap-only tlds with a
       ZZ server = exactly the 7 kept, ci_tlddb ok, 72 testdata dirs, serverDiff 5 differ, S30 = code
-- [ ] Found in S28: unicode alias keys override the punycode entry (tldInfo._initOne registers the punycode form
-      without the override check): онлайн -> xn--80asehdb loses its _server; 新闻 / 网址 / 联通 give whois.gtld.knet.cn
-      instead of whois.nic.<tld>. Fix: punycode key wins, or drop the alias keys (S6.4: not needed). S30 worked
-      around it for 7 alias keys (marked private too)
+- [x] Unicode alias keys overrode the punycode entry -> branch unicode-alias-keys (S31, T115-T118): 118 unicode keys
+      dropped from ZZ, data they won with moved into the punycode entries (tw server, am / co.il / ae / ir extend,
+      xn--ses554g knet); _initOne: ZZ punycode entry wins, override still wins. Only real change: онлайн gets
+      whois.nic.xn--80asehdb (live ok). Old note "新闻 / 联通 wrong server" was wrong: only `_test` None
 - [ ] S28.3 kept: sd (both servers time out), xn--55qw42g / xn--zfr164b (test domain conac.cn is not in the tld),
-      xn--ses554g (IANA server timeout), xn--yfro4i67o (both error codes): recheck later
+      xn--yfro4i67o (both error codes): recheck later. xn--ses554g: settled in S31 (knet, IANA server port 43 timeout)
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
       ~220 ms import, 4 entry points + lock + merge order to handle. Next candidate was lazy `tld` import:
       done below
