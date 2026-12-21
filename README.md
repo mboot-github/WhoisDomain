@@ -226,3 +226,5 @@ see the Analizer directory and `make suggest`.
 - `.sg`: SGNIC changed its whois answer to the ICANN layout; the old rules found nothing (the query returned None).
   Name, dates, registrar, registrant, name servers, status and `dnssec` are read again
 - `.bg`: `dnssec` is True for `DNSSEC: active` (`inactive` stays False)
+- `.kz` / `.қаз`: whois.nic.kz pads its keys with dots; registrar, creation / updated / expiration date, name servers,
+  status and registrant were not found and are read again (expiration date is new)

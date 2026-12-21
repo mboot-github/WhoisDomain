@@ -320,6 +320,13 @@ The whois (cli) path is out of scope unless stated.
   `registrant` from `Registrant Name:` and `registrant_country` None. The IDN tlds extending sg inherit this.
 - S36.2 `DNSSEC:` value `active` (exact part, .bg) counts as signed; `inactive` (.bg unsigned) and `unsigned` stay False.
 
+## S37 .kz padded layout (2026-12-21)
+- S37.1 whois.nic.kz pads every key with dots (`Domain created.........: 1999-08-17 21:34:57 (GMT+0:00)`,
+  `Current Registrar......:`, `Name Server............:`, `Domain status..........:`) and now sends
+  `Expiration date........:`; the old rules (`Domain created:`, `Current Registar:`) found no registrar and no dates.
+  ZZ["kz"] matches the padded keys; dates without the `(GMT+0:00)` suffix; registrant = `Organization Name` after
+  `Registrant`. xn--80ao21a (.қаз) extends kz.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

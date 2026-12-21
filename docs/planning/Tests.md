@@ -132,6 +132,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T126 | S35.1-S35.2 | bin/test.sh / ci_parse: hkirc.hk and 香港互聯網註冊.香港 dnssec True (was False); the other 68 outputs unchanged (sgnic.sg / register.bg stay False); ruff, mypy, ci tests | CI + local | pass |
 | T127 | S36.1 | bin/test.sh: testdata/sgnic.sg = live answer 2026-12-21; output has name, registrar, registrant, dates, 3 name servers, dnssec True; other outputs unchanged except register.bg | CI + local | pass |
 | T128 | S36.2 | ci_parse.checkDnsSecWording: sg signedDelegation True / unsigned False, bg active True / inactive False; register.bg output dnssec True | CI + local | pass |
+| T129 | S37.1 | bin/test.sh: testdata/nic.kz (live answer 2026-12-21): registrar KAZNIC, registrant KazNIC, 3 name servers, creation / updated / expiration dates | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

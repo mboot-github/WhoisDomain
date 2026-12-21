@@ -94,3 +94,14 @@
 - #147 merged (3b7fa1c = branch tree). Crosscheck: S36 = code (ZZ["sg"] extends com, `active` in _doDnsSec);
   bin/test.sh 70/0; ZZ 1531 keys, 606 private; dnssec True in 15 outputs. Master CI for #147 was queued.
 - Handover updated (next steps point to Plan.md groups).
+
+## make test + kz (branch kz-layout)
+- User ran `make test` on master (./typescript). T121 pass: hm / sy refused, hk reset -> WhoisCommandFailed "did not
+  answer". Timeouts: gp, ir, pf, ws, jo; sx DNS failed once, ok in test3; td "Network is unreachable" (IPv6) gives
+  WhoisCommandFailed without the "(reason)" text.
+- Name / date scan: kz lost registrar + all dates (layout change: dot-padded keys, `Expiration date` added; no testdata).
+  dz `N/A`, sa / lv / ae publish no dates (live check): nothing to fix.
+- User: timeouts can be rate limiting per source IP; some servers say "try again" without a time limit, so no hard
+  rate-limit rules; rdap would be nice where it behaves better. Do not mark tlds dead on a timeout alone.
+- ZZ["kz"] rewritten for the padded keys; testdata/nic.kz = live answer; bin/test.sh 71/0; ruff, ci_parse, ci_tlddb ok.
+  Spec S37, T129.
