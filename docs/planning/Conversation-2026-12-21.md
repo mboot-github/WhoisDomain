@@ -89,3 +89,8 @@
   bin/test.sh: only sgnic.sg + register.bg change; 70/0. ci_parse.checkDnsSecWording. ruff, mypy, ci tests ok.
   Spec S36, T127-T128. Plan.md split: open items stay, done items moved to Done.md.
 - Root vtmp/bin/python points to a missing python3.11: scratch venv used.
+
+## S36 merged; crosscheck + handover (branch docs-after-147)
+- #147 merged (3b7fa1c = branch tree). Crosscheck: S36 = code (ZZ["sg"] extends com, `active` in _doDnsSec);
+  bin/test.sh 70/0; ZZ 1531 keys, 606 private; dnssec True in 15 outputs. Master CI for #147 was queued.
+- Handover updated (next steps point to Plan.md groups).
