@@ -7,7 +7,8 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       2026-12-19, testdata): IANA lists both, no rdap. Still refused in make test 2026-12-21. Recheck in a few days; still down -> private
       registry (S24.3 way)
 - [ ] S28.3 kept: sd (both servers time out), xn--55qw42g / xn--zfr164b (test domain conac.cn is not in the tld),
-      xn--yfro4i67o: settled in S38 (whois.zh.sgnic.sg). xn--ses554g: settled in S31 (knet, IANA server port 43 timeout)
+      xn--yfro4i67o: settled in S38 (whois.zh.sgnic.sg). Next for xn--55qw42g / xn--zfr164b: find a real domain
+      of the tld first (S38 way), then compare the servers. xn--ses554g: settled in S31 (knet, IANA server port 43 timeout)
 - [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
       ir / xn--mgba3a4f16a (nic.ir), sy / xn--ogbpf8fl (tld.sy), co.th / th, xn--55qw42g / xn--zfr164b (conac.cn,
       not in the tld, S28.3), 10 India IDN tlds (nixiregistry.in); only hkirc is known to rate limit
@@ -19,8 +20,6 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
 - [ ] Found in S36 / S37: testdata can hide a registry format change (sg, kz: live answer gave None). Idea: a live
       check (outside CI) that parses each `_test` domain and flags name None / no dates (a scan of make test output
       found kz). Known date-less: nl be at jp bg lu om qa lv sa ae; dz prints `N/A`
-- [ ] xn--yfro4i67o (新加坡) and xn--clchc0ea0b2g2a9gcd (சிங்கப்பூர்) extend sg: live check 2026-12-21 -> branch
-      sg-idn-servers (S38, T130-T131): zh server fixed, own `_test` for both; move to Done.md when merged
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve);
       user mailed dot.cf (2026-12-19), waiting for an answer

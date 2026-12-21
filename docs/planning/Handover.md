@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-21, after #149)
+# Handover (snapshot 2026-12-21, after #151)
 
 ## State
-- master = 71ebf85 (#149 kz layout), after #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 2eeecd1 (#151 sg IDN tlds), after #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -59,20 +59,23 @@
   jo; sx DNS failed once; td "Network is unreachable" without "(reason)" text. Scan for name None / no dates found kz.
 - #149 kz (S37, T129): whois.nic.kz pads keys with dots ("Domain created.........:") and added `Expiration date`;
   ZZ["kz"] rewritten, testdata/nic.kz = live answer; bin/test.sh 71/0. Crosscheck 2026-12-21: S37 = code.
+- #151 sg IDN (S38, T130-T131): xn--yfro4i67o -> whois.zh.sgnic.sg (whois.sgnic.sg: "must end with .sg"); own
+  `_test` for both sg IDN tlds (联合早报.新加坡, தமிழ்.சிங்கப்பூர்); both parse fully with the S36 sg rules.
+  testdata only for the zh domain (ta registrant = private person). bin/test.sh 72/0. Crosscheck 2026-12-21: S38 = code.
 - User (2026-12-21): whois timeouts can be per-source-IP rate limiting; some servers say "try again" without a time
   limit, so no hard rate-limit rules. Never mark a tld dead on a timeout alone; prefer rdap where it behaves better.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout merged,
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout / docs-after-149 / sg-idn-servers merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-149`.
+  + this docs branch `docs-after-151`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-149` (Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-151` (Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
 Open items are all in Plan.md (grouped: live checks, code, release, housekeeping, waiting). First ones:
-1. Live check of the 2 IDN tlds that extend sg (xn--yfro4i67o, xn--clchc0ea0b2g2a9gcd) with the S36 rules.
+1. xn--55qw42g / xn--zfr164b (S28.3 kept): find a real domain of each tld, then compare ZZ vs IANA server (S38 way).
 2. td: add the reason for "connect: Network is unreachable" to the did-not-answer message (S32 handling).
 3. Live check script outside CI: parse every `_test` domain, flag name None / no dates (skip known date-less tlds,
    list in Plan.md). Found sg and kz so far.
@@ -129,6 +132,9 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
 - Tests that query offline must reset the global cache (`doWhoisCommand.CACHE_STUB`), else an earlier answer is used.
 - main.py imports domainToAscii from whoisdomain.idnDomain: the package does not export it (mypy --strict attr-defined).
 - docs/whoisdomain-cli.md help block = `COLUMNS=100 whoisdomain -h`, indented 4: regenerate after a help text change.
+- Live check of a tld: find a real domain of it first. nic.<tld> / <registry>.<tld> may be blocked ("usage
+  restrictions", SGNIC 01044); a server's "must end with .<tld>" error means wrong server, not dead.
+- Test data from live answers: no private persons as registrant (public repo); pick a company domain.
 - Inherited `_test` (extend com -> google.com) is not a domain of the tld: for live checks use the tld's own
   `_test` from tld_regexpr.ZZ, else nic.<tld> (serverDiff does).
 - No whois cli on this host: live port 43 via socket (serverDiff.whois43); port 43 works behind the proxy.
