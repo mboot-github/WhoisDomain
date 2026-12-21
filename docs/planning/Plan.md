@@ -60,7 +60,7 @@
       pushed); #122 (branch sx-comment-length) fixed it, master CI green on 70066dd
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [x] Remote branches merged in #112-#123 deleted (user, 2026-12-19)
-- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only, docs-after-132, rdap-only-rest merged: user to delete
+- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only, docs-after-132, rdap-only-rest, docs-after-135, unicode-alias-keys merged: user to delete
 - [x] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
       check with live lookups before changing (rate limits) -> #130 (branch zz-server-diff, S28, T105-T108): 148 differ;
       CNAME chain: 101 same backend -> IANA name; 47 live: 42 moved to IANA's server, 5 kept (sd, 3 cn IDN, sg IDN)
@@ -76,7 +76,9 @@
 - [x] Unicode alias keys overrode the punycode entry -> branch unicode-alias-keys (S31, T115-T118): 118 unicode keys
       dropped from ZZ, data they won with moved into the punycode entries (tw server, am / co.il / ae / ir extend,
       xn--ses554g knet); _initOne: ZZ punycode entry wins, override still wins. Only real change: онлайн gets
-      whois.nic.xn--80asehdb (live ok). Old note "新闻 / 联通 wrong server" was wrong: only `_test` None
+      whois.nic.xn--80asehdb (live ok). Old note "新闻 / 联通 wrong server" was wrong: only `_test` None.
+      #137 merged, CI green. Crosscheck 2026-12-21: ZZ 1531 keys, 0 non-ascii, 606 private (13 were unicode keys),
+      1526 tld entries; all ci tests, bin/test.sh 69/0, ruff, mypy ok; serverDiff 5 differ (xn--ses554g now by choice); S31 = code
 - [ ] S28.3 kept: sd (both servers time out), xn--55qw42g / xn--zfr164b (test domain conac.cn is not in the tld),
       xn--yfro4i67o (both error codes): recheck later. xn--ses554g: settled in S31 (knet, IANA server port 43 timeout)
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of

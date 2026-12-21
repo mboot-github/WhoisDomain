@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-21, after #135)
+# Handover (snapshot 2026-12-21, after #137)
 
 ## State
-- master = a6277de (#135 = empty second merge of #134), after #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = fdc67ab (#137 unicode tld keys removed), after #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -33,20 +33,23 @@
 - #134 other rdap-only (S30, T112-T114): 134 tlds live; 127 private (11 "not supported", 114 port 43 timeout / refused
   on gmo / nic.br / 213.248.243.x, desi EBERO, versicherung empty) + 7 unicode alias keys; kept cd et sl za uk kred
   health (testdata added, 69/0). ci_tlddb.checkRdapOnlyRest. CI green. Now no tld without IANA whois has a dead ZZ server.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest merged,
+- #137 unicode keys (S31, T115-T118): 118 unicode ZZ keys removed (all had a punycode key); the data they won with
+  moved into the punycode entries (台湾 / 台灣 server twnic, հայ / ישראל / امارات / ایران extend am / co.il / ae / ir,
+  网址 keeps knet: IANA's server port 43 timeout). tldInfo._initOne: the ZZ punycode entry wins whatever the key
+  order; an external dict with a unicode key still overrides. Only real change: онлайн -> whois.nic.xn--80asehdb.
+  ci_tlddb.checkUnicodeAliasKeys. CI green. ZZ: 1531 keys, 606 private, 1526 tld entries.
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-135`.
+  + this docs branch `docs-after-137`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-135` (Plan + Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-137` (Plan + Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
-1. From Plan: unicode alias keys override punycode entries (онлайн no server; 新闻 / 网址 / 联通 wrong server): fix in
-   tldInfo._initOne (punycode key wins) or drop alias keys (S6.4); S30 had to mark 7 alias keys private for this.
-   Recheck S28.3 kept 5. Then parser gaps (nic.mw), mocked-HTTP tests T9-T13, client class.
-   Then: parser gaps (nic.mw), mocked-HTTP tests T9-T13, client class.
+1. From Plan: recheck S28.3 kept 4 (sd, xn--55qw42g, xn--zfr164b, xn--yfro4i67o); parser gap nic.mw
+   (expiration_date None); mocked-HTTP tests T9-T13; client class (module globals).
    Before a later release: rename README `## next release (not yet published)` to `## <version>` before the tag (S8.12, T62).
 2. Next release: copy its README section to docs/Updates.md (S17.5) and drop the oldest README release section (S17.6).
 3. Analyzer: `cd analizer; rm IanaDb.sqlite; make IanaDb.sqlite; make test` -> report in analizer/1 (stderr in 2).
@@ -63,7 +66,8 @@
   and review `git diff testdata/`.
 - rdap tests without network: tests/ci_rdap_429.py pattern (httpx2.MockTransport + patched whodap.DNSClient.new_client,
   `whois_rdap._sleep` / `_now` patched).
-- `vtmp/` venv is broken (points to removed python3.11): `rm -rf vtmp` and let make recreate it.
+- Root `vtmp/` venv may be missing (was gone 2026-12-21): `make mypy` recreates it, or a scratch venv:
+  `python3.14 -m venv <scratch>/venv; <scratch>/venv/bin/pip install -r requirements.txt ruff==0.17.8 mypy==2.5.0 redis types-redis; pip install -e .`
 - Local lint = CI lint: `make check`, `make format`, `make mypy` (venv, ruff 0.17.8, mypy 2.5.0, whoisdomain/ only).
   The system ruff is 0.17.2 and reports different rules: use the venv / pinned version.
 - tests/ci_cli.py needs `whoisdomain` on PATH: locally `pip install -e .` in a scratch venv, PATH=<venv>/bin:$PATH;
@@ -102,7 +106,7 @@
 - Python socket.create_connection raises the LAST address error: "Network is unreachable" = IPv6 (no route here)
   after IPv4 already failed; test IPv4 only to see timeout / refused.
 - rdap behind the company proxy: `ParameterContext(useTruststore=True)` (pip install truststore), else CERT_VERIFY_FAILED.
-- Changing a tld in ZZ: also change its unicode alias keys (they override the punycode entry).
+- ZZ keys are punycode only (S31, ci_tlddb checks it): add an IDN tld under its xn-- name, never the unicode name.
 - ruff SIM905 flags `"a b".split()` literals: tests/ci_tlddb.words() helper for long tld lists.
 - Old backends (uniregistry, tucows, afilias-srs, donuts) answer "Tld not supported" but still print `Domain Name:`:
   check the text, not only the domain line.

@@ -19,3 +19,11 @@
   ci_tlddb.checkUnicodeAliasKeys; عراق dropped from checkDeadWhois. Effective table master vs branch: only
   xn--80asehdb server + 9 `_test`. Live answers parsed offline (no whois cli on host; rdap needs truststore).
 - ruff, mypy, all ci tests ok. Docs: Spec S31, Plan, Tests T115-T118, README.
+
+## S31 merged; crosscheck + handover (branch docs-after-137)
+- #137 merged (fdc67ab = branch tree), master CI green.
+- Crosscheck: ZZ 1531 keys, 0 non-ascii, 606 private; nic.онлайн -> xn--80asehdb; _initOne rule as S31.2;
+  ci tests all ok, bin/test.sh 69/0, ruff, mypy ok; serverDiff 5 differ (S28.3 4 open + xn--ses554g by choice).
+  README "next release" line ok; analizer/oneTld.py comment already says alias keys not needed.
+- Root vtmp/ was gone: scratch venv used. CI rule: 8 releases, 7 artifacts, none older than 14 days -> no cleanup.
+- Plan + Handover updated.
