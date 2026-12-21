@@ -167,3 +167,11 @@
   Crosscheck: S41 = code (gap 15 / hkirc 75, known date-less + bg / dz / sa IDN, not-flagged set, whoisOnly + force +
   strictDates, report.tsv, JPRS /e); liveTestCheck --tld sg|kz ok; bin/test.sh 73/0; ci_tlddb / ci_parse / ci_lookup ok.
   Done, Handover (whois cli now on this host).
+
+## .ac.uk layout (branch ac-uk-layout)
+- #158 (docs-after-157) merged. User: start with the ac.uk parser fix.
+- whois.nic.ac.uk (CentralNic) answers in the ICANN layout; ZZ["ac.uk"] now extend com + server + _test (old rules
+  removed). testdata imperial.ac.uk (whois cli, 2026-12-21); bin/test.sh 74/0; ci_tlddb / ci_parse / ci_lookup / ci_idn,
+  ruff, mypy ok; liveTestCheck ac.uk ok. README line. Spec S42, T137.
+- gov.uk (extends ac.uk): whois.gov.uk gone; whois.nic.uk only knows the gov.uk zone. User: second-level zones of
+  some countries have their own whois servers (saved as memory) -> Plan: gov.uk, spb.ru / com.ru look for own server.
