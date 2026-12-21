@@ -135,6 +135,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T129 | S37.1 | bin/test.sh: testdata/nic.kz (live answer 2026-12-21): registrar KAZNIC, registrant KazNIC, 3 name servers, creation / updated / expiration dates | CI + local | pass |
 | T130 | S38.1, S38.3 | bin/test.sh: testdata/xn--8pry35awnc453b.xn--yfro4i67o (live answer of whois.zh.sgnic.sg 2026-12-21): registrar CSC, registrant SPH MEDIA LIMITED, 4 name servers, dnssec False, 3 dates | CI + local | pass |
 | T131 | S38.2, S38.3 | live port 43, 2026-12-21: whois.ta.sgnic.sg answers for xn--rlcus7b3d.xn--clchc0ea0b2g2a9gcd; offline parse of that answer gives name, registrar, 2 name servers, 3 dates | manual | pass |
+| T132 | S39.1-S39.3 | tests/ci_lookup.checkRefusedReset: fake whois "connect: Network is unreachable" exit 2 -> WhoisCommandFailedError "did not answer (Network is unreachable)", simplistic `_exception`; unreachable + refused names refused; No route to host unchanged | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

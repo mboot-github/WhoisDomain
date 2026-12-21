@@ -19,10 +19,12 @@ log = logging.getLogger(__name__)
 
 
 class WhoisCliInterface:
-    # messages of the whois cli when the server refuses or drops the connection
+    # messages of the whois cli when the server refuses or drops the connection or cannot be reached;
+    #   first match names the reason: refused on IPv4 wins over unreachable on IPv6 (S39)
     CONNECTION_ERRORS: tuple[str, ...] = (
         "connect: Connection refused",
         "fgets: Connection reset by peer",
+        "connect: Network is unreachable",
     )
     # lines the whois cli prints itself: header before the answer, connect errors (e.g. IPv6 tried first)
     CLI_HEADER = re.compile(

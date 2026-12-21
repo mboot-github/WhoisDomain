@@ -215,7 +215,7 @@ def outcome(cmd: str, **kwargs: object) -> str:
 def checkRefusedReset() -> None:
     with tempfile.TemporaryDirectory() as d:
         last = 'for a in "$@"; do last="$a"; done'
-        for err in ("connect: Connection refused", "fgets: Connection reset by peer"):
+        for err in ("connect: Connection refused", "fgets: Connection reset by peer", "connect: Network is unreachable"):
             reason = err.split(": ", 1)[1]
             cmd = fakeWhois(d, f'{last}\n{HEADER}\necho "{err}" >&2\nexit 2')
             got = outcome(cmd)
@@ -228,7 +228,9 @@ def checkRefusedReset() -> None:
         check("reset after an answer: parsed", outcome(cmd), expected="name: google.com")
         # IPv6 tried first, then refused on IPv4: still no answer
         cmd = fakeWhois(d, f'{last}\n{HEADER}\necho "connect: Network is unreachable" >&2\necho "connect: Connection refused" >&2\nexit 2')
-        check("unreachable + refused: WhoisCommandFailedError", outcome(cmd).split(":", 1)[0], expected="WhoisCommandFailedError")
+        got = outcome(cmd)
+        check("unreachable + refused: WhoisCommandFailedError", got.split(":", 1)[0], expected="WhoisCommandFailedError")
+        check("unreachable + refused: names refused", "did not answer (Connection refused)" in got, expected=True)
         # another failure keeps its old error
         cmd = fakeWhois(d, f'{last}\n{HEADER}\necho "connect: No route to host" >&2\nexit 2')
         check("other connect error: WhoisCommandFailedError", outcome(cmd).split(":", 1)[0], expected="WhoisCommandFailedError")

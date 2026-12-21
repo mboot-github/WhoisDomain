@@ -217,7 +217,7 @@ see the Analizer directory and `make suggest`.
   this way and now uses whois.nic.xn--80asehdb; `get_TLD_RE()` / `validTlds()` / `-S` list punycode names only
 - whois server refuses or resets the connection without an answer: `WhoisCommandFailedError` "whois server did not
   answer (Connection refused)" instead of `FailedParsingWhoisOutputError` (simplistic: in `_exception`); an answer
-  received before a reset is still parsed
+  received before a reset is still parsed. "Network is unreachable" (e.g. IPv6 without a route) gets the same message
 - `.hk` / `.香港`: `name` no longer includes the "Bundled Domain Name: ..." part of the line; `.香港` has its own test
   domain (`-t` / `make test` no longer asks whois.hkirc.hk twice in a row)
 - `.hk`: the whois.hkirc.hk rate-limit answer ("Please maintain at least 10-second time ...") gives
