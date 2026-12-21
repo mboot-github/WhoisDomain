@@ -60,7 +60,7 @@
       pushed); #122 (branch sx-comment-length) fixed it, master CI green on 70066dd
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [x] Remote branches merged in #112-#123 deleted (user, 2026-12-19)
-- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only merged: user to delete
+- [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only, docs-after-132, rdap-only-rest merged: user to delete
 - [x] 46 ZZ servers that resolve but differ from IANA's name and IP (centralnic / uniregistry / registry.click backends):
       check with live lookups before changing (rate limits) -> #130 (branch zz-server-diff, S28, T105-T108): 148 differ;
       CNAME chain: 101 same backend -> IANA name; 47 live: 42 moved to IANA's server, 5 kept (sd, 3 cn IDN, sg IDN)
@@ -71,10 +71,12 @@
       no tld on whois.donuts.co, ci_tlddb ok, serverDiff 5 differ (unchanged), S29 = code
 - [x] Other rdap-only tlds with a ZZ server -> branch rdap-only-rest (S30, T112-T114): 134 checked live; 127 private
       (not supported / port 43 timeout or refused / no data) + 7 unicode alias keys; 7 kept (cd et sl za uk kred health),
-      their answers as testdata
+      their answers as testdata; #134 CI green (#135 empty second merge). Crosscheck 2026-12-21: rdap-only tlds with a
+      ZZ server = exactly the 7 kept, ci_tlddb ok, 72 testdata dirs, serverDiff 5 differ, S30 = code
 - [ ] Found in S28: unicode alias keys override the punycode entry (tldInfo._initOne registers the punycode form
       without the override check): онлайн -> xn--80asehdb loses its _server; 新闻 / 网址 / 联通 give whois.gtld.knet.cn
-      instead of whois.nic.<tld>. Fix: punycode key wins, or drop the alias keys (S6.4: not needed)
+      instead of whois.nic.<tld>. Fix: punycode key wins, or drop the alias keys (S6.4: not needed). S30 worked
+      around it for 7 alias keys (marked private too)
 - [ ] S28.3 kept: sd (both servers time out), xn--55qw42g / xn--zfr164b (test domain conac.cn is not in the tld),
       xn--ses554g (IANA server timeout), xn--yfro4i67o (both error codes): recheck later
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
