@@ -327,6 +327,15 @@ The whois (cli) path is out of scope unless stated.
   ZZ["kz"] matches the padded keys; dates without the `(GMT+0:00)` suffix; registrant = `Organization Name` after
   `Registrant`. xn--80ao21a (.қаз) extends kz.
 
+## S38 .sg IDN tlds (2026-12-21)
+- S38.1 xn--yfro4i67o (新加坡) uses whois.zh.sgnic.sg (IANA): whois.sgnic.sg answers "Error code: 10110 ... must end
+  with .sg" for it. The S28.3 "both error codes" came from the inherited `_test` sgnic.sg, not a domain of the tld.
+- S38.2 Both sg IDN tlds have their own `_test`: xn--8pry35awnc453b.xn--yfro4i67o (联合早报.新加坡, SPH Media) and
+  xn--rlcus7b3d.xn--clchc0ea0b2g2a9gcd (தமிழ்.சிங்கப்பூர்); ta.sgnic.sg was rejected by whois.ta.sgnic.sg.
+- S38.3 Both servers answer in the sg ICANN layout (S36): the sg rules parse name, registrar, registrant, status,
+  name servers, dnssec and all 3 dates; no rule change. testdata only for the zh domain (the ta one has a private
+  person as registrant).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

@@ -133,6 +133,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T127 | S36.1 | bin/test.sh: testdata/sgnic.sg = live answer 2026-12-21; output has name, registrar, registrant, dates, 3 name servers, dnssec True; other outputs unchanged except register.bg | CI + local | pass |
 | T128 | S36.2 | ci_parse.checkDnsSecWording: sg signedDelegation True / unsigned False, bg active True / inactive False; register.bg output dnssec True | CI + local | pass |
 | T129 | S37.1 | bin/test.sh: testdata/nic.kz (live answer 2026-12-21): registrar KAZNIC, registrant KazNIC, 3 name servers, creation / updated / expiration dates | CI + local | pass |
+| T130 | S38.1, S38.3 | bin/test.sh: testdata/xn--8pry35awnc453b.xn--yfro4i67o (live answer of whois.zh.sgnic.sg 2026-12-21): registrar CSC, registrant SPH MEDIA LIMITED, 4 name servers, dnssec False, 3 dates | CI + local | pass |
+| T131 | S38.2, S38.3 | live port 43, 2026-12-21: whois.ta.sgnic.sg answers for xn--rlcus7b3d.xn--clchc0ea0b2g2a9gcd; offline parse of that answer gives name, registrar, 2 name servers, 3 dates | manual | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).
