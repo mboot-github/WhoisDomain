@@ -15,7 +15,7 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
 - [ ] make test 2026-12-21 timeouts: gp, ir, pf, ws (jo known dead). May be rate limiting per source IP (user: some
       servers say "try again" without a time limit, so no hard limits): recheck from a quiet state, never mark dead on
       a timeout alone; check whether rdap exists and behaves better for them
-- [ ] td (S39, branch td-unreachable): merge, then move to Done.md; check td's message in the next make test (live)
+- [ ] td: next `make test` (live) should show "did not answer (Network is unreachable)" (S39, T132 offline pass)
 - [ ] Found in S36 / S37: testdata can hide a registry format change (sg, kz: live answer gave None). Idea: a live
       check (outside CI) that parses each `_test` domain and flags name None / no dates (a scan of make test output
       found kz). Known date-less: nl be at jp bg lu om qa lv sa ae; dz prints `N/A`
