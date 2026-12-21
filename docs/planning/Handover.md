@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-21, after #147)
+# Handover (snapshot 2026-12-21, after #149)
 
 ## State
-- master = 3b7fa1c (#147 sg / bg dnssec + Plan split), after #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 71ebf85 (#149 kz layout), after #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -55,22 +55,29 @@
   ZZ["sg"] extends com + `Registrant Name:`; testdata/sgnic.sg = live answer 2026-12-21. `DNSSEC: active` (.bg)
   counts as signed, `inactive` / `unsigned` False (ci_parse.checkDnsSecWording). docs/planning: Plan.md = open items
   only, finished items in Done.md. Crosscheck 2026-12-21: S36 = code, bin/test.sh 70/0, dnssec True in 15 outputs.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec merged,
+- User's `make test` 2026-12-21 (T121 pass): hm / sy refused, hk reset -> WhoisCommandFailed. Timeouts gp, ir, pf, ws,
+  jo; sx DNS failed once; td "Network is unreachable" without "(reason)" text. Scan for name None / no dates found kz.
+- #149 kz (S37, T129): whois.nic.kz pads keys with dots ("Domain created.........:") and added `Expiration date`;
+  ZZ["kz"] rewritten, testdata/nic.kz = live answer; bin/test.sh 71/0. Crosscheck 2026-12-21: S37 = code.
+- User (2026-12-21): whois timeouts can be per-source-IP rate limiting; some servers say "try again" without a time
+  limit, so no hard rate-limit rules. Never mark a tld dead on a timeout alone; prefer rdap where it behaves better.
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-147`.
+  + this docs branch `docs-after-149`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-147` (Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-149` (Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
 Open items are all in Plan.md (grouped: live checks, code, release, housekeeping, waiting). First ones:
-1. T121: user reruns `make test` on master (hm / sy / hk: WhoisCommandFailed, not FailedParsingWhoisOutput).
-2. Recheck hm / sy live; still refused -> `{"_privateRegistry": True}` with comment (S24.3, ci_tlddb.checkDeadWhois).
-3. Live check of the 2 IDN tlds that extend sg (xn--yfro4i67o, xn--clchc0ea0b2g2a9gcd) with the S36 rules.
-4. Idea from S36: live check outside CI that parses every `_test` domain and flags name None / no dates (testdata can
-   hide a format change, as sg did).
+1. Live check of the 2 IDN tlds that extend sg (xn--yfro4i67o, xn--clchc0ea0b2g2a9gcd) with the S36 rules.
+2. td: add the reason for "connect: Network is unreachable" to the did-not-answer message (S32 handling).
+3. Live check script outside CI: parse every `_test` domain, flag name None / no dates (skip known date-less tlds,
+   list in Plan.md). Found sg and kz so far.
+4. Recheck hm / sy (refused) and timeouts gp / ir / pf / ws from a quiet state; check rdap for them. Dead only when
+   refused / NXDOMAIN repeatedly, never on timeout alone.
 5. Release: README section rename + Updates.md copy + drop oldest section; T46 in the Docker job log.
 
 ## Open decisions (user)
@@ -83,7 +90,7 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
   and review `git diff testdata/`.
 - rdap tests without network: tests/ci_rdap_429.py pattern (httpx2.MockTransport + patched whodap.DNSClient.new_client,
   `whois_rdap._sleep` / `_now` patched).
-- Root `vtmp/` venv may be missing or broken (2026-12-21: vtmp/bin/python -> missing python3.11): `rm -rf vtmp; make mypy`, or a scratch venv:
+- Root `vtmp/` venv may be missing or broken (2026-12-21: vtmp/bin/python -> missing python3.11; make test rebuilds it with python3.11 on the user's side): `rm -rf vtmp; make mypy`, or a scratch venv:
   `python3.14 -m venv <scratch>/venv; <scratch>/venv/bin/pip install -r requirements.txt ruff==0.17.8 mypy==2.5.0 redis types-redis; pip install -e .`
 - Local lint = CI lint: `make check`, `make format`, `make mypy` (venv, ruff 0.17.8, mypy 2.5.0, whoisdomain/ only).
   The system ruff is 0.17.2 and reports different rules: use the venv / pinned version.
@@ -101,6 +108,11 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
 ## Gotchas
 - testdata is a snapshot: a registry format change (sg 2026) keeps bin/test.sh green while live lookups give None.
 - Plan.md = open items only: move an item to Done.md when it is merged.
+- Code branch and docs branch both append to Conversation-YYYY-MM-DD.md: merge the docs PR first, then rebase the
+  code branch (keep both sections) and the user force-pushes (`--force-with-lease`).
+- PR shows BLOCKED / REVIEW_REQUIRED with checks green: user approves + merges.
+- Scanning make test output (`./typescript`, script(1) log): strip ANSI codes + CR first; blocks start with
+  `test domain: <<<<<<<<<< <domain> >>>`, failures are `Domain: <d>; Exception: ...` lines.
 - DNS on this host (192.168.122.1) can give NXDOMAIN where public resolvers answer: check 1.1.1.1 / 9.9.9.9 before calling a server dead.
 - Local `master` goes stale (no SSH fetch): branch from origin/master after the https fetch, not from `master`.
 - CI runs on pull_request and master pushes only: a pushed branch without PR has no CI run.

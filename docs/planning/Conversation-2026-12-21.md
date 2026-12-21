@@ -105,3 +105,9 @@
   rate-limit rules; rdap would be nice where it behaves better. Do not mark tlds dead on a timeout alone.
 - ZZ["kz"] rewritten for the padded keys; testdata/nic.kz = live answer; bin/test.sh 71/0; ruff, ci_parse, ci_tlddb ok.
   Spec S37, T129.
+
+## S37 merged; crosscheck + handover (branch docs-after-149)
+- Conflict on the log file after #148 merged: rebased kz-layout, both sections kept; force push by user.
+- #149 merged (71ebf85 = branch tree). Crosscheck: S37 = code (ZZ["kz"] padded keys, xn--80ao21a extends kz);
+  bin/test.sh 71/0; ruff, ci_parse / ci_tlddb / ci_lookup / ci_idn / ci_package / ci_rdap_registrar ok; ZZ 1531 keys,
+  606 private. T121 pass (user's make test). Plan, Done, Tests, Handover updated.
