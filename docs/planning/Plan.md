@@ -90,9 +90,9 @@
       _test 香港互聯網註冊.香港 + testdata; hk domain_name no longer includes "Bundled Domain Name: ..."
       #141 merged (needed a second try: first blocked). Crosscheck 2026-12-21: S33 = code; ruff, mypy, all ci tests,
       bin/test.sh 70/0; ZZ 1531 keys, 606 private
-- [ ] Found in S33: testdata/hkirc.hk/input is a rate-limit answer ("Please maintain at least 10-second time before
-      starting another enquiry"), expected output FailedParsingWhoisOutput: add that text to QuotaStrings
-      (-> WhoisQuotaExceededError, not cached) and/or refresh hkirc.hk testdata with a real answer (wait > 1 min)
+- [x] Found in S33: testdata/hkirc.hk/input was a rate-limit answer -> branch hkirc-quota (S34, T124-T125):
+      "time before starting another enquiry" in QuotaStrings (WhoisQuotaExceededError, not cached; ci_lookup test),
+      testdata/hkirc.hk refreshed with a real answer
 - [ ] Found in S33: hk dnssec False although the answer has "DNSSEC: signedDelegation"
 - [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
       ir / xn--mgba3a4f16a (nic.ir), sy / xn--ogbpf8fl (tld.sy), co.th / th, xn--55qw42g / xn--zfr164b (conac.cn,

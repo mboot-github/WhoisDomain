@@ -303,6 +303,12 @@ The whois (cli) path is out of scope unless stated.
   10-second time"). Its answer is testdata.
 - S33.2 hk `domain_name` takes the first word after "Domain Name:" (the line goes on with "Bundled Domain Name: ...").
 
+## S34 hkirc rate limit = quota (2026-12-21)
+- S34.1 QuotaStrings has "time before starting another enquiry" (whois.hkirc.hk: "Please maintain at least 10-second
+  time before starting another enquiry."): WhoisQuotaExceededError (simplistic: `_exception`), not
+  FailedParsingWhoisOutput; not cached.
+- S34.2 testdata/hkirc.hk holds a real answer (was that rate-limit text); the rate-limit text is a ci_lookup test.
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

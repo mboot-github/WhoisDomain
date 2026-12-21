@@ -220,3 +220,5 @@ see the Analizer directory and `make suggest`.
   received before a reset is still parsed
 - `.hk` / `.香港`: `name` no longer includes the "Bundled Domain Name: ..." part of the line; `.香港` has its own test
   domain (`-t` / `make test` no longer asks whois.hkirc.hk twice in a row)
+- `.hk`: the whois.hkirc.hk rate-limit answer ("Please maintain at least 10-second time ...") gives
+  `WhoisQuotaExceededError` instead of `FailedParsingWhoisOutputError`, and is not cached

@@ -13,6 +13,7 @@ QUOTASTRINGS: list[str] = [
     "please try again.",
     "queried interval is too short",
     "number of allowed queries exceeded",
+    "time before starting another enquiry",  # whois.hkirc.hk: "Please maintain at least 10-second time before ..."
 ]
 
 
