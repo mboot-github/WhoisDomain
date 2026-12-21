@@ -98,6 +98,10 @@ Sections as they were in Plan.md; newest work at the end of "Next".
       what these registries print for an unsigned domain before accepting "signed" / "active"
       -> live 2026-12-21: sg moved to the ICANN layout (signedDelegation / unsigned; live answer parsed to None),
       bg active / inactive -> branch sg-bg-dnssec (S36, T127-T128): sg extends com, `active` counts as signed
+- [x] T121: user's `make test` on master 2026-12-21: hm / sy refused, hk reset -> WhoisCommandFailed "did not answer"
+- [x] Found in make test 2026-12-21: kz registrar + all dates None (whois.nic.kz pads keys with dots, adds
+      `Expiration date`; no testdata) -> #149 (branch kz-layout, S37, T129): ZZ["kz"] padded keys, testdata/nic.kz.
+      CI green 3.11-3.15. Crosscheck 2026-12-21: S37 = code; xn--80ao21a extends kz; bin/test.sh 71/0
 - [x] From CLAUDE_TODO: getopt -> argparse in main.py (#124, S25, T95-T98, CI green 3.11-3.15); -D bug fixed;
       user decisions 2026-12-19: A extra words exit 2, B no positional domain, C argparse help (recommended options)
 - [x] Found in S25 (pre-existing): `-R` prints `<function R.<locals>.reFindAll ...>` instead of the regex

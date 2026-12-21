@@ -3,10 +3,9 @@
 Open items only. Finished items: [Done.md](Done.md) (move an item there when it is merged).
 
 ## Next: live checks (tld data)
-- [ ] T121: user reruns `make test` on master: hm / sy / hk should give WhoisCommandFailed (did not answer), not
-      FailedParsingWhoisOutput
 - [ ] hm (whois.registry.hm: 43 refused, 80 / 443 timeout) and sy (whois.tld.sy: 43 refused, 80 / 443 open; worked
-      2026-12-19, testdata): IANA lists both, no rdap. Recheck in a few days; still down -> private registry (S24.3 way)
+      2026-12-19, testdata): IANA lists both, no rdap. Still refused in make test 2026-12-21. Recheck in a few days; still down -> private
+      registry (S24.3 way)
 - [ ] S28.3 kept: sd (both servers time out), xn--55qw42g / xn--zfr164b (test domain conac.cn is not in the tld),
       xn--yfro4i67o (both error codes): recheck later. xn--ses554g: settled in S31 (knet, IANA server port 43 timeout)
 - [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
@@ -17,8 +16,9 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       a timeout alone; check whether rdap exists and behaves better for them
 - [ ] td: "connect: Network is unreachable" (IPv6) gives WhoisCommandFailed without the "(reason)" text that
       refused / reset get (S32): add it
-- [ ] Found in S36: testdata can hide a registry format change (sg: old layout in testdata, live answer gave None).
-      Idea: a live check (outside CI) that parses each `_test` domain and flags name None / no dates
+- [ ] Found in S36 / S37: testdata can hide a registry format change (sg, kz: live answer gave None). Idea: a live
+      check (outside CI) that parses each `_test` domain and flags name None / no dates (a scan of make test output
+      found kz). Known date-less: nl be at jp bg lu om qa lv sa ae; dz prints `N/A`
 - [ ] xn--yfro4i67o (新加坡) and xn--clchc0ea0b2g2a9gcd (சிங்கப்பூர்) extend sg: not checked live with the S36 layout
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve);
@@ -43,7 +43,8 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
 ## Housekeeping (user)
 - [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only,
       docs-after-132, rdap-only-rest, docs-after-135, unicode-alias-keys, docs-after-137, whois-refused-reset,
-      docs-after-139, hk-idn-test-domain, docs-after-141, hkirc-quota, docs-after-143, hk-dnssec, docs-after-145, sg-bg-dnssec
+      docs-after-139, hk-idn-test-domain, docs-after-141, hkirc-quota, docs-after-143, hk-dnssec, docs-after-145, sg-bg-dnssec,
+      docs-after-147, kz-layout
       merged: user to delete
 - [ ] Root `vtmp/bin/python` points to a missing python3.11: `rm -rf vtmp; make mypy` recreates it
 
