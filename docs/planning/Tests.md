@@ -137,6 +137,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T131 | S38.2, S38.3 | live port 43, 2026-12-21: whois.ta.sgnic.sg answers for xn--rlcus7b3d.xn--clchc0ea0b2g2a9gcd; offline parse of that answer gives name, registrar, 2 name servers, 3 dates | manual | pass |
 | T132 | S39.1-S39.3 | tests/ci_lookup.checkRefusedReset: fake whois "connect: Network is unreachable" exit 2 -> WhoisCommandFailedError "did not answer (Network is unreachable)", simplistic `_exception`; unreachable + refused names refused; No route to host unchanged | CI + local | pass |
 | T133 | S40.1-S40.3 | bin/test.sh: testdata/nic.xn--zfr164b (live answer of whois.nic.xn--zfr164b 2026-12-21): registrar, status, 5 name servers, dnssec False, 3 dates; live port 43 2026-12-21: nic.xn--55qw42g same layout on whois.nic.xn--55qw42g, whois.conac.cn data stale | CI + local | pass |
+| T134 | S41.1-S41.3 | bin/liveTestCheck.py --tld '^(com|nl|kz|sg)$' with a fake whois (garbage, short answers, refused): NONE / ERR_FailedParsingWhoisOutputError flagged, refused listed not flagged, exit 1; DOMAINS.txt domains included (nic.kz, meta.co.uk) | manual | pass |
+| T135 | S41.1-S41.5 | live run with bin/whois43.py (no whois cli on this host), 2026-12-21: report.tsv + raw answers; 540 domains / 507 servers: ok 503, failed 15, timeout 10 (listed, not flagged), 12 flagged (Plan.md); jp needs `/e` (added to whois43.py, like the whois cli): ac.jp / ad.jp ok after | manual (live) | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

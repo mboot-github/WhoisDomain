@@ -15,9 +15,15 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       servers say "try again" without a time limit, so no hard limits): recheck from a quiet state, never mark dead on
       a timeout alone; check whether rdap exists and behaves better for them
 - [ ] td: next `make test` (live) should show "did not answer (Network is unreachable)" (S39, T132 offline pass)
-- [ ] Found in S36 / S37: testdata can hide a registry format change (sg, kz: live answer gave None). Idea: a live
-      check (outside CI) that parses each `_test` domain and flags name None / no dates (a scan of make test output
-      found kz). Known date-less: nl be at jp bg lu om qa lv sa ae; dz prints `N/A`
+- [ ] bin/liveTestCheck.py findings 2026-12-21 (S41, 540 domains / 507 servers, 503 ok). Parser / data to fix:
+      ac.uk (imperial.ac.uk): whois.nic.ac.uk answers in the ICANN layout now, query gives None (sg-like change);
+      vg: `_test` nic.vg "DOMAIN NOT FOUND"; tw: `_test` net.tw is "reserved name" (no dates);
+      spb.ru / com.ru: iac.spb.ru, mining.com.ru "No entries found" at whois.nic.ru (domain gone or other server?);
+      xn--ygbi2ammx (فلسطين): `_test` pnina.ps is in ps (private) -> WhoisPrivateRegistryError, needs own domain;
+      xn--90ae / xn--lgbbat1ad8j / xn--mgberp4a5d4ar answer in bg / dz / sa layout but extend com (check rules)
+- [ ] liveTestCheck no answer 2026-12-21 (not judged, may be rate limiting): reset by peer xn--g2xx48c xn--kcrx77d1x4a
+      xn--mgba7c0bbn0a xn--mgbi4ecexp xn--ngbc5azd xn--tiq49xqyj xxx yoga (one backend? recheck slow), ati.tn, hk;
+      timeout bbc gp gs ht ir nf ss td pf jo; refused hm sy; DNS sx, whois.gov.uk no address
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve);
       user mailed dot.cf (2026-12-19), waiting for an answer

@@ -151,3 +151,11 @@
   `_test` nic.<tld>, no conac left in ZZ); bin/test.sh 73/0; ruff, mypy, ci_tlddb / ci_parse / ci_idn / ci_lookup /
   ci_package / ci_rdap_registrar ok (ci_cli not run: needs whoisdomain on PATH, CI green); ZZ 1531 keys, 606 private.
   Plan: small follow-up registrar_iana_id (Sponsoring Registrar IANA ID). Done, Handover.
+
+## Live check of the test domains (branch live-test-check)
+- #156 (docs-after-155) merged. User: start the live check script (Plan: testdata hides registry changes).
+- bin/liveTestCheck.py: own `_test` of every non-private tld (`_test: None` skipped) + testdata/DOMAINS.txt (kz has
+  no own `_test`), whois only, per-server gap 15 s (hkirc 75 s), round robin; flags None / no name / no dates /
+  exceptions; timeouts / refused / reset listed, not flagged. bin/whois43.py: port 43 stand-in (no whois cli here),
+  `/e` for JPRS. Fake whois test: flagged + exit 1. Full run 540 domains: 503 ok, 12 flagged -> Plan (ac.uk new
+  layout = parser, vg / tw / spb.ru / com.ru / فلسطين test domains, bg / dz / sa IDN extend com). Spec S41, T134-T135.
