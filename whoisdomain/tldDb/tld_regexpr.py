@@ -1117,17 +1117,13 @@ ZZ["rs"] = {
 }
 
 # Singapore
+# SGNIC answers in the ICANN layout since 2026 ("Domain Name:", "Registry Expiry Date:", "Name Server:",
+#   "DNSSEC: signedDelegation" / "unsigned"); the old layout ("Domain name:", indented "Name Servers:") is gone (S36).
 ZZ["sg"] = {
+    "extend": "com",
     "_server": "whois.sgnic.sg",
-    "registrar": R(r"Registrar:\s+(.+)"),
-    "domain_name": R(r"\s+Domain name:\s+(.+)"),
-    "creation_date": R(r"\s+Creation Date:\s+(.+)"),
-    "expiration_date": R(r"\s+Expiration Date:\s+(.+)"),
-    "updated_date": R(r"\s+Modified Date:\s+(.+)"),
-    "status": R(r"\s+Domain Status:\s(.+)"),
+    "registrant": R(r"Registrant Name:" + _VALUE),
     "registrant_country": None,
-    "name_servers": R(r"Name Servers:{}".format(xStr(r"(?:\n[ \t]+(\S+)[^\n]*)?", 4))),
-    # make sure the dnssec is not matched
     "_test": "sgnic.sg",
 }
 

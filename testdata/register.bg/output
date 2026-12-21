@@ -13,7 +13,7 @@ admin              str               ''
 statuses           list              ['busy, active']
 emails             list              []
 name_servers       list              ['ns.digsys.bg', 'ns.register.bg', 'ns2.digsys.bg', 'ns2.register.bg']
-dnssec             bool              False
+dnssec             bool              True
 updated_date       NoneType          None
 expiration_date    NoneType          None
 creation_date      NoneType          None

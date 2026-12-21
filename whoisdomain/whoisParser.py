@@ -171,8 +171,9 @@ class WhoisParser:
             if not whoisDnsSecStr:  # .hk: the value is on the next line (S35)
                 whoisDnsSecStr = next((line.strip() for line in lines[1:] if line.strip()), "")
             # .香港 / bundled .hk names: "signedDelegation / signedDelegation"
+            # .bg: "active" / "inactive" (S36; exact match, so "inactive" stays False)
             values = {v.strip() for v in whoisDnsSecStr.split("/")}
-            if values & {"signedDelegation", "yes"}:
+            if values & {"signedDelegation", "yes", "active"}:
                 return True
 
         return False

@@ -1,49 +1,28 @@
 [Querying whois.sgnic.sg]
 [whois.sgnic.sg]
+Domain Name: sgnic.sg
+Unicode Name: sgnic.sg
+Updated Date: 2026-05-08T03:13:20Z
+Creation Date: 2005-01-18T06:38:04Z
+Registry Expiry Date: 2027-01-18T06:38:04Z
+Registrar: SGNIC
+Domain Status: ok https://icann.org/epp#ok
+VerifiedID Status: VerifiedID@SG-Not Required
+Registry Lock:
+Registrant Name: SINGAPORE NETWORK INFORMATION CENTRE (SGNIC) PRIVATE LIMITED
+Admin Name: SINGAPORE NETWORK INFORMATION CENTRE (SGNIC) PRIVATE LIMITED
+Tech Name: SINGAPORE NETWORK INFORMATION CENTRE (SGNIC) PRIVATE LIMITED
+Tech Email: dna@sgnic.sg
+Name Server: dsany2.sgnic.sg
+Name Server: dsany3.sgnic.sg
+Name Server: dsany4.sgnic.sg
+DNSSEC: signedDelegation
+>>> Last update of WHOIS database: 2026-12-21T17:54:54Z <<<
 
-----------------------------------------------------------------------  
- SGNIC WHOIS Server
----------------------------------------------------------------------- 
+For more information on Whois status codes, please visit https://icann.org/epp
 
-The following data is provided for information purposes only.
-
-Registrar:   SINGAPORE NETWORK INFORMATION CENTRE PTE LTD
-
-    Domain Name:		SGNIC.SG 
-    Creation Date:		18-Jan-2005 14:38:04
-    Modified Date:		28-Jun-2023 21:34:39
-    Expiration Date:		18-Jan-2025 14:38:04
-    Domain Status:		OK
-    Domain Status:		VerifiedID@SG-Not Required
-
-
-    Registrant:
-
-        Name:           SINGAPORE NETWORK INFORMATION CENTRE (SGNIC) PRIVATE LIMITED (SGNIC-ORGSI134835)        
-        
-
-
-    Administrative Contact:
-          
-        Name:           SINGAPORE NETWORK INFORMATION CENTRE (SGNIC) PRIVATE LIMITED (SGNIC-ORGSI134835)        
-        
-
-
-    Technical Contact:
-        
-        Name:           SINGAPORE NETWORK INFORMATION CENTRE (SGNIC) PRIVATE LIMITED (SGNIC-ORGSI134835)        
-        Email:          dna@sgnic.sg
-        
-
-
-    Name Servers:
-        DSANY.SGNIC.SG  (120.29.253.11, 2001:dcd:7::11)
-        DSANY2.SGNIC.SG  (185.159.197.170, 2620:10a:80aa::170)
-        DSANY3.SGNIC.SG  (185.159.198.170, 2620:10a:80ab::170)
-
-
-    
-    DNSSEC:
-        signed
-
-
+% ----------------------------------------------------------------------
+% SGNIC WHOIS Server
+% ----------------------------------------------------------------------
+%
+% The data provided is for informational purposes only. SGNIC makes no warranty regarding the accuracy, completeness and availability of such data, and expressly disclaims liability for any loss incurred by any party in connection with any use of such data. By using such data, you agree to SGNIC's WHOIS/RDAP Policy (https://www.sgnic.sg/docs/default-source/policies-and-agreements/whois-policy.pdf) which sets out the terms and conditions regarding the use of such data.

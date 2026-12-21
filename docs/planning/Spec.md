@@ -312,7 +312,13 @@ The whois (cli) path is out of scope unless stated.
 ## S35 dnssec value on the next line (2026-12-21)
 - S35.1 whois `DNSSEC:` with nothing after it on the line: the next non-empty line is the value (.hk).
 - S35.2 A value of parts split by `/` (bundled .hk / .香港 names: "signedDelegation / signedDelegation") is signed when
-  a part is `signedDelegation` or `yes`. Other values unchanged (sg "signed", bg "active" still False: see Plan).
+  a part is `signedDelegation` or `yes` (S36.2 adds `active`).
+
+## S36 .sg ICANN layout, .bg dnssec (2026-12-21)
+- S36.1 whois.sgnic.sg answers in the ICANN layout (live 2026-12-21: `Domain Name:`, `Registry Expiry Date:`,
+  `Name Server:`, `DNSSEC: signedDelegation` / `unsigned`); the old rules gave None. ZZ["sg"] extends com, with
+  `registrant` from `Registrant Name:` and `registrant_country` None. The IDN tlds extending sg inherit this.
+- S36.2 `DNSSEC:` value `active` (exact part, .bg) counts as signed; `inactive` (.bg unsigned) and `unsigned` stay False.
 
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with

@@ -2,20 +2,20 @@
 test domain: <<<<<<<<<< sgnic.sg >>>>>>>>>>>>>>>>>>>>
 name               str               'sgnic.sg'
 tld                str               'sg'
-registrar          str               'SINGAPORE NETWORK INFORMATION CENTRE PTE LTD'
+registrar          str               'SGNIC'
 registrar_iana_id  str               ''
 registrar_country  str               ''
-registrant         str               ''
+registrant         str               'SINGAPORE NETWORK INFORMATION CENTRE (SGNIC) PRIVATE LIMITED'
 registrant_country str               ''
-status             str               'OK'
+status             str               'ok https://icann.org/epp#ok'
 abuse_contact      str               ''
 admin              str               ''
-statuses           list              ['OK', 'VerifiedID@SG-Not Required']
-emails             list              []
-name_servers       list              ['dsany.sgnic.sg', 'dsany2.sgnic.sg', 'dsany3.sgnic.sg']
-dnssec             bool              False
-updated_date       datetime.datetime 2023-06-28 21:34:39
-expiration_date    datetime.datetime 2025-01-18 14:38:04
-creation_date      datetime.datetime 2005-01-18 14:38:04
+statuses           list              ['VerifiedID@SG-Not Required', 'ok https://icann.org/epp#ok']
+emails             list              ['dna@sgnic.sg']
+name_servers       list              ['dsany2.sgnic.sg', 'dsany3.sgnic.sg', 'dsany4.sgnic.sg']
+dnssec             bool              True
+updated_date       datetime.datetime 2026-05-08 03:13:20
+expiration_date    datetime.datetime 2027-01-18 06:38:04
+creation_date      datetime.datetime 2005-01-18 06:38:04
 _rdap_             dict              {}
 __lookup__         str               'whois'

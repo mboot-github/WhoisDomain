@@ -78,3 +78,14 @@
 ## S35 merged; crosscheck + handover (branch docs-after-145)
 - #145 merged (c2fb3ce = branch tree). Crosscheck: S35 = code; ruff, mypy, ci tests, bin/test.sh 70/0.
 - Plan + Handover updated.
+
+## sg / bg dnssec (branch sg-bg-dnssec)
+- #146 docs merged (e14def2). User asked for the todo list; live check of S35 follow-up first.
+- Live 2026-12-21: whois.sgnic.sg now answers in the ICANN layout (`DNSSEC: signedDelegation` / `unsigned`);
+  parsing the live sgnic.sg answer gave None (testdata had the old layout, so bin/test.sh stayed green).
+  whois.register.bg: `DNSSEC: active` (register.bg) / `inactive` (google.bg, abv.bg, bnb.bg).
+- User: go ahead with the sg and bg fix; split Plan.md ("plan.mdd") into Plan (open) and Done.
+- ZZ["sg"] extends com (+ Registrant Name); _doDnsSec accepts exact `active`. testdata/sgnic.sg = live answer.
+  bin/test.sh: only sgnic.sg + register.bg change; 70/0. ci_parse.checkDnsSecWording. ruff, mypy, ci tests ok.
+  Spec S36, T127-T128. Plan.md split: open items stay, done items moved to Done.md.
+- Root vtmp/bin/python points to a missing python3.11: scratch venv used.

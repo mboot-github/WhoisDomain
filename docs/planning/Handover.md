@@ -135,7 +135,7 @@
 - Invalid domains now raise `WhoisInvalidDomainError` (base WhoisExceptionError) also for HA (simplistic=False).
 
 ## Files to read first
-- `docs/planning/Plan.md` (Next, Repo review R4-R18), `Spec.md` (S8 release, S11 parsing), `Tests.md`
+- `docs/planning/Plan.md` (open items only; finished ones in `Done.md`), `Spec.md` (S8 release, S11 parsing), `Tests.md`
 - `.github/workflows/create-release-from-tag.yml`, `.github/workflows/lint.yml`
 - `whoisdomain/main.py` (cli), `whoisdomain/tldDb/finders.py`
 - `whoisdomain/whoisParser.py`, `handleDateStrings.py`, `idnDomain.py`, `doWhoisCommand.py` (cache, R5)
