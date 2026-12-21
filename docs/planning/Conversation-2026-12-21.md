@@ -175,3 +175,8 @@
   ruff, mypy ok; liveTestCheck ac.uk ok. README line. Spec S42, T137.
 - gov.uk (extends ac.uk): whois.gov.uk gone; whois.nic.uk only knows the gov.uk zone. User: second-level zones of
   some countries have their own whois servers (saved as memory) -> Plan: gov.uk, spb.ru / com.ru look for own server.
+
+## S42 merged; crosscheck + handover (branch docs-after-159)
+- #159 merged (ef1f72c = branch tree). Crosscheck: S42 = code (ac.uk extend com + server + _test, old rules gone,
+  gov.uk unchanged); bin/test.sh 74/0; ci_tlddb / ci_parse / ci_lookup / ci_idn / ci_package / ci_rdap_registrar ok.
+  Done, Handover.

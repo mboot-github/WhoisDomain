@@ -189,4 +189,4 @@ Repo hygiene (user decision):
 - [x] xn--55qw42g / xn--zfr164b: IANA server (CNNIC), `_test` nic.<tld> (branch conac-idn-test, S40, T133)
 - [x] #155 merged (conac-idn-test, S40, T133): .公益 / .政务 IANA server, `_test` nic.<tld>
 - [x] #157 merged (live-test-check, S41, T134-T136): bin/liveTestCheck.py + bin/whois43.py; findings in Plan.md
-- [x] ac.uk ICANN layout (branch ac-uk-layout, S42, T137)
+- [x] #159 merged: ac.uk ICANN layout (branch ac-uk-layout, S42, T137)

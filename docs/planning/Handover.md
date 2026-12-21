@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-21, after #157)
+# Handover (snapshot 2026-12-21, after #159)
 
 ## State
-- master = a46ca82 (#157 liveTestCheck), after #156 (docs), #155 (.公益 / .政务), #154 (docs), #153 (td unreachable), #152 (docs), #151 (sg IDN tlds), #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = ef1f72c (#159 ac.uk layout), after #158 (docs), #157 (liveTestCheck), #156 (docs), #155 (.公益 / .政务), #154 (docs), #153 (td unreachable), #152 (docs), #151 (sg IDN tlds), #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -71,23 +71,27 @@
   DOMAINS.txt, whois only, flags None / no name / no dates / errors (exit 1), lists timeouts / refused / reset.
   bin/whois43.py = port 43 stand-in for the cli (JPRS `/e`). First run: 540 domains, 503 ok, 6 real findings (Plan.md:
   ac.uk parser, test domains vg / tw / spb.ru / com.ru / xn--ygbi2ammx). T136 commit missed the merge: in docs-after-157.
+- #159 ac.uk (S42, T137): whois.nic.ac.uk (CentralNic) answers in the ICANN layout; ZZ["ac.uk"] extends com now
+  (old block rules removed); testdata imperial.ac.uk; bin/test.sh 74/0. gov.uk (extends ac.uk) still open (S42.2).
+- User (2026-12-21): second-level zones of some countries (ac.uk, gov.uk, com.ru, spb.ru) have their own whois
+  server: look for it before calling a test domain gone (memory second-level-whois-servers).
 - User (2026-12-21): whois timeouts can be per-source-IP rate limiting; some servers say "try again" without a time
   limit, so no hard rate-limit rules. Never mark a tld dead on a timeout alone; prefer rdap where it behaves better.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout / docs-after-149 / sg-idn-servers / docs-after-151 / td-unreachable / docs-after-153 / conac-idn-test / docs-after-155 / live-test-check merged,
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout / docs-after-149 / sg-idn-servers / docs-after-151 / td-unreachable / docs-after-153 / conac-idn-test / docs-after-155 / live-test-check / docs-after-157 / ac-uk-layout merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-157`.
+  + this docs branch `docs-after-159`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-157` (Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-159` (Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
 Open items are all in Plan.md (grouped: live checks, code, release, housekeeping, waiting). First ones:
-1. ac.uk: whois.nic.ac.uk answers in the ICANN layout, query gives None (raw: rerun `bin/liveTestCheck.py --tld
-   '^ac\.uk$' --out <dir>`); rules + testdata (S36 / S37 way).
-2. Fix the test domains liveTestCheck flagged: vg (nic.vg not found), tw (net.tw reserved), spb.ru / com.ru (not at
-   whois.nic.ru), xn--ygbi2ammx (pnina.ps is in private ps). Find real domains first.
+1. Fix the test domains liveTestCheck flagged: vg (nic.vg not found), tw (net.tw reserved), spb.ru / com.ru (not at
+   whois.nic.ru: look for the zone's own server), gov.uk (whois.gov.uk gone, whois.nic.uk knows only the zone: own
+   server or private), xn--ygbi2ammx (pnina.ps is in private ps). Find real domains first.
+2. bg / dz / sa IDN tlds answer in the bg / dz / sa layout but extend com: check their rules.
 3. Recheck hm / sy (refused) and timeouts from a quiet state (liveTestCheck list in Plan.md); never dead on timeout alone.
 4. Small: registrar_iana_id for the CNNIC ngtld layout (S40.3).
 5. Release: README section rename + Updates.md copy + drop oldest section; T46 in the Docker job log.
@@ -149,6 +153,8 @@ Open items are all in Plan.md (grouped: live checks, code, release, housekeeping
 - main.py imports domainToAscii from whoisdomain.idnDomain: the package does not export it (mypy --strict attr-defined).
 - docs/whoisdomain-cli.md help block = `COLUMNS=100 whoisdomain -h`, indented 4: regenerate after a help text change.
 - A server that answers is not proof it is current: compare dates of the same record on both servers (conac.cn stale, S40).
+- A second-level zone (ac.uk, gov.uk, com.ru) may have its own whois server and layout; IANA does not list it.
+  Extend `com` for an ICANN-layout answer, not the parent tld (its overrides are for the parent's layout).
 - Live check of a tld: find a real domain of it first. nic.<tld> / <registry>.<tld> may be blocked ("usage
   restrictions", SGNIC 01044); a server's "must end with .<tld>" error means wrong server, not dead.
 - Test data from live answers: no private persons as registrant (public repo); pick a company domain.
