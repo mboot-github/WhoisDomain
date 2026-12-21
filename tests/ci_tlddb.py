@@ -1,5 +1,9 @@
 #! /usr/bin/env python3
-"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only, dead-whois tlds (S24, S29, S30), punycode keys only (S31) (no network)."""
+"""
+Offline checks of tld database entries (no network).
+
+IANA special-use names (S23), rdap-only, dead-whois tlds (S24, S29, S30), punycode keys only (S31), 香港 test domain (S33).
+"""
 
 import json
 import os
@@ -254,6 +258,14 @@ def checkUnicodeAliasKeys() -> None:
         check(f"user unicode key overrides ({order})", info.tldRegexDb[puny]["_server"], expected="user")
 
 
+def checkHkIdnTest() -> None:
+    # S33: 香港 has its own test domain (hk + 香港 both on hkirc.hk ran into the hkirc rate limit), with testdata
+    tldRe = whoisdomain.get_TLD_RE()
+    hkTest = "xn--blq35eru2b4ynehd87sxlz.xn--j6w193g"  # 香港互聯網註冊.香港
+    check("香港 _test", (tldRe["xn--j6w193g"].get("_test"), tldRe["hk"].get("_test")), expected=(hkTest, "hkirc.hk"))
+    check("香港 testdata", (TESTDATA / hkTest / "input").is_file() and (TESTDATA / hkTest / "output").is_file(), expected=True)
+
+
 def main() -> None:
     checkReserved()
     checkRdapOnly()
@@ -262,6 +274,7 @@ def main() -> None:
     checkDonutsRdapOnly()
     checkRdapOnlyRest()
     checkUnicodeAliasKeys()
+    checkHkIdnTest()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

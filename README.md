@@ -218,3 +218,5 @@ see the Analizer directory and `make suggest`.
 - whois server refuses or resets the connection without an answer: `WhoisCommandFailedError` "whois server did not
   answer (Connection refused)" instead of `FailedParsingWhoisOutputError` (simplistic: in `_exception`); an answer
   received before a reset is still parsed
+- `.hk` / `.香港`: `name` no longer includes the "Bundled Domain Name: ..." part of the line; `.香港` has its own test
+  domain (`-t` / `make test` no longer asks whois.hkirc.hk twice in a row)
