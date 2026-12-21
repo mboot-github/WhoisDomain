@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< imperial.ac.uk >>>>>>>>>>>>>>>>>>>>
+name               str               'imperial.ac.uk'
+tld                str               'ac.uk'
+registrar          str               'Jisc Services Limited'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'Imperial College of Science, Technology and Medicine'
+registrant_country str               'GB'
+status             str               'ok https://icann.org/epp#ok'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ok https://icann.org/epp#ok']
+emails             list              ['domains.abuse@jisc.ac.uk', 'hostmaster@imperial.ac.uk']
+name_servers       list              ['auth0.dns.cam.ac.uk', 'ns0.ic.ac.uk', 'ns1.ic.ac.uk', 'ns2.ic.ac.uk']
+dnssec             bool              True
+updated_date       NoneType          None
+expiration_date    datetime.datetime 2027-04-14 23:59:59
+creation_date      datetime.datetime 2005-04-14 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

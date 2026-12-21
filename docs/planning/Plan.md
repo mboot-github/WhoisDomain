@@ -16,9 +16,10 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       a timeout alone; check whether rdap exists and behaves better for them
 - [ ] td: next `make test` (live) should show "did not answer (Network is unreachable)" (S39, T132 offline pass)
 - [ ] bin/liveTestCheck.py findings 2026-12-21 (S41, 540 domains / 507 servers, 503 ok). Parser / data to fix:
-      ac.uk (imperial.ac.uk): whois.nic.ac.uk answers in the ICANN layout now, query gives None (sg-like change);
       vg: `_test` nic.vg "DOMAIN NOT FOUND"; tw: `_test` net.tw is "reserved name" (no dates);
-      spb.ru / com.ru: iac.spb.ru, mining.com.ru "No entries found" at whois.nic.ru (domain gone or other server?);
+      spb.ru / com.ru: iac.spb.ru, mining.com.ru "No entries found" at whois.nic.ru (user: second-level zones may have
+      their own whois server: look for it before calling the domain gone);
+      gov.uk: whois.gov.uk no address, whois.nic.uk knows only the gov.uk zone (S42.2): own server, or private?
       xn--ygbi2ammx (فلسطين): `_test` pnina.ps is in ps (private) -> WhoisPrivateRegistryError, needs own domain;
       xn--90ae / xn--lgbbat1ad8j / xn--mgberp4a5d4ar answer in bg / dz / sa layout but extend com (check rules)
 - [ ] liveTestCheck no answer 2026-12-21 (not judged, may be rate limiting): reset by peer xn--g2xx48c xn--kcrx77d1x4a

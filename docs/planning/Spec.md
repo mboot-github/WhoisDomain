@@ -390,3 +390,10 @@ The whois (cli) path is out of scope unless stated.
 - S41.5 bin/whois43.py: whois cli stand-in for hosts without it (`--cmd "python3 bin/whois43.py"`): `[-h server]
   domain` on port 43, no -h -> server from whois.iana.org; connect errors as `connect: <reason>` on stderr, exit 2.
   whois.jprs.jp gets `<domain>/e` (English answer, like the whois cli).
+
+## S42 .ac.uk layout (2026-12-21)
+- S42.1 whois.nic.ac.uk (Jisc, CentralNic backend) answers in the ICANN layout (`Domain Name:`, `Creation Date:`, ...);
+  the old "Domain:\n" block rules gave None (found by bin/liveTestCheck.py, S41). ZZ["ac.uk"] = extend `com` (not
+  `uk`: its overrides are Nominet's layout) + `_server` + `_test`; registrant = `Registrant Organization`.
+- S42.2 gov.uk extends ac.uk (unchanged); its server whois.gov.uk does not resolve and whois.nic.uk knows only the
+  gov.uk zone, not service.gov.uk: open item (user: second-level zones may have their own whois server).

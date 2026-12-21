@@ -124,17 +124,10 @@ ZZ["uk"] = {
     "status": R(r"Registration status:\n\s*(.+)"),
 }
 
+# whois.nic.ac.uk (Jisc, run by CentralNic) answers in the ICANN layout since 2026 (was "Domain:\n" blocks)
 ZZ["ac.uk"] = {
-    "extend": "uk",
+    "extend": "com",
     "_server": "whois.nic.ac.uk",
-    "domain_name": R(r"Domain:\n([^\n]*)"),
-    "owner": R(r"Domain Owner:\n\s?(.+)"),
-    "registrar": R(r"Registered By:\n\s?(.+)"),
-    "registrant": R(r"Registrant Contact:\n([^\n]*)"),
-    "name_servers": R(r"Servers:{}\n\n".format(xStr(r"(?:\n[ \t]+(\S+).*)?", 10))),
-    "expiration_date": R(r"Renewal date:\n\s*(.+)"),
-    "updated_date": R(r"Entry updated:\n\s*(.+)"),
-    "creation_date": R(r"Entry created:\n\s?(.+)"),
     "_test": "imperial.ac.uk",
 }
 

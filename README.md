@@ -228,5 +228,7 @@ see the Analizer directory and `make suggest`.
 - `.bg`: `dnssec` is True for `DNSSEC: active` (`inactive` stays False)
 - `.kz` / `.қаз`: whois.nic.kz pads its keys with dots; registrar, creation / updated / expiration date, name servers,
   status and registrant were not found and are read again (expiration date is new)
+- `.ac.uk`: whois.nic.ac.uk (Jisc, run by CentralNic) answers in the ICANN layout; the old rules found nothing (the
+  query returned None). Name, dates, registrar, registrant, name servers, status and `dnssec` are read again
 - `.公益` / `.政务` (`xn--55qw42g` / `xn--zfr164b`): whois server whois.conac.cn replaced by the one IANA lists
   (whois.nic.<tld>, CNNIC): whois.conac.cn still answers but its data stopped in 2024 (expiry dates in the past)
