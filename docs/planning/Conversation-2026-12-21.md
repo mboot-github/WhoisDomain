@@ -132,3 +132,8 @@
 - WhoisCliInterface.CONNECTION_ERRORS += "connect: Network is unreachable" (last: refused / reset win when the cli
   prints several). ci_lookup.checkRefusedReset covers it + unreachable-then-refused names refused. README next
   release line. ci_lookup all ok, ruff, mypy, bin/test.sh 72/0. Spec S39, T132.
+
+## S39 merged; crosscheck + handover (branch docs-after-153)
+- #153 merged (06002c1 = branch tree), master CI green. Crosscheck: S39 = code (CONNECTION_ERRORS 3rd entry, order
+  refused / reset / unreachable), README line; ci_lookup / ci_parse / ci_tlddb / ci_idn / ci_package /
+  ci_rdap_registrar / ci_cli ok, ruff, mypy, bin/test.sh 72/0. Plan td item -> live check only; Done, Handover.

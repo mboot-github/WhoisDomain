@@ -1,7 +1,7 @@
-# Handover (snapshot 2026-12-21, after #151)
+# Handover (snapshot 2026-12-21, after #153)
 
 ## State
-- master = 2eeecd1 (#151 sg IDN tlds), after #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = 06002c1 (#153 td unreachable), after #152 (docs), #151 (sg IDN tlds), #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
@@ -62,26 +62,27 @@
 - #151 sg IDN (S38, T130-T131): xn--yfro4i67o -> whois.zh.sgnic.sg (whois.sgnic.sg: "must end with .sg"); own
   `_test` for both sg IDN tlds (联合早报.新加坡, தமிழ்.சிங்கப்பூர்); both parse fully with the S36 sg rules.
   testdata only for the zh domain (ta registrant = private person). bin/test.sh 72/0. Crosscheck 2026-12-21: S38 = code.
+- #153 td (S39, T132): "connect: Network is unreachable" without answer -> WhoisCommandFailedError "did not answer
+  (Network is unreachable)" like S32; refused / reset named first when several. Crosscheck 2026-12-21: S39 = code.
 - User (2026-12-21): whois timeouts can be per-source-IP rate limiting; some servers say "try again" without a time
   limit, so no hard rate-limit rules. Never mark a tld dead on a timeout alone; prefer rdap where it behaves better.
-- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout / docs-after-149 / sg-idn-servers merged,
+- Remote branches: master, v1-maintenance, v2-dev (kept); cli-r-f-fix / cli-ruleset-domain / zz-server-diff / donuts-rdap-only / docs-after-132 / rdap-only-rest / docs-after-135 / unicode-alias-keys / docs-after-137 / whois-refused-reset / docs-after-139 / hk-idn-test-domain / docs-after-141 / hkirc-quota / docs-after-143 / hk-dnssec / docs-after-145 / sg-bg-dnssec / docs-after-147 / kz-layout / docs-after-149 / sg-idn-servers / docs-after-151 / td-unreachable merged,
   maybe still on remote (user deletes).
   Local: master (stale) + many old merged branches (squash merges, so `git branch --merged` does not list them)
-  + this docs branch `docs-after-151`.
+  + this docs branch `docs-after-153`.
 
 ## Where work stopped
-- Nothing in progress. Docs branch `docs-after-151` (Handover + log) to push + PR. Only Python 3.14 on
+- Nothing in progress. Docs branch `docs-after-153` (Handover + log) to push + PR. Only Python 3.14 on
   this host: CI covers 3.11-3.15.
 
 ## Next steps
 Open items are all in Plan.md (grouped: live checks, code, release, housekeeping, waiting). First ones:
 1. xn--55qw42g / xn--zfr164b (S28.3 kept): find a real domain of each tld, then compare ZZ vs IANA server (S38 way).
-2. td: add the reason for "connect: Network is unreachable" to the did-not-answer message (S32 handling).
-3. Live check script outside CI: parse every `_test` domain, flag name None / no dates (skip known date-less tlds,
+2. Live check script outside CI: parse every `_test` domain, flag name None / no dates (skip known date-less tlds,
    list in Plan.md). Found sg and kz so far.
-4. Recheck hm / sy (refused) and timeouts gp / ir / pf / ws from a quiet state; check rdap for them. Dead only when
-   refused / NXDOMAIN repeatedly, never on timeout alone.
-5. Release: README section rename + Updates.md copy + drop oldest section; T46 in the Docker job log.
+3. Recheck hm / sy (refused) and timeouts gp / ir / pf / ws from a quiet state; check rdap for them. Dead only when
+   refused / NXDOMAIN repeatedly, never on timeout alone. Next make test: td should show "(Network is unreachable)".
+4. Release: README section rename + Updates.md copy + drop oldest section; T46 in the Docker job log.
 
 ## Open decisions (user)
 - Telling Home Assistant maintainers (they pin 2.20260806.3): later (user).

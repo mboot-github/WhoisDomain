@@ -185,3 +185,4 @@ Repo hygiene (user decision):
 - [x] #112 merged (stdbuf-fallback, S19)
 - [x] README keeps the 2 most recent releases + next (branch readme-trim, S17.6, T83); docs/Updates.md has them all
 - [x] #113 merged (bug-template, R18); #114 merged (readme-trim)
+- [x] #153 merged (td-unreachable, S39, T132): "Network is unreachable" named in the did-not-answer message
