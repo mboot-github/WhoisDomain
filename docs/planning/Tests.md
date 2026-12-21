@@ -115,6 +115,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T109 | S29.1 | live port 43 (2 s delay): whois.donuts.co nic.<tld> for 236 tlds + whois.identitydigital.services for academy / email / agency: all 239 "TLD is not supported."; gi on identitydigital still answers | local | pass |
 | T110 | S29.1, S29.2 | tests/ci_tlddb.checkDonutsRdapOnly: 236 marked lines, all private, no tld with whois.donuts.co, nic.academy whoisOnly WhoisPrivateRegistryError, default query rdap answer (fake), charity / foundation / gives kept; master ZZ: 3 fail | CI + local | pass |
 | T111 | S29 | ruff 0.17.8 check + format, mypy --strict; ci_cli, ci_fixes, ci_idn, ci_lookup, ci_package, ci_parse, ci_rdap_registrar, ci_tlddb; bin/test.sh 64/0; serverDiff still 5 differ (S28.3) | local | pass |
+| T112 | S30.1-S30.2 | live port 43 (3 s per backend): 134 tlds; 11 "TLD is not supported", 114 connect errors, 9 answers; retry IPv4 only: 114 timeout / refused (3 backends); gmo / nic.br 80 / 443 open; rdap (truststore) answers nic.amazon / desi / globo / juegos / apple / versicherung | local | pass |
+| T113 | S30.2-S30.4 | tests/ci_tlddb.checkRdapOnlyRest: 127 private, 7 alias keys private, nic.amazon whoisOnly WhoisPrivateRegistryError, 7 kept servers; master ZZ: 3 fail | CI + local | pass |
+| T114 | S30.4 | testdata nic.cd / sl / za / kred / health: name, registrar, dates, name servers parsed; bin/test.sh 69/0 (other outputs unchanged); ruff, mypy, all ci tests; serverDiff 5 differ | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only and dead-whois tlds (S24), donuts (S29) (no network)."""
+"""Offline checks of tld database entries: IANA special-use names (S23), rdap-only, dead-whois tlds (S24, S29, S30) (no network)."""
 
 import json
 import os
@@ -188,12 +188,51 @@ def checkDonutsRdapOnly() -> None:
         whoisdomain.WhoisRdap.do_one_domain = orig  # type: ignore[method-assign]
 
 
+def words(*lines: str) -> list[str]:
+    return " ".join(lines).split()
+
+
+# S30 --------------------------------------------------------------------------------------------------
+def checkRdapOnlyRest() -> None:
+    # rdap-only tlds (no whois at IANA) whose ZZ whois server failed live (2026-12-20): private, rdap only
+    notSupported = words(  # TLD is not supported
+        "apple broker forex juegos markets trading xn--czrs0t xn--fjq720a xn--unup4y xn--vhquv zara",
+    )
+    gmo = words(  # whois.gmoregistry.net: port 43 timeout / refused
+        "bridgestone brother canon datsun dnp epson firestone fujitsu ggee gmo goldpoint hisamitsu hitachi",
+        "honda hyundai infiniti jcb kddi kia komatsu kyoto lexus lotte mitsubishi nagoya nec nhk nico nissan",
+        "okinawa otsuka panasonic playstation ricoh ryukyu sharp softbank sony suzuki tokyo toray toshiba",
+        "toyota yodobashi yokohama",
+    )
+    nicBr = words(  # whois.gtlds.nic.br: port 43 timeout
+        "bom final globo rio uol",
+    )
+    nicTld = words(  # whois.nic.<tld> (213.248.243.x): port 43 timeout
+        "abbvie amazon audible author aws bbva book bot broadway buy call career deal fairwinds fast fire",
+        "free gucci hot imdb jobs joy kindle like locus med moi mtn now nowruz omega pars pay pin pioneer",
+        "prime read realestate realtor room safe save secure shell shia silk sky smile spot swatch talk tci",
+        "tunes tushu virgin wanggou wed wow xn--cckwcxetd xn--jlq480n2rg xn--mgbt3dhd yamaxun you zappos",
+    )
+    private = [*notSupported, *gmo, *nicBr, *nicTld, "desi", "versicherung"]  # desi: EBERO, versicherung: empty answer
+    check("127 rdap-only tlds", len(set(private)), expected=127)
+    tldRe = whoisdomain.get_TLD_RE()
+    check("all private (also via unicode alias keys)", [t for t in private if not tldRe[t].get("_privateRegistry")], expected=[])
+    aliases = ("همراه", "アマゾン", "亚马逊", "企业", "商店", "娱乐", "游戏")
+    check("unicode alias keys private", [a for a in aliases if whoisdomain.ZZ[a] != {"_privateRegistry": True}], expected=[])
+    check("whoisOnly on nic.amazon: WhoisPrivateRegistryError", errorName("nic.amazon", whoisOnly=True), expected="WhoisPrivateRegistryError")
+    # answer live with a record: kept
+    kept = {t: tldRe[t].get("_server") for t in ("cd", "et", "sl", "za", "uk", "kred", "health")}
+    want = {"cd": "whois.nic.cd", "et": "whois.ethiotelecom.et", "sl": "whois.nic.sl", "za": "whois.nic.za", "uk": "whois.nic.uk"}
+    check("whois that answers is kept", kept, expected=want | {"kred": "whois.centralnic.com", "health": "whois.nic.health"})
+
+
 def main() -> None:
     checkReserved()
     checkRdapOnly()
     checkDeadWhois()
     checkMovedServers()
     checkDonutsRdapOnly()
+    checkRdapOnlyRest()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

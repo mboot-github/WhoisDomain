@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.sl >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.sl'
+tld                str               'sl'
+registrar          str               'SysAdmin'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
+emails             list              []
+name_servers       list              ['merlin.ns.cloudflare.com', 'olga.ns.cloudflare.com']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    datetime.datetime 2028-02-02 21:18:00.991000
+creation_date      datetime.datetime 2016-02-02 21:18:00.930000
+_rdap_             dict              {}
+__lookup__         str               'whois'

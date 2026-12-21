@@ -206,3 +206,8 @@ see the Analizer directory and `make suggest`.
   supported" for all of them (checked live) and IANA lists no whois server: marked private registry (rdap only). The
   default query answers from rdap as before; `whoisOnly=True` gives `WhoisPrivateRegistryError` instead of an empty
   result
+- 127 more tlds that IANA lists without whois (rdap only) whose whois server failed a live check: no answer on port 43
+  (the Amazon, GMO / Japanese brand and NIC.br tlds, `.book`, `.jobs`, `.free`, ...), "TLD is not supported" (`.apple`,
+  `.zara`, `.juegos`, `.forex`, ...) or no data (`.desi`, `.versicherung`): marked private registry (rdap only), also
+  their unicode names (`.アマゾン`, `.商店`, ...). `.uk`, `.za`, `.cd`, `.sl`, `.et`, `.kred`, `.health` still answer
+  whois and are unchanged

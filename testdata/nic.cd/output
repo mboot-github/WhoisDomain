@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.cd >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.cd'
+tld                str               'cd'
+registrar          str               'SCPT'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'Office Congolais des Postes et Telecommunications - OCPT'
+registrant_country str               'CG'
+status             str               'ok https://icann.org/epp#ok'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['ok https://icann.org/epp#ok']
+emails             list              []
+name_servers       list              ['ns1.uniteddns.net', 'ns2.uniteddns.net']
+dnssec             bool              False
+updated_date       datetime.datetime 2025-12-16 13:51:11.140000
+expiration_date    datetime.datetime 2050-12-31 00:00:00
+creation_date      datetime.datetime 2021-01-15 00:00:00
+_rdap_             dict              {}
+__lookup__         str               'whois'

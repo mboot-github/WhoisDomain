@@ -268,6 +268,17 @@ The whois (cli) path is out of scope unless stated.
 - S29.2 Default query: rdap answers; `whoisOnly`: WhoisPrivateRegistryError, no whois command. charity / foundation /
   gives keep whois.nic.<tld> (S28); `ZZ["_donuts"]` kept (external dicts may extend it), no tld uses whois.donuts.co.
 
+## S30 other rdap-only tlds (2026-12-20)
+- S30.1 The 134 tlds with no whois at IANA but a ZZ server (after S29) were checked live (port 43, nic.<tld> or the
+  tld's own `_test`, 3 s per backend; failures retried over IPv4 only).
+- S30.2 Private registry (rdap only): 11 "TLD is not supported" (apple, zara, juegos, broker, forex, markets, trading,
+  4 IDN); 114 port 43 timeout / refused (45 whois.gmoregistry.net, 5 whois.gtlds.nic.br, 64 whois.nic.<tld> on
+  213.248.243.x); desi (centralnic "DOMAIN NOT FOUND", tld now at ICANN EBERO); versicherung (empty answer).
+  gmo / nic.br hosts answer on 80 / 443, not on 43: port 43 closed (ICANN gTLD whois sunset).
+- S30.3 Unicode alias keys of those tlds (همراه, アマゾン, 亚马逊, 企业, 商店, 娱乐, 游戏) are private too, since an alias key
+  overrides its punycode entry.
+- S30.4 Kept (a real record): cd, et, sl, za, uk, kred, health; their answers are testdata (nic.cd / sl / za / kred / health).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.

@@ -69,9 +69,9 @@
       (whois.donuts.co 236 x) that answers "TLD is not supported" -> branch donuts-rdap-only (S29, T109-T111):
       live check all 236 "TLD is not supported", all private; #132 CI green. Crosscheck 2026-12-20: 236 private,
       no tld on whois.donuts.co, ci_tlddb ok, serverDiff 5 differ (unchanged), S29 = code
-- [ ] Other ~120 rdap-only tlds with a ZZ server (12 whois.nic.gmo, 5 whois.gtlds.nic.br, ~95 whois.nic.<tld>,
-      apple / zara, desi / kred, juegos, uk; cd / et / sl / za without rdap): live check like S29 before changing;
-      uk / za answer whois, IANA "no whois" is no proof
+- [x] Other rdap-only tlds with a ZZ server -> branch rdap-only-rest (S30, T112-T114): 134 checked live; 127 private
+      (not supported / port 43 timeout or refused / no data) + 7 unicode alias keys; 7 kept (cd et sl za uk kred health),
+      their answers as testdata
 - [ ] Found in S28: unicode alias keys override the punycode entry (tldInfo._initOne registers the punycode form
       without the override check): онлайн -> xn--80asehdb loses its _server; 新闻 / 网址 / 联通 give whois.gtld.knet.cn
       instead of whois.nic.<tld>. Fix: punycode key wins, or drop the alias keys (S6.4: not needed)
