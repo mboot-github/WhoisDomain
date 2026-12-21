@@ -126,3 +126,9 @@
 - #151 merged (2eeecd1 = branch tree), master CI green. Crosscheck: S38 = code (xn--yfro4i67o whois.zh.sgnic.sg +
   `_test`, xn--clchc0ea0b2g2a9gcd `_test`); bin/test.sh 72/0; ruff, mypy, ci_tlddb / ci_parse / ci_lookup / ci_idn /
   ci_package / ci_rdap_registrar ok; ZZ 1531 keys, 606 private. Spec S28.3 note, Plan item moved to Done, Handover.
+
+## td: Network is unreachable (branch td-unreachable)
+- #152 (docs-after-151) already merged. User: add the reason for "Network is unreachable" (td, make test 2026-12-21).
+- WhoisCliInterface.CONNECTION_ERRORS += "connect: Network is unreachable" (last: refused / reset win when the cli
+  prints several). ci_lookup.checkRefusedReset covers it + unreachable-then-refused names refused. README next
+  release line. ci_lookup all ok, ruff, mypy, bin/test.sh 72/0. Spec S39, T132.

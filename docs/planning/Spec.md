@@ -336,6 +336,14 @@ The whois (cli) path is out of scope unless stated.
   name servers, dnssec and all 3 dates; no rule change. testdata only for the zh domain (the ta one has a private
   person as registrant).
 
+## S39 whois server unreachable (2026-12-21)
+- S39.1 `connect: Network is unreachable` without an answer is handled like refused / reset (S32.1): WhoisCommandFailedError
+  "whois server did not answer (Network is unreachable): <cli output>"; simplistic: in `_exception`. Seen for .td
+  (only IPv6 tried / IPv4 also failed) in make test 2026-12-21.
+- S39.2 Several connect errors (IPv6 unreachable, then IPv4 refused): the message names refused, then reset, then
+  unreachable (first in WhoisCliInterface.CONNECTION_ERRORS).
+- S39.3 Other connect errors (e.g. `No route to host`) unchanged (S32.3).
+
 ## S10 Analyzer (analizer/)
 - S10.1 Names are compared via the library: the IANA display name, bidi controls and dots removed, converted with
   `domainToAscii` (IDNA2008) must equal the IANA link name; combining marks are never stripped.
