@@ -136,12 +136,21 @@ def checkDnsSecWording() -> None:
             check(f"dnssec {name}", w.dnssec if w else None, expected=expected)
 
 
+def checkRegistrarIanaId() -> None:
+    # S44: "Registrar IANA ID:" / "Sponsoring Registrar IANA ID:"; no number (empty, "not applicable") -> ""
+    want = {"google.com": "292", "nic.xn--zfr164b": "9999", "nic.sx": "", "tld.sy": "", "imperial.ac.uk": "", "nic.dz": ""}
+    for name, expected in want.items():
+        w = queryOffline(REPO / "testdata", name)
+        check(f"registrar_iana_id {name}", w.registrar_iana_id if w else None, expected=expected)
+
+
 def main() -> None:
     checkPrivacyFilter()
     checkDateOffsets()
     checkDomainValidation()
     checkEmptyFields()
     checkDnsSecWording()
+    checkRegistrarIanaId()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

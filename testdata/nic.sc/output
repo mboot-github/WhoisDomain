@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< nic.sc >>>>>>>>>>>>>>>>>>>>
 name               str               'nic.sc'
 tld                str               'sc'
 registrar          str               'VCS Pty Ltd'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '800171'
 registrar_country  str               ''
 registrant         str               'VCS (Pty) Ltd'
 registrant_country str               'SC'

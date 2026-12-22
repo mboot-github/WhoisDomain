@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< google.com >>>>>>>>>>>>>>>>>>>>
 name               str               'google.com'
 tld                str               'com'
 registrar          str               'MarkMonitor, Inc.'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '292'
 registrar_country  str               ''
 registrant         str               'Google LLC'
 registrant_country str               'US'

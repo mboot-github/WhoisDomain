@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< nic.fun >>>>>>>>>>>>>>>>>>>>
 name               str               'nic.fun'
 tld                str               'fun'
 registrar          str               'Radix Technologies Inc. SEZC / CO Services Cayman Limited'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '9999'
 registrar_country  str               ''
 registrant         str               ''
 registrant_country str               ''

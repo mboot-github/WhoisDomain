@@ -34,8 +34,6 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
 - [ ] Ambiguous dd/mm vs mm/dd dates: per-TLD format needs data on which registries use mm/dd
 - [ ] Skipped for now (user asked risk/gain 2026-12-19): lazy TLD regex table (helpers.py MY_TLD_INFO): ~20 ms of
       ~220 ms import, 4 entry points + lock + merge order to handle
-- [ ] Small (found in S40): CNNIC ngtld layout (`.公益` / `.政务`) has `Sponsoring Registrar IANA ID:`, not read
-      (registrar_iana_id empty); optional rule in the 2 ZZ entries or com
 
 ## Release
 - [ ] Before the tag: rename README `## next release (not yet published)` to `## <version>` (S8.12, T62); copy the

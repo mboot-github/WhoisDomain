@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< example.org >>>>>>>>>>>>>>>>>>>>
 name               str               'example.org'
 tld                str               'org'
 registrar          str               'ICANN'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '376'
 registrar_country  str               ''
 registrant         str               'ICANN'
 registrant_country str               'US'

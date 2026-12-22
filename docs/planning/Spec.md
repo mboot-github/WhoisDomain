@@ -32,7 +32,7 @@ The whois (cli) path is out of scope unless stated.
 - S4.1 `registrar` prefers `registrar_name`, then email, then phone.
 - S4.2 When whodap gives no name: read the raw registrar entity (also nested):
   vCard `fn`, vCard `org` (structured org joined), JSContact `name.full`, JSContact `organizations`.
-- S4.3 `registrar_iana_id`: "IANA Registrar ID" from the registrar entity `publicIds`, "" if absent.
+- S4.3 `registrar_iana_id`: "IANA Registrar ID" from the registrar entity `publicIds`, "" if absent (whois: S44).
   Values passed as-is (9999 / 0000 / 376 are registry placeholders).
 
 ## S5 rdap country
@@ -408,3 +408,8 @@ The whois (cli) path is out of scope unless stated.
 - S43.4 bg: name = first word after `DOMAIN NAME:`, up to 10 name servers. бг extends bg.
 - S43.5 sa: new layout (`Registrant Name:`, `Name Server:`), no dates / registrar / status. السعودية extends sa.
 - S43.6 dz: `Registrant:` read, `N/A` dates -> None. الجزائر extends dz.
+
+## S44 registrar_iana_id from whois (2026-12-22)
+- S44.1 Rule in `com` (inherited by the tlds that extend it): first number after `Registrar IANA ID:`, which also matches
+  `Sponsoring Registrar IANA ID:` (CNNIC). Same Domain field as rdap (S4.3), a string.
+- S44.2 No number (empty, `not applicable`) -> "". 9999 (registry's own names) is kept as sent. Replaces the note in S40.3.

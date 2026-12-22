@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< meta.com >>>>>>>>>>>>>>>>>>>>
 name               str               'meta.com'
 tld                str               'com'
 registrar          str               'RegistrarSafe, LLC'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '3237'
 registrar_country  str               ''
 registrant         str               'Meta Platforms, Inc.'
 registrant_country str               'US'

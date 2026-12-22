@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< group.bnpparibas >>>>>>>>>>>>>>>>>>>>
 name               str               'group.bnpparibas'
 tld                str               'bnpparibas'
 registrar          str               'Nameshield SAS'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '1251'
 registrar_country  str               ''
 registrant         str               'BNP PARIBAS'
 registrant_country str               'FR'

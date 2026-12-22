@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< amnic.net >>>>>>>>>>>>>>>>>>>>
 name               str               'amnic.net'
 tld                str               'net'
 registrar          str               'GANDI SAS'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '81'
 registrar_country  str               ''
 registrant         str               'Internet Society Public Organization'
 registrant_country str               'AM'
