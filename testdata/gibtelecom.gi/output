@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< gibtelecom.gi >>>>>>>>>>>>>>>>>>>>
 name               str               'gibtelecom.gi'
 tld                str               'gi'
 registrar          str               'GibNet Registrar'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '800072'
 registrar_country  str               ''
 registrant         str               ''
 registrant_country str               ''

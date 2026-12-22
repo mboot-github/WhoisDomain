@@ -190,3 +190,5 @@ Repo hygiene (user decision):
 - [x] #155 merged (conac-idn-test, S40, T133): .公益 / .政务 IANA server, `_test` nic.<tld>
 - [x] #157 merged (live-test-check, S41, T134-T136): bin/liveTestCheck.py + bin/whois43.py; findings in Plan.md
 - [x] #159 merged: ac.uk ICANN layout (branch ac-uk-layout, S42, T137)
+- [x] #161 merged (test-domains-idn-rules, S43, T138-T140): test domains, gov.uk private, bg / dz / sa rules
+- [x] registrar_iana_id from whois, rule in com (branch registrar-iana-id, S44, T141)

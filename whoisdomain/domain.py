@@ -25,7 +25,7 @@ class Domain:
         self.name: str = ""
         self.tld: str = ""
         self.registrar: str = ""
-        self.registrar_iana_id: str = ""  # rdap only: from the registrar entity publicIds, "" if not published
+        self.registrar_iana_id: str = ""  # rdap: registrar entity publicIds; whois: "Registrar IANA ID:"; "" if not published
         self.registrar_country: str = ""  # rdap only: ISO 3166-1 alpha-2, "" if not published
         self.registrant: str = ""
         self.registrant_country: str = ""
@@ -133,6 +133,9 @@ class Domain:
 
         if "owner" in data:
             self.owner = data["owner"][0].strip()
+
+        if "registrar_iana_id" in data:
+            self.registrar_iana_id = data["registrar_iana_id"][0].strip()
 
         if "abuse_contact" in data:
             self.abuse_contact = data["abuse_contact"][0].strip()

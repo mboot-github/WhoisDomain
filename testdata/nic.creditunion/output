@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< nic.creditunion >>>>>>>>>>>>>>>>>>>>
 name               str               'nic.creditunion'
 tld                str               'creditunion'
 registrar          str               'DotCoop'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '9999'
 registrar_country  str               ''
 registrant         str               'DootCoop'
 registrant_country str               'GB'

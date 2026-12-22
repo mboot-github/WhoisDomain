@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< nic.xn--zfr164b >>>>>>>>>>>>>>>>>>>>
 name               str               'nic.xn--zfr164b'
 tld                str               'xn--zfr164b'
 registrar          str               'Reserved for non-billable transactions where Registry Operator acts as Registrar'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '9999'
 registrar_country  str               ''
 registrant         str               ''
 registrant_country str               ''

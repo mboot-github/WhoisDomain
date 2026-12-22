@@ -144,6 +144,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T138 | S43.1-S43.3, S43.4-S43.6 | tests/ci_tlddb.checkTestDomains: servers, `_test`, `extend` of the IDN tlds, gov.uk whoisOnly WhoisPrivateRegistryError | CI + local | pass |
 | T139 | S43.1-S43.2, S43.4-S43.6 | bin/test.sh 80/0: live answers 2026-12-22 google.tw, google.com.ru, iac.spb.ru, имена.бг, nic.dz, google.sa, سجل.السعودية; register.bg name + 6 name servers | CI + local | pass |
 | T140 | S43 | bin/liveTestCheck.py on vg tw com.ru spb.ru bg бг dz الجزائر sa السعودية: all ok; فلسطين refused (listed) | manual (live) | pass (2026-12-22) |
+| T141 | S44.1-S44.2 | tests/ci_parse.checkRegistrarIanaId (292, Sponsoring 9999, not applicable / empty / absent -> ""); bin/test.sh 80/0: 16 outputs changed, only this field, each equal to the number in its input | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< nic.kred >>>>>>>>>>>>>>>>>>>>
 name               str               'nic.kred'
 tld                str               'kred'
 registrar          str               'CentralNic Ltd'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '9999'
 registrar_country  str               ''
 registrant         str               'PeopleBrowsr Pty Ltd'
 registrant_country str               'AU'

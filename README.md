@@ -239,3 +239,4 @@ see the Analizer directory and `make suggest`.
 - `.bg` / `.бг`: `name` is the domain only (was `register.bg (register.bg)`), up to 10 name servers (was 4); `.бг` uses
   the rules of `.bg` (name servers were not found)
 - `.dz` / `.الجزائر`: registrant is read
+- whois: `registrar_iana_id` is filled from `Registrar IANA ID:` (was rdap only); "" when the server sends no number

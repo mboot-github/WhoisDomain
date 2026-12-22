@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< nic.win >>>>>>>>>>>>>>>>>>>>
 name               str               'nic.win'
 tld                str               'win'
 registrar          str               'Global Registry Services Limited'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '9999'
 registrar_country  str               ''
 registrant         str               'Registry Services, LLC'
 registrant_country str               'US'

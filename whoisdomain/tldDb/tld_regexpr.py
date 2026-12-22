@@ -102,6 +102,8 @@ ZZ["com"] = {
     #   An empty field ("Name Server:" after the trailing space was cleaned) must not take the next "Label:" line.
     "domain_name": R(r"Domain Name[ \t]*:" + _VALUE),
     "registrar": R(r"Registrar:" + _VALUE),
+    # also "Sponsoring Registrar IANA ID:" (CNNIC); digits only: some registries send "not applicable"
+    "registrar_iana_id": R(r"Registrar IANA ID:[ \t]*(\d+)"),
     "registrant": R(r"Registrant\s*Organi(?:s|z)ation:([^\n]*)"),
     "registrant_country": R(r"Registrant Country:" + _VALUE),
     "creation_date": R(r"Creation Date:[ \t]*([^\n]*)"),

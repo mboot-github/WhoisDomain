@@ -3,7 +3,7 @@ test domain: <<<<<<<<<< hello.xyz >>>>>>>>>>>>>>>>>>>>
 name               str               'hello.xyz'
 tld                str               'xyz'
 registrar          str               'Namecheap'
-registrar_iana_id  str               ''
+registrar_iana_id  str               '1068'
 registrar_country  str               ''
 registrant         str               ''
 registrant_country str               'IS'
