@@ -413,3 +413,14 @@ The whois (cli) path is out of scope unless stated.
 - S44.1 Rule in `com` (inherited by the tlds that extend it): first number after `Registrar IANA ID:`, which also matches
   `Sponsoring Registrar IANA ID:` (CNNIC). Same Domain field as rdap (S4.3), a string.
 - S44.2 No number (empty, `not applicable`) -> "". 9999 (registry's own names) is kept as sent. Replaces the note in S40.3.
+
+## S45 small fixes (2026-12-22)
+- S45.1 IgnoreStrings has "Personal data, can not be publicly disclosed" (whois.flexireg.net): such a line is dropped like
+  other redacted values, kept with `withRedacted`.
+- S45.2 Flexireg zones in ZZ: com.ru spb.ru msk.ru nov.ru msk.su ru.net (each checked live). net.ru is on whois.nic.ru;
+  org.ru / pp.ru not known on either server; spb.su / nov.su: no domain found. These are not in ZZ.
+- S45.3 whois_rdap.EXTRA_RDAP_SERVERS: rdap servers that answer but are not in the IANA bootstrap file (sd, sy, سورية,
+  td), given to whodap as `auth_href` when IANA does not list the tld; an entry of IANA wins.
+- S45.4 mw extends cz (FRED: `registered:`, `changed:`, `expire:`, registrant via the contact block), not fr.
+- S45.5 Own `_test` domain (registered, in the tld): th, հայ, سورية, ایران and 12 of the 15 India IDN tlds.
+  None found for xn--3hcrj9c, xn--h2breg3eve (keep nixiregistry.in) and xn--h2brj9c8c (no own `_test`).

@@ -145,6 +145,10 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T139 | S43.1-S43.2, S43.4-S43.6 | bin/test.sh 80/0: live answers 2026-12-22 google.tw, google.com.ru, iac.spb.ru, имена.бг, nic.dz, google.sa, سجل.السعودية; register.bg name + 6 name servers | CI + local | pass |
 | T140 | S43 | bin/liveTestCheck.py on vg tw com.ru spb.ru bg бг dz الجزائر sa السعودية: all ok; فلسطين refused (listed) | manual (live) | pass (2026-12-22) |
 | T141 | S44.1-S44.2 | tests/ci_parse.checkRegistrarIanaId (292, Sponsoring 9999, not applicable / empty / absent -> ""); bin/test.sh 80/0: 16 outputs changed, only this field, each equal to the number in its input | CI + local | pass |
+| T142 | S45.1 | ci_parse.checkFlexiregRedacted: google.com.ru registrant "" and country US; bin/test.sh 81/0 (google.com.ru, iac.spb.ru registrant "" now) | CI + local | pass |
+| T143 | S45.2, S45.5 | ci_tlddb.checkTestDomains: the 6 Flexireg zones, own `_test` domains; liveTestCheck on the zones, mw, th, հայ and the 12 India IDN tlds: ok (سورية whois refused) | CI + manual (live) | pass (2026-12-22) |
+| T144 | S45.3 | ci_rdap_429.checkExtraServers: td asked at rdap.nic.td, IANA's entry wins, other unlisted tld not asked; live rdapOnly google.td, google.sd, tld.sy, سورية | CI + manual (live) | pass (2026-12-22) |
+| T145 | S45.4 | bin/test.sh: testdata/google.mw: registrant Google LLC, creation 2002, updated 2022, expiration 2027-10-05 | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

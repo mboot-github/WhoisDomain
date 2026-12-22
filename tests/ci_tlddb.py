@@ -279,6 +279,10 @@ def checkTestDomains() -> None:
         "xn--90ae": ("whois.imena.bg", "xn--80ajiqg.xn--90ae"),  # IDN of bg
         "xn--ygbi2ammx": ("whois.pnina.ps", "xn--rgba6eo.xn--ygbi2ammx"),  # فلسطين
     }
+    flexireg = {"com.ru", "spb.ru", "msk.ru", "nov.ru", "msk.su", "ru.net"}  # S45.2
+    check("Flexireg zones", {t for t, v in tldRe.items() if v.get("_server") == "whois.flexireg.net"}, expected=flexireg)
+    own = [t for t in ("th", "xn--y9a3aq", "xn--ogbpf8fl", "xn--mgba3a4f16a", "xn--h2brj9c", "xn--2scrj9c") if not tldRe[t]["_test"].endswith("." + t)]
+    check("S45 own _test domains", own, expected=[])
     check("S43 servers and _test", {t: (tldRe[t].get("_server"), tldRe[t].get("_test")) for t in want}, expected=want)
     extends = {t: whoisdomain.ZZ[t].get("extend") for t in ("xn--90ae", "xn--lgbbat1ad8j", "xn--mgberp4a5d4ar")}
     check("bg / dz / sa IDN use the rules of the country tld", extends, expected={"xn--90ae": "bg", "xn--lgbbat1ad8j": "dz", "xn--mgberp4a5d4ar": "sa"})

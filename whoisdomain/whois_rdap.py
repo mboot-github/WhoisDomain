@@ -22,6 +22,14 @@ logger = logging.getLogger(__name__)
 # new_client() downloads the IANA rdap bootstrap file, so do that once per process, not per query.
 # whodap (and httpx2) are imported on first use: about 50 ms of the package import time.
 _CLIENTS: dict[bool, "whodap.DNSClient"] = {}
+# rdap servers that work but are not in the IANA bootstrap file (which wins once it lists the tld)
+EXTRA_RDAP_SERVERS: dict[str, str] = {
+    # their whois servers do not answer on port 43 (2026-12)
+    "sd": "https://rdap.nic.sd/",
+    "sy": "https://rdap.nic.sy/",
+    "xn--ogbpf8fl": "https://rdap.nic.sy/",
+    "td": "https://rdap.nic.td/",
+}
 _CLIENTS_LOCK = threading.Lock()
 
 # HTTP 429 (rate limited), S22:
@@ -193,13 +201,16 @@ class WhoisRdap:
             return skip
 
         dnsc = _getClient(useTruststore=self.useTruststore)
+        extra: dict[str, str] = {}
+        if xtld in EXTRA_RDAP_SERVERS and xtld not in dnsc.iana_dns_server_map:
+            extra["auth_href"] = f"{EXTRA_RDAP_SERVERS[xtld]}domain/{dom}.{xtld}"
         from whodap.errors import RateLimitError  # ruff: ignore[import-outside-top-level]
 
         attempt = 0
         while True:
             _LAST_429.retryAfter = None
             try:
-                resp = dnsc.lookup(dom, xtld)
+                resp = dnsc.lookup(dom, xtld, **extra)
                 break
             except RateLimitError:
                 retryAfter: float | None = _LAST_429.retryAfter

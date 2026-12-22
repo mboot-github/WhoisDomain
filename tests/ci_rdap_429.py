@@ -227,6 +227,25 @@ def checkHookInstalled() -> None:
         c.close()
 
 
+def checkExtraServers() -> None:
+    # S45.3: rdap servers missing in the IANA file are asked; a server listed there wins; other tlds unchanged
+    server = FakeServer([(200, None)])
+
+    def test(_clock: Clock) -> None:
+        def ask(domain: str) -> str:
+            whois_rdap.WhoisRdap().do_one_domain(domain)
+            return server.requests[-1] if server.requests else ""
+
+        check("td not in the IANA file: extra server", ask("google.td"), expected="https://rdap.nic.td/domain/google.td")
+        whois_rdap._getClient(useTruststore=False).iana_dns_server_map["td"] = "https://iana.example/"
+        check("td listed by IANA: that server", ask("google.td"), expected="https://iana.example/domain/google.td")
+        n = len(server.requests)
+        r = whois_rdap.WhoisRdap().do_one_domain("example.zz")
+        check("unlisted tld: no request", (r.status, len(server.requests) - n), expected=(False, 0))
+
+    withServer(server, test)
+
+
 def main() -> None:
     checkParseRetryAfter()
     checkCooldown()
@@ -234,6 +253,7 @@ def main() -> None:
     checkRetries()
     checkQueryFallback()
     checkHookInstalled()
+    checkExtraServers()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

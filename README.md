@@ -239,4 +239,10 @@ see the Analizer directory and `make suggest`.
 - `.bg` / `.бг`: `name` is the domain only (was `register.bg (register.bg)`), up to 10 name servers (was 4); `.бг` uses
   the rules of `.bg` (name servers were not found)
 - `.dz` / `.الجزائر`: registrant is read
+- `.com.ru` / `.spb.ru`: the text "Personal data, can not be publicly disclosed ..." is no longer returned as registrant
+  (unless `withRedacted=True`); `.msk.ru`, `.nov.ru`, `.msk.su`, `.ru.net` added (same registry): a query gave the zone
+  itself before
+- `.mw`: parsed like `.cz` (same server software): expiration date and registrant are read, creation / updated date are
+  the ones of the domain (were taken from a contact, or not found)
+- rdap for `.sd`, `.sy` / `.سورية`, `.td`: their rdap servers work but are missing in the IANA list; used now
 - whois: `registrar_iana_id` is filled from `Registrar IANA ID:` (was rdap only); "" when the server sends no number

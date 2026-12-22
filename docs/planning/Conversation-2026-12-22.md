@@ -15,3 +15,9 @@
 - #161 merged (78de0a5 = branch tree). User: do registrar_iana_id as `com` rule.
 - Rule + Domain field; digits only (nic.sx sends "not applicable"). 16 testdata outputs changed, only that field.
   Spec S44, T141. Handover updated here.
+
+## Small fixes (branch small-parser-fixes)
+- #162 merged (84692a9 = branch tree). User: Flexireg redacted text, .mw expiration date and the other small things.
+- .mw is a FRED server like .cz (extend cz): fr rules also gave a contact's creation date. msk.ru nov.ru msk.su ru.net
+  added. rdap.nic.sd / .sy / .td work but are not in the IANA bootstrap file: EXTRA_RDAP_SERVERS. Own test domains for
+  th, հայ, سورية, ایران, 12 India IDN tlds (registry's name in the local script). Spec S45, T142-T145.
