@@ -194,3 +194,6 @@ Repo hygiene (user decision):
 - [x] registrar_iana_id from whois, rule in com (branch registrar-iana-id, S44, T141)
 - [x] #162 merged (registrar-iana-id, S44, T141)
 - [x] Small fixes: Flexireg redacted text + zones, .mw, rdap for sd / sy / td, own test domains (branch small-parser-fixes, S45, T142-T145)
+- [x] #163 merged (small-parser-fixes, S45, T142-T145)
+- [x] Scan rdap.nic.<tld> etc. for tlds without an IANA rdap entry (branch rdap-scan, S46, T146-T147): 9 added
+- [x] rdap: registry answer kept when the registrar's server fails (branch rdap-scan, S47, T148)

@@ -80,7 +80,7 @@ def withServer(server: FakeServer, test: Callable[[Clock], None]) -> None:
         return origClient(transport=httpx2.MockTransport(server), **kw)
 
     def newClient(httpx_client: httpx2.Client | None = None, **_kw: Any) -> whodap.DNSClient:
-        c = whodap.DNSClient(httpx_client)  # no bootstrap download
+        c = whois_rdap._clientClass()(httpx_client)  # no bootstrap download
         c.iana_dns_server_map = {"com": "https://rdap.example/"}
         return c
 
@@ -239,11 +239,53 @@ def checkExtraServers() -> None:
         check("td not in the IANA file: extra server", ask("google.td"), expected="https://rdap.nic.td/domain/google.td")
         whois_rdap._getClient(useTruststore=False).iana_dns_server_map["td"] = "https://iana.example/"
         check("td listed by IANA: that server", ask("google.td"), expected="https://iana.example/domain/google.td")
+        check("ve: server with a path", ask("google.co.ve"), expected="https://rdap.nic.ve/rdap/domain/google.co.ve")
+        bad = [u for u in whois_rdap.EXTRA_RDAP_SERVERS.values() if not (u.startswith("https://") and u.endswith("/"))]
+        check("extra servers: https and a final slash", bad, expected=[])
         n = len(server.requests)
         r = whois_rdap.WhoisRdap().do_one_domain("example.zz")
         check("unlisted tld: no request", (r.status, len(server.requests) - n), expected=(False, 0))
 
     withServer(server, test)
+
+
+def checkRegistrarFollowUp() -> None:
+    # S47: whodap follows the registrar's rdap link; whatever goes wrong there, the registry's answer is used
+    regUrl = "https://registrar.example/domain/google.com"
+    registry = DOMAIN_JSON | {"handle": "REGISTRY", "links": [{"rel": "related", "href": regUrl, "type": "application/rdap+json"}]}
+    good = json.dumps(DOMAIN_JSON | {"handle": "REGISTRAR", "ldhName": "registrar-answer.com"})
+
+    def timeout(_request: httpx2.Request) -> httpx2.Response:
+        msg = "registrar timeout"
+        raise httpx2.ReadTimeout(msg)
+
+    cases: dict[str, tuple[Callable[[httpx2.Request], httpx2.Response], str]] = {
+        "good answer": (lambda _r: httpx2.Response(200, content=good), "registrar-answer.com"),
+        "429": (lambda _r: httpx2.Response(429, headers={"Retry-After": "600"}, content="{}"), "google.com"),
+        "500": (lambda _r: httpx2.Response(500, content="{}"), "google.com"),
+        "400": (lambda _r: httpx2.Response(400, content="{}"), "google.com"),
+        "404": (lambda _r: httpx2.Response(404, content="{}"), "google.com"),
+        "html": (lambda _r: httpx2.Response(200, content="<html></html>"), "google.com"),
+        "json without a domain": (lambda _r: httpx2.Response(200, content='{"errorCode": 429}'), "google.com"),
+        "json list": (lambda _r: httpx2.Response(200, content="[]"), "google.com"),
+        "timeout": (timeout, "google.com"),
+    }
+    for what, (registrar, expected) in cases.items():
+
+        class Server(FakeServer):
+            def __call__(self, request: httpx2.Request, answer: Callable[[httpx2.Request], httpx2.Response] = registrar) -> httpx2.Response:
+                self.requests.append(str(request.url))
+                return answer(request) if str(request.url) == regUrl else httpx2.Response(200, content=json.dumps(registry))
+
+        server = Server([(200, None)])
+
+        def test(_clock: Clock, what: str = what, expected: str = expected, server: FakeServer = server) -> None:
+            r = lookup()
+            name = str((r.data or {}).get("domain_name")).lower()
+            got = (r.status, name, server.requests[-1] == regUrl, whois_rdap._cooldownLeft("com"))
+            check(f"registrar {what}", got, expected=(True, expected, True, 0))
+
+        withServer(server, test)
 
 
 def main() -> None:
@@ -254,6 +296,7 @@ def main() -> None:
     checkQueryFallback()
     checkHookInstalled()
     checkExtraServers()
+    checkRegistrarFollowUp()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

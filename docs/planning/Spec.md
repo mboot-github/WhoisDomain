@@ -424,3 +424,21 @@ The whois (cli) path is out of scope unless stated.
 - S45.4 mw extends cz (FRED: `registered:`, `changed:`, `expire:`, registrant via the contact block), not fr.
 - S45.5 Own `_test` domain (registered, in the tld): th, հայ, سورية, ایران and 12 of the 15 India IDN tlds.
   None found for xn--3hcrj9c, xn--h2breg3eve (keep nixiregistry.in) and xn--h2brj9c8c (no own `_test`).
+
+## S46 scan for rdap servers missing in the IANA bootstrap (2026-12-22)
+- S46.1 Scanned: the 230 active tlds without an IANA rdap entry, hosts rdap.nic.<tld>, rdap.<tld>, rdap.registry.<tld> and
+  rdap.<domain of the whois server>, paths /domain/ and /rdap/domain/. rdap and whois of a real domain then compared.
+- S46.2 Added to EXTRA_RDAP_SERVERS only when whois does not answer or gives less, and an unregistered name gives None:
+  af ch ga ki kn li sb ve (no usable whois from here), qa (whois has no dates).
+  ve is unstable (TLS errors at times): then whois is tried as usual. ch / li rdap has no expiration date.
+- S46.3 Answer but not added: ci kz (+ қаз) mz so (whois gives the same), my (rdap has no registrant), bw / موريتانيا
+  (an unregistered name gives an empty domain object), mr (same as whois), dm us vu and the India IDN tlds (whois works; rdap
+  gave nothing in the comparison: for dm us vu the registrar's server failed, S47).
+
+## S47 registrar rdap server fails (2026-12-22)
+- S47.1 whodap asks the registry, then the registrar's server (link rel=related) and returns the registrar's answer. Only a
+  404 or non-JSON there kept the registry's answer. whois_rdap._clientClass (subclass of whodap.DNSClient) keeps it for
+  every failure at depth > 0: any status, timeout / TLS, JSON without `ldhName`.
+- S47.2 A 429 of a registrar sets no cooldown for the tld (only the registry's own 429 does).
+- S47.3 A good registrar answer is still preferred, as before. Overrides the private whodap method
+  `_get_authoritative_response`: ci_rdap_429 fails when a new whodap changes it.
