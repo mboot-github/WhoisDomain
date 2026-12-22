@@ -36,3 +36,7 @@
 - #164 merged (600f434 = branch tree). whodap issue text in ./tmp/whodap-issue.md (not in git), user posts it.
 - Analyzer rerun (scratch copy): `.web` new -> added; fj / gq as before. version.py, README section, Updates.md, Docker.md.
   Build, twine, clean install, all offline checks, live whois sample ok. Spec S48, T149-T150. User merges, then tags.
+
+## After release 2.20261222.1 (branch after-2.20261222.1)
+- #165 merged (b8dc25d), user tagged. All 5 jobs ok at the first attempt; PyPI, GitHub release, Docker Hub checked (T151).
+- CI rule: 9 releases, 10 artifacts, oldest 2026-12-18 -> nothing to clean (first ones pass 14 days on 2027-01-01).

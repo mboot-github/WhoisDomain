@@ -1,13 +1,13 @@
-# Handover (snapshot 2026-12-22, after #164, with branch release-2.20261222.1)
+# Handover (snapshot 2026-12-22, after #165 = release 2.20261222.1)
 
 ## State
-- master = 600f434 (#164 rdap scan + registrar fallback), after #163 (small fixes), #162 (registrar_iana_id), #161 (test domains + bg / dz / sa rules), #160 (docs), #159 (ac.uk layout), #158 (docs), #157 (liveTestCheck), #156 (docs), #155 (.公益 / .政务), #154 (docs), #153 (td unreachable), #152 (docs), #151 (sg IDN tlds), #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
+- master = b8dc25d (#165 release 2.20261222.1), after #164 (rdap scan + registrar fallback), #163 (small fixes), #162 (registrar_iana_id), #161 (test domains + bg / dz / sa rules), #160 (docs), #159 (ac.uk layout), #158 (docs), #157 (liveTestCheck), #156 (docs), #155 (.公益 / .政务), #154 (docs), #153 (td unreachable), #152 (docs), #151 (sg IDN tlds), #150 (docs), #149 (kz layout), #148 (docs), #147 (sg / bg dnssec + Plan split), #146 (docs), #145 (hk dnssec), #144 (docs), #143 (hkirc rate limit = quota), #142 (docs), #141 (香港 test domain), #140 (docs), #139 (whois refused / reset), #138 (docs), #137 (unicode tld keys removed), #136 (docs), #135 (empty second merge of #134), #134 (other rdap-only tlds private), #133 (docs), #132 (rdap-only Donuts tlds private), #131 (docs), #130 (ZZ servers vs IANA), #129 (docs), #128 (cli -R with a domain), #127 (docs), #126 (cli -R / -f), #125 (docs), #124 (cli argparse), #123 (docs), #122 (.sx comment line length), #121 (dead tlds), #120 (analyzer rerun), #119 (rdap 429), #118 (lazy tld), #117 (lazy whodap), #116 (rdap client thread test), #115 (quick wins), #114 (readme trim), #113 (bug template), #112 (whois cli missing), #111 (rdap redacted), #110 (Updates history), #109 (R17 docs), #108 (amnic.net parser), #107 (repo cleanup + parser regression), #106 (after release), #105 (release 2.20261218.2), #104 (small fixes), #103 (CI 3.15), #102 (Docker python 3.15.2), #101 (ZZ updates), #99 (R14-R15), #98 (docs), #96 (Docker Hub README), #95 (R4-R7), #94 (R13, R8, R12). CI green.
 - Released 2.20261218.1 (tag on f55c33e = #91): PyPI, GitHub release (whl + tar.gz), Docker Hub
   `mbootgithub/whoisdomain:2.20261218.1` = `:latest`, amd64 + arm64 (T25 pass). First Docker job failed on a
   stale PyPI CDN index; re-run (attempt 2) ok; #93 adds the retry for the next release.
 - #92 = README branch merged a second time, empty diff.
-- `whoisdomain/version.py` = 2.20261222.1 (release PR; not tagged yet), last released 2.20261218.2. Next release: new version + rename the README section. bin/build.sh is gone: edit version.py in the release PR.
-- CI rule checked after release: 7 releases, 4 artifacts, none older than 14 days -> nothing to clean.
+- `whoisdomain/version.py` = 2.20261222.1 (released: PyPI, GitHub, Docker Hub; T151). Next release: new version + rename the README section. bin/build.sh is gone: edit version.py in the release PR.
+- CI rule checked 2026-12-22: 9 releases, 10 artifacts, oldest 2026-12-18 -> nothing to clean; check again from 2027-01-01.
 - Docker Hub page shows README.md (workflow dockerhub-description.yml, by hand and after each release; T56 pass).
 - Released 2.20261218.2 (tag on 3f4f37a): PyPI, GitHub release (notes = README section), Docker Hub :2.20261218.2 =
   :latest (Python 3.15.2), Docker Hub page. The GitHub release job hung once in checkout; "Re-run failed jobs" fixed it.
@@ -90,16 +90,14 @@
   + this docs branch `docs-after-159`.
 
 ## Where work stopped
-- Branch `release-2.20261222.1` committed: to push + PR + merge, then the user tags 2.20261222.1 on master.
+- Nothing in progress. Branch `after-2.20261222.1` (docs + README next-release section) to push + PR + merge.
   Only Python 3.14 on this host: CI covers 3.11-3.15.
 
 ## Next steps
 Open items are all in Plan.md. First ones:
-1. After the tag: check PyPI, GitHub release notes, Docker Hub image + page (T46 in the Docker log); CI artifact rule;
-   put `## next release (not yet published)` back in README.
+1. User: post ./tmp/whodap-issue.md at whodap, delete merged remote branches, tell Home Assistant maintainers.
 2. .uk whois ends 2027-05-11 (whois.nic.uk banner): make uk / co.uk rdap only before that.
 3. Recheck hm / xn--ygbi2ammx (refused 2026-12-22) in some days; still down -> private registry, user decides.
-4. Report S47 upstream to whodap (user).
 
 ## Open decisions (user)
 - Telling Home Assistant maintainers (they pin 2.20260806.3): later (user).

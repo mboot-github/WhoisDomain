@@ -215,3 +215,6 @@ see the Analizer directory and `make suggest`.
   with `rdapOnly=True`), and a registrar's HTTP 429 stopped rdap for the whole tld (e.g. `.com`) during the cooldown
 - new tld `.web` (Verisign)
 - whois: `registrar_iana_id` is filled from `Registrar IANA ID:` (was rdap only); "" when the server sends no number
+
+## next release (not yet published)
+- nothing yet
