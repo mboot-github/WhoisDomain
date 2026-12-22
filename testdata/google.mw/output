@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< google.mw >>>>>>>>>>>>>>>>>>>>
+name               str               'google.mw'
+tld                str               'mw'
+registrar          str               'MARKMONITOR-REG'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'Google LLC'
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
+emails             list              ['ccops@markmonitor.com', 'dns-admin@google.com']
+name_servers       list              ['ns1.google.com', 'ns2.google.com', 'ns3.google.com', 'ns4.google.com']
+dnssec             bool              False
+updated_date       datetime.datetime 2022-09-13 04:15:25
+expiration_date    datetime.datetime 2027-10-05 00:00:00
+creation_date      datetime.datetime 2002-12-20 16:08:33
+_rdap_             dict              {}
+__lookup__         str               'whois'

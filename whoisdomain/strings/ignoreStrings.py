@@ -26,6 +26,7 @@ IGNORESTRINGS: list[str] = [
     "None",
     "Not Disclosed",
     "Not shown, please visit www.dnsbelgium.be for webbased whois.",
+    "Personal data, can not be publicly disclosed",  # whois.flexireg.net (com.ru, spb.ru)
     "[PRIVATE]",
     "Privacy Protection",  # generic, all Whosis Privacy Protection can be removed
     "PrivacyGuardian.org llc",

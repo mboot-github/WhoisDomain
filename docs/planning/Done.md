@@ -192,3 +192,5 @@ Repo hygiene (user decision):
 - [x] #159 merged: ac.uk ICANN layout (branch ac-uk-layout, S42, T137)
 - [x] #161 merged (test-domains-idn-rules, S43, T138-T140): test domains, gov.uk private, bg / dz / sa rules
 - [x] registrar_iana_id from whois, rule in com (branch registrar-iana-id, S44, T141)
+- [x] #162 merged (registrar-iana-id, S44, T141)
+- [x] Small fixes: Flexireg redacted text + zones, .mw, rdap for sd / sy / td, own test domains (branch small-parser-fixes, S45, T142-T145)

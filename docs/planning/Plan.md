@@ -3,25 +3,18 @@
 Open items only. Finished items: [Done.md](Done.md) (move an item there when it is merged).
 
 ## Next: live checks (tld data)
-- [ ] hm (whois.registry.hm: 43 refused, 80 / 443 timeout) and sy (whois.tld.sy: 43 refused, 80 / 443 open; worked
-      2026-12-19): IANA lists both, no rdap. Still refused 2026-12-21 and 2026-12-22. Recheck in some days; still
-      down -> private registry (S24.3 way), user decides
-- [ ] xn--ygbi2ammx (فلسطين): whois.pnina.ps (IANA) refuses 43 / 80 / 443 (2026-12-22), no rdap: recheck with hm / sy
+- [ ] hm (whois.registry.hm: 43 refused, 80 / 443 timeout; IANA lists it, no rdap): refused 2026-12-21 and 2026-12-22.
+      Recheck in some days; still down -> private registry (S24.3 way), user decides. sy whois also refused, but
+      rdap.nic.sy works and is used (S45.3)
+- [ ] xn--ygbi2ammx (فلسطين): whois.pnina.ps (IANA) refuses 43 / 80 / 443 (2026-12-22), no rdap: recheck with hm
 - [ ] uk: whois.nic.uk banner: "WHOIS service for .UK will cease on 11th of May 2027" -> uk, co.uk (and other
       Nominet zones) private (rdap only) before that date; check that rdap answers for them
-- [ ] S28.3 kept: sd (both servers time out). xn--yfro4i67o settled in S38, xn--55qw42g / xn--zfr164b in S40,
-      xn--ses554g in S31 (knet, IANA server port 43 timeout)
-- [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
-      ir / xn--mgba3a4f16a (nic.ir), sy / xn--ogbpf8fl (tld.sy), co.th / th,
-      10 India IDN tlds (nixiregistry.in); only hkirc is known to rate limit
-- [ ] No port 43 answer 2026-12-21 and 2026-12-22 (IPv4 timeout; not judged dead): with rdap in the IANA bootstrap
-      (default query does not need whois): bbc gs ht nf ss; without: gp ir pf td jo. rdap.nic.td answers but is not
-      in the bootstrap: could be used if whodap accepts a server per tld. ws answers again
+- [ ] No port 43 answer 2026-12-21 and 2026-12-22 (IPv4 timeout; not judged dead): rdap in the IANA bootstrap: bbc gs ht
+      nf ss; rdap added in S45.3: sd td; no rdap: gp ir pf jo
+- [ ] Idea (S45.3): other tlds without an IANA rdap entry may have a working rdap.nic.<tld>: scan all once
 - [ ] td: next `make test` (live) should show "did not answer (Network is unreachable)" (S39, T132 offline pass)
-- [ ] Other Flexireg zones (msk.ru, ...) are not in ZZ (S43.2): add? Redacted text "Personal data, can not be
-      publicly disclosed ..." comes out as registrant: add to the redacted strings?
 - [ ] .الجزائر: no registered domain found, `_test` stays nic.dz (same server)
-- [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
+- [ ] Recheck .sx later (DNS flaky)
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve);
       user mailed dot.cf (2026-12-19), waiting for an answer
 - [ ] T64: .jo answer format: whois.nic.net.jo resolves but does not answer (dead server, user 2026-12-19);

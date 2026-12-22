@@ -144,6 +144,12 @@ def checkRegistrarIanaId() -> None:
         check(f"registrar_iana_id {name}", w.registrar_iana_id if w else None, expected=expected)
 
 
+def checkFlexiregRedacted() -> None:
+    # S45.1: "Personal data, can not be publicly disclosed ..." is not a registrant, unless withRedacted
+    w = queryOffline(REPO / "testdata", "google.com.ru")
+    check("google.com.ru registrant", (w.registrant, w.registrant_country) if w else None, expected=("", "US"))
+
+
 def main() -> None:
     checkPrivacyFilter()
     checkDateOffsets()
@@ -151,6 +157,7 @@ def main() -> None:
     checkEmptyFields()
     checkDnsSecWording()
     checkRegistrarIanaId()
+    checkFlexiregRedacted()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)
