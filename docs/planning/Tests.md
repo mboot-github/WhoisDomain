@@ -152,6 +152,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T146 | S46.1-S46.3 | scan of 230 tlds + rdap / whois comparison of 24; after the change live rdapOnly for the added tlds: a real domain has data, an unregistered name gives None | manual (live) | pass (2026-12-22), except ve: data in the comparison, TLS errors later |
 | T147 | S46.2 | ci_rdap_429.checkExtraServers: ve server with a path; all extra servers https with a final slash | CI + local | pass |
 | T148 | S47.1-S47.3 | ci_rdap_429.checkRegistrarFollowUp: registrar good / 429 / 500 / 400 / 404 / html / JSON without domain / list / timeout -> registrar answer or registry answer, no cooldown; before the fix 6 of 9 fail | CI + local | pass |
+| T149 | S48.1 | live nic.web: rdap and whois give registrar, dates, name servers; unregistered name gives None (rdap) | manual (live) | pass (2026-12-22) |
+| T150 | S8.9, S8.12, S17.5, S17.6 | release 2.20261222.1 before the tag: sdist + wheel build, twine check --strict, wheel in a clean venv: `-V`, google.com; README section = Updates.md section, README keeps 2 releases | local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

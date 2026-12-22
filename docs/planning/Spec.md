@@ -442,3 +442,7 @@ The whois (cli) path is out of scope unless stated.
 - S47.2 A 429 of a registrar sets no cooldown for the tld (only the registry's own 429 does).
 - S47.3 A good registrar answer is still preferred, as before. Overrides the private whodap method
   `_get_authoritative_response`: ci_rdap_429 fails when a new whodap changes it.
+
+## S48 .web (2026-12-22)
+- S48.1 New in IANA (found by the analyzer): ZZ["web"] with whois.nic.web (answers on port 43, ICANN layout; IANA lists only
+  rdap), `_test` nic.web.

@@ -31,3 +31,8 @@
 - User: continue. The dm / us / vu `ldhName` exception came from the registrar's server (MarkMonitor, parallel queries), not the
   registry: whodap drops the registry's answer then. Fixed with a DNSClient subclass; also no tld cooldown for a
   registrar's 429. Spec S47, T148.
+
+## Release prep 2.20261222.1 (branch release-2.20261222.1)
+- #164 merged (600f434 = branch tree). whodap issue text in ./tmp/whodap-issue.md (not in git), user posts it.
+- Analyzer rerun (scratch copy): `.web` new -> added; fj / gq as before. version.py, README section, Updates.md, Docker.md.
+  Build, twine, clean install, all offline checks, live whois sample ok. Spec S48, T149-T150. User merges, then tags.

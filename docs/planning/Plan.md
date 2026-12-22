@@ -11,9 +11,9 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       Nominet zones) private (rdap only) before that date; check that rdap answers for them
 - [ ] No port 43 answer 2026-12-21 and 2026-12-22 (IPv4 timeout; not judged dead): rdap in the IANA bootstrap: bbc gs ht
       nf ss; rdap added in S45.3: sd td; no rdap: gp ir pf jo
-- [ ] S47: report upstream to whodap (registry answer lost when the registrar's server fails)
+- [ ] S47: report upstream to whodap (registry answer lost when the registrar's server fails): issue text ready in
+      ./tmp/whodap-issue.md (not in git), user posts it
 - [ ] ve: rdap.nic.ve is unstable (2026-12-22: answered 3 times, then TLS errors on 6 tries); whois times out. Recheck
-- [ ] td: next `make test` (live) should show "did not answer (Network is unreachable)" (S39, T132 offline pass)
 - [ ] .الجزائر: no registered domain found, `_test` stays nic.dz (same server)
 - [ ] Recheck .sx later (DNS flaky)
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve);
@@ -30,10 +30,11 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       ~220 ms import, 4 entry points + lock + merge order to handle
 
 ## Release
-- [ ] Before the tag: rename README `## next release (not yet published)` to `## <version>` (S8.12, T62); copy the
-      section to docs/Updates.md (S17.5), drop the oldest README release section (S17.6); version.py in the release PR
+- [ ] Release 2.20261222.1: PR from branch release-2.20261222.1; after the merge the user tags 2.20261222.1 on master
+- [ ] After the release: README `## next release (not yet published)` section back; check PyPI, GitHub notes, Docker Hub
+- [ ] Next release again: rename that section to the version (S8.12, T62), copy it to docs/Updates.md (S17.5), drop the
+      oldest README section (S17.6), version.py + docs/Docker.md
 - [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags; not seen at 2.20261218.2)
-- [ ] Analyzer rerun before or after the release (`cd analizer; rm IanaDb.sqlite; make IanaDb.sqlite; make test`)
 
 ## Housekeeping (user)
 - [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only,
@@ -41,12 +42,11 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       docs-after-139, hk-idn-test-domain, docs-after-141, hkirc-quota, docs-after-143, hk-dnssec, docs-after-145, sg-bg-dnssec,
       docs-after-147, kz-layout
       merged: user to delete
-- [ ] Root `vtmp/bin/python` points to a missing python3.11: `rm -rf vtmp; make mypy` recreates it
 
 ## Waiting / decided not now
 - [ ] Later (user, 2026-12-19): tell Home Assistant whois integration maintainers about the new release (they pin 2.20260806.3)
 - [ ] whois `registrant_country` to ISO codes: decided NOT now (2026-12-18)
 - [ ] `.fi` / `.br` / `.is`: rdap has no registrar entity; whois has it for .fi. Whois fallback when
       registrar empty was declined; revisit if users ask
-- [ ] Many ccTLDs have no rdap server (de, jp, it, es, se, dk, ch, at, be, eu, io, co, me, ...): whois only
+- [ ] Many ccTLDs have no rdap server (de, jp, it, es, se, dk, at, be, eu, io, co, me, ...): whois only
 - [ ] whodap gaps (fn only, no org/JSContact/publicIds/cc): consider upstream issue/PR

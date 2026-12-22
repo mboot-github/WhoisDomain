@@ -197,3 +197,5 @@ Repo hygiene (user decision):
 - [x] #163 merged (small-parser-fixes, S45, T142-T145)
 - [x] Scan rdap.nic.<tld> etc. for tlds without an IANA rdap entry (branch rdap-scan, S46, T146-T147): 9 added
 - [x] rdap: registry answer kept when the registrar's server fails (branch rdap-scan, S47, T148)
+- [x] #164 merged (rdap-scan, S46-S47, T146-T148)
+- [x] Analyzer rerun 2026-12-22: only `.web` was missing (S48, T149); fj / gq reported as before (dead, S24)

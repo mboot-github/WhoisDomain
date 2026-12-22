@@ -2431,6 +2431,7 @@ ZZ["wang"] = {"extend": "_gtldKnet", "_server": "whois.gtld.zdns.cn", "_test": "
 ZZ["wanggou"] = {"_privateRegistry": True}  # whois port 43 timeout / refused, rdap only (iana), 2026-12
 ZZ["watches"] = {"_privateRegistry": True}  # no whois in iana (rdap only), whois.nic.watches gone, 2026-12
 ZZ["watch"] = {"_privateRegistry": True}  # donuts: whois "TLD is not supported", rdap only (iana), 2026-12
+ZZ["web"] = {"_server": "whois.nic.web", "extend": "com", "_test": "nic.web"}  # answers, but not listed by iana, 2026-12
 ZZ["webcam"] = {"extend": "com", "_server": "whois.nic.webcam", "_test": "nic.webcam"}
 ZZ["weber"] = {"_server": "whois.nic.weber", "extend": "com", "_test": "nic.weber"}
 ZZ["website"] = {"extend": "_centralnic", "_server": "whois.nic.website", "_test": "nic.website"}
@@ -2832,7 +2833,6 @@ ZZ["xn--wgbh1c"] = {"_privateRegistry": True}  # no whois server found in iana
 ZZ["xn--xkc2al3hye2a"] = {"_privateRegistry": True}  # no whois server found in iana
 ZZ["zw"] = {"_privateRegistry": True}  # no whois server found in iana
 
-# ZZ["web"] = {"_privateRegistry": True} # no whois server found in iana
 
 # IANA special-use domain names, https://www.iana.org/assignments/special-use-domain-names/
 # The names and all their subdomains have no whois or rdap data: query() raises WhoisReservedDomainError

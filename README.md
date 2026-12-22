@@ -97,43 +97,6 @@ see the Analizer directory and `make suggest`.
 ## Updates
   * the 2 most recent releases and the next one; see [Updates](docs/Updates.md) for the full history of changes.
 
-## 2.20261218.1
-- python 3.11 is now the minimal version (3.10 is end of life)
-- CI: ruff pinned and run without `--fix`; test matrix 3.11 - 3.14; basic live lookup of google.com
-- rdap: a network or TLS error while setting up rdap now falls back to whois instead of raising
-- rdap: the rdap client is created once per process instead of on every query
-- new option `useTruststore` / `--useTruststore`: rdap verifies certificates with the OS trust store (truststore),
-  for TLS-inspecting proxies whose CA certificates fail the strict checks of Python >= 3.13
-- rdap registrar: prefer the registrar name over email/phone;
-  fall back to the raw response (vCard fn/org, JSContact as used by .kr) when whodap finds no name
-- new field `registrar_iana_id` (rdap only): IANA Registrar ID, "" when not published (most ccTLDs);
-  registries use 9999 / 0000 for their own or local registrars
-- rdap `registrant_country` is now an ISO 3166-1 alpha-2 code or "" (was the full, often redacted, address or a phone number);
-  taken from the vCard `cc` parameter, JSContact `countryCode`, or the country name mapped to a code
-- new field `registrar_country` (rdap only): ISO 3166-1 alpha-2 code of the registrar, "" when not published
-- internationalized and right-to-left domains: every domain is now cleaned and converted to punycode (IDNA2008)
-  before the lookup, for rdap and whois alike:
-  invisible direction marks (U+200E, U+200F, ...) are removed, so names copied from right-to-left text work;
-  U+200C (ZWNJ, used in Persian names) is kept, Python's IDNA2003 codec dropped it and looked up a different domain;
-  unicode TLDs such as `مصر` or `پاکستان` are recognized; rdap now works for unicode domains.
-  The `internationalized` option has no effect any more (always on); `tld` is now returned in punycode
-  for internationalized TLDs (e.g. `xn--kprw13d` instead of `台湾`).
-- new exception `WhoisInvalidDomainError` when a domain cannot be converted (with `simplistic` the Domain carries the message)
-- tld table cleanup: removed 18 overridden duplicate entries (no effect, the last one was always used) and
-  15 broken Indic IDN keys (generated with the vowel signs stripped, never matched a real domain)
-- `.in` and 8 Indian IDN TLDs (e.g. `.भारत`, `.بھارت`) pointed to `whois.registry.in`, which no longer exists;
-  now `whois.nixiregistry.in` (as listed by IANA), so whois lookups for these work again
-- whois parser: privacy strings ("hidden", "None", ...) are matched only in the value of a line and as whole words;
-  before, `hidden-valley.com` or a name server `ns1.hidden.net` was dropped and the query returned None
-- dates with a timezone offset are now converted to UTC correctly; on a non-UTC host they were off by the host offset
-- invalid domain names (leading/trailing `-`, empty label, spaces, `/`, `:`) raise `WhoisInvalidDomainError`
-  before any lookup; `-hevil.com` was passed to the whois cli as the option `-h evil.com`
-- cli: `-j` no longer crashes on datetime fields such as `updated_date`
-- cli: the long options `--Version` and `--SupportedTld` work (only `-V` / `-S` did)
-- cli: `-I` / `--IgnoreReturncode` now has effect (was accepted but ignored)
-- release: a tag must equal `whoisdomain/version.py`, checked before anything is published
-- Docker: each release publishes `mbootgithub/whoisdomain:<version>` and `:latest` (amd64 + arm64) to Docker Hub
-
 ## 2.20261218.2
 - requires whodap >= 0.2.0 (was declared as >= 0.1.16, which does not work); redis as extra: `pip install whoisdomain[redis]`
 - `from whoisdomain import *` works without redis installed
@@ -161,7 +124,7 @@ see the Analizer directory and `make suggest`.
   the Docker Hub page shows this README
 - release: the GitHub release is created after PyPI has the version; its notes are this section only
 
-## next release (not yet published)
+## 2.20261222.1
 - whois cli not installed (or `cmd` not found): a clear `WhoisCommandFailedError` "whois command not found: ..."
   instead of "stdbuf: failed to execute process" (or a `FileNotFoundError` without stdbuf); in simplistic mode the
   same text in `_exception`
@@ -245,8 +208,10 @@ see the Analizer directory and `make suggest`.
 - `.mw`: parsed like `.cz` (same server software): expiration date and registrant are read, creation / updated date are
   the ones of the domain (were taken from a contact, or not found)
 - rdap for `.af`, `.ch`, `.ga`, `.ki`, `.kn`, `.li`, `.qa`, `.sb`, `.sd`, `.sy` / `.سورية`, `.td`, `.ve`: their rdap servers
-  work but are missing in the IANA list; used now, as whois does not answer there (or has no dates, `.qa`); the `.ve` server is not always reachable
+  work but are missing in the IANA list; used now, as whois does not answer there (or has no dates, `.qa`);
+  the `.ve` server is not always reachable
 - rdap: when the registrar's rdap server (asked after the registry's, via its link) fails, is rate limited, times out or
   sends no domain, the registry's answer is used; before, the whole rdap answer was dropped (whois fallback, or None
   with `rdapOnly=True`), and a registrar's HTTP 429 stopped rdap for the whole tld (e.g. `.com`) during the cooldown
+- new tld `.web` (Verisign)
 - whois: `registrar_iana_id` is filled from `Registrar IANA ID:` (was rdap only); "" when the server sends no number
