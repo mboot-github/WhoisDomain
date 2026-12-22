@@ -199,3 +199,4 @@ Repo hygiene (user decision):
 - [x] rdap: registry answer kept when the registrar's server fails (branch rdap-scan, S47, T148)
 - [x] #164 merged (rdap-scan, S46-S47, T146-T148)
 - [x] Analyzer rerun 2026-12-22: only `.web` was missing (S48, T149); fj / gq reported as before (dead, S24)
+- [x] #165 merged; released 2.20261222.1 (tag on b8dc25d): PyPI, GitHub release, Docker Hub amd64 + arm64, Docker Hub page (T151)

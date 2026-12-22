@@ -30,11 +30,9 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       ~220 ms import, 4 entry points + lock + merge order to handle
 
 ## Release
-- [ ] Release 2.20261222.1: PR from branch release-2.20261222.1; after the merge the user tags 2.20261222.1 on master
-- [ ] After the release: README `## next release (not yet published)` section back; check PyPI, GitHub notes, Docker Hub
-- [ ] Next release again: rename that section to the version (S8.12, T62), copy it to docs/Updates.md (S17.5), drop the
+- [ ] Next release: rename README `## next release (not yet published)` to `## <version>` (S8.12, T62), copy it to docs/Updates.md (S17.5), drop the
       oldest README section (S17.6), version.py + docs/Docker.md
-- [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags; not seen at 2.20261218.2)
+- [ ] T46 on a real tag: next release's Docker job (retry only shows if PyPI lags; not seen at 2.20261218.2 and 2.20261222.1)
 
 ## Housekeeping (user)
 - [ ] Remote branches cli-argparse (#124), cli-r-f-fix, cli-ruleset-domain, zz-server-diff, donuts-rdap-only,
