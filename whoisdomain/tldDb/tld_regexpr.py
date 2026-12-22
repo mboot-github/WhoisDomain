@@ -160,11 +160,8 @@ ZZ["mc"] = {
 }
 
 
-ZZ["gov.uk"] = {
-    "extend": "ac.uk",
-    "_server": "whois.gov.uk",
-    "_test": "service.gov.uk",
-}
+# whois.gov.uk is gone (no address); whois.nic.uk answers every *.gov.uk query with the gov.uk zone itself
+ZZ["gov.uk"] = {"_privateRegistry": True}
 
 ZZ["org.uk"] = {
     "extend": "co.uk",
@@ -840,18 +837,12 @@ ZZ["ru"] = {
     "_test": "tcinet.ru",
 }
 
+# ICANN-like layout since 2026: name, `Registrant Name:`, name servers, DNSSEC; no dates, registrar or status
 ZZ["sa"] = {
     "extend": "com",
-    "domain_name": R(r"Domain Name:\s*(.+\.sa)\s"),
-    "registrant": R(r"Registrant:\n*(.+)\n"),
-    "name_servers": R(r"Name Servers:\s*(.+)\s*(.+)?"),
-    "registrant_country": None,
-    "registrar": None,
-    "creation_date": None,
-    "expiration_date": None,
-    "updated_date": None,
-    "status": None,
-    "emails": None,
+    "_server": "whois.nic.net.sa",
+    "registrant": R(r"Registrant Name:[ \t]*([^\n]*)"),
+    "_test": "google.sa",
 }
 
 ZZ["sh"] = {
@@ -1048,9 +1039,9 @@ ZZ["ae"] = {
 
 ZZ["bg"] = {
     "_server": "whois.register.bg",
-    "domain_name": R(r"DOMAIN\s+NAME:\s+(.+)"),
+    "domain_name": R(r"DOMAIN\s+NAME:\s+(\S+)"),  # "register.bg (register.bg)": unicode (punycode)
     "status": R(r"registration\s+status:\s(.+)"),
-    "name_servers": R(r"NAME SERVER INFORMATION:\n{}".format(xStr(r"(?:(.+)\n)?", 4))),
+    "name_servers": R(r"NAME SERVER INFORMATION:\n{}".format(xStr(r"(?:(.+)\n)?", 10))),
     "creation_date": None,
     "expiration_date": None,
     "updated_date": None,
@@ -1131,7 +1122,7 @@ ZZ["tw"] = {
     "updated_date": None,
     "registrant_country": None,
     "name_servers": R(r"Domain servers in listed order:{}".format(xStr(r"(?:\s+(\S+)[ \t]*\r?\n)?", 4))),
-    "_test": "net.tw",
+    "_test": "google.tw",
     "registrant": R(r"\n\s*Registrant:[\s\n]*([^\n]*)\n*"),
 }
 
@@ -1629,7 +1620,8 @@ ZZ["community"] = {"_privateRegistry": True}  # donuts: whois "TLD is not suppor
 ZZ["company"] = {"_privateRegistry": True}  # donuts: whois "TLD is not supported", rdap only (iana), 2026-12
 ZZ["compare"] = {"_server": "whois.nic.compare", "extend": "com", "_test": "nic.compare"}
 ZZ["computer"] = {"_privateRegistry": True}  # donuts: whois "TLD is not supported", rdap only (iana), 2026-12
-ZZ["com.ru"] = {"extend": "ru", "_server": "whois.nic.ru", "_test": "mining.com.ru"}
+# com.ru, spb.ru: registry Flexireg (FAITID), ICANN layout; whois.nic.ru only knows the domains registered via RU-CENTER
+ZZ["com.ru"] = {"extend": "com", "_server": "whois.flexireg.net", "_test": "google.com.ru"}
 ZZ["comsec"] = {"_server": "whois.nic.comsec", "extend": "com", "_test": "nic.comsec"}
 ZZ["com.tw"] = {"extend": "tw"}
 ZZ["com.ua"] = {"extend": "ua"}
@@ -2304,7 +2296,7 @@ ZZ["sony"] = {"_privateRegistry": True}  # whois port 43 timeout / refused, rdap
 ZZ["soy"] = {"_privateRegistry": True}  # no whois in iana (rdap only), whois.nic.google gone, 2026-12
 ZZ["space"] = {"extend": "_centralnic", "_server": "whois.nic.space", "_test": "nic.space"}
 ZZ["spa"] = {"_server": "whois.nic.spa", "extend": "com"}
-ZZ["spb.ru"] = {"extend": "com.ru", "_test": "iac.spb.ru"}
+ZZ["spb.ru"] = {"extend": "com.ru", "_server": "whois.flexireg.net", "_test": "iac.spb.ru"}
 ZZ["sport"] = {"_server": "whois.nic.sport", "extend": "com", "_test": "nic.sport"}
 ZZ["spot"] = {"_privateRegistry": True}  # whois port 43 timeout / refused, rdap only (iana), 2026-12
 ZZ["srl"] = {"_server": "whois.nic.srl", "extend": "ac", "registrant_country": R(r"Registrant Country:\s+(.+)")}
@@ -2407,7 +2399,7 @@ ZZ["ventures"] = {"_privateRegistry": True}  # donuts: whois "TLD is not support
 ZZ["verisign"] = {"_server": "whois.nic.verisign", "extend": "com", "_test": "nic.verisign"}
 ZZ["versicherung"] = {"_privateRegistry": True}  # whois empty answer, rdap only (iana), 2026-12
 ZZ["vet"] = {"_privateRegistry": True}  # donuts: whois "TLD is not supported", rdap only (iana), 2026-12
-ZZ["vg"] = {"_server": "whois.nic.vg", "extend": "com", "_test": "nic.vg"}
+ZZ["vg"] = {"_server": "whois.nic.vg", "extend": "com", "_test": "google.vg"}
 ZZ["viajes"] = {"_privateRegistry": True}  # donuts: whois "TLD is not supported", rdap only (iana), 2026-12
 ZZ["video"] = {"_privateRegistry": True}  # donuts: whois "TLD is not supported", rdap only (iana), 2026-12
 ZZ["vig"] = {"_server": "whois.nic.vig", "extend": "com", "_test": "nic.vig"}
@@ -2600,7 +2592,12 @@ ZZ["citadel"] = {"_server": "whois.nic.citadel", "extend": "com"}
 ZZ["coupon"] = {"_server": "whois.nic.coupon", "extend": "com"}
 ZZ["cv"] = {"_server": "whois.nic.cv", "extend": "com"}
 ZZ["discover"] = {"_server": "whois.nic.discover", "extend": "com"}
-ZZ["dz"] = {"_server": "whois.nic.dz", "extend": "com"}
+ZZ["dz"] = {
+    "extend": "com",
+    "_server": "whois.nic.dz",
+    "registrant": R(r"Registrant:[ \t]*([^\n]*)"),
+    "_test": "nic.dz",
+}
 ZZ["ec"] = {"_server": "whois.nic.ec", "extend": "com"}
 ZZ["es"] = {"_server": "whois.nic.es", "extend": "com"}
 ZZ["food"] = {"_server": "whois.registry.click", "extend": "com", "_test": "nic.food"}
@@ -2644,7 +2641,7 @@ ZZ["xn--4dbrk0ce"] = {"_server": "whois.isoc.org.il", "_test": "isoc.org.il", "e
 ZZ["xn--55qw42g"] = {"_server": "whois.nic.xn--55qw42g", "_test": "nic.xn--55qw42g", "extend": "com"}
 ZZ["xn--80ao21a"] = {"_server": "whois.nic.kz", "_test": "nic.kz", "extend": "kz"}
 ZZ["xn--90a3ac"] = {"_server": "whois.rnids.rs", "_test": "rnids.rs", "extend": "com"}
-ZZ["xn--90ae"] = {"_server": "whois.imena.bg", "_test": "imena.bg", "extend": "com"}
+ZZ["xn--90ae"] = {"_server": "whois.imena.bg", "_test": "xn--80ajiqg.xn--90ae", "extend": "bg"}
 ZZ["xn--90ais"] = {"_server": "whois.cctld.by", "_test": "cctld.by", "extend": "com"}
 ZZ["xn--clchc0ea0b2g2a9gcd"] = {"_server": "whois.ta.sgnic.sg", "_test": "xn--rlcus7b3d.xn--clchc0ea0b2g2a9gcd", "extend": "sg"}
 ZZ["xn--d1acj3b"] = {"_server": "whois.nic.xn--d1acj3b", "_test": "nic.xn--d1acj3b", "extend": "com"}
@@ -2652,10 +2649,10 @@ ZZ["xn--fpcrj9c3d"] = {"_server": "whois.nixiregistry.in", "_test": "nixiregistr
 ZZ["xn--gecrj9c"] = {"_server": "whois.nixiregistry.in", "_test": "nixiregistry.in", "extend": "in"}
 ZZ["xn--h2breg3eve"] = {"_server": "whois.nixiregistry.in", "_test": "nixiregistry.in", "extend": "in"}
 ZZ["xn--j1amh"] = {"_server": "whois.dotukr.com", "_test": "dotukr.com", "extend": "com"}
-ZZ["xn--lgbbat1ad8j"] = {"_server": "whois.nic.dz", "_test": "nic.dz", "extend": "com"}
+ZZ["xn--lgbbat1ad8j"] = {"_server": "whois.nic.dz", "_test": "nic.dz", "extend": "dz"}
 ZZ["xn--mgba3a4f16a"] = {"_server": "whois.nic.ir", "_test": "nic.ir", "extend": "ir"}
 ZZ["xn--mgbaam7a8h"] = {"_server": "whois.aeda.net.ae", "_test": "aeda.net.ae", "extend": "ae"}
-ZZ["xn--mgberp4a5d4ar"] = {"_server": "whois.nic.net.sa", "_test": "nic.net.sa", "extend": "com"}
+ZZ["xn--mgberp4a5d4ar"] = {"_server": "whois.nic.net.sa", "_test": "xn--rgbn6c.xn--mgberp4a5d4ar", "extend": "sa"}
 ZZ["xn--mgbtx2b"] = {"_privateRegistry": True}  # whois.cmc.iq NXDOMAIN (also at iana), no rdap, 2026-12
 ZZ["xn--mgbx4cd0ab"] = {"_server": "whois.mynic.my", "_test": "mynic.my", "extend": "com"}
 ZZ["xn--pgbs0dh"] = {"_server": "whois.ati.tn", "_test": "ati.tn", "extend": "tn"}
@@ -2664,7 +2661,7 @@ ZZ["xn--rvc1e0am3e"] = {"_server": "whois.nixiregistry.in", "_test": "nixiregist
 ZZ["xn--s9brj9c"] = {"_server": "whois.nixiregistry.in", "_test": "nixiregistry.in", "extend": "in"}
 ZZ["xn--xkc2dl3a5ee0h"] = {"_server": "whois.nixiregistry.in", "_test": "nixiregistry.in", "extend": "in"}
 ZZ["xn--y9a3aq"] = {"_server": "whois.amnic.net", "_test": "amnic.net", "extend": "am"}
-ZZ["xn--ygbi2ammx"] = {"_server": "whois.pnina.ps", "_test": "pnina.ps", "extend": "com"}
+ZZ["xn--ygbi2ammx"] = {"_server": "whois.pnina.ps", "_test": "xn--rgba6eo.xn--ygbi2ammx", "extend": "com"}
 ZZ["xn--zfr164b"] = {"_server": "whois.nic.xn--zfr164b", "_test": "nic.xn--zfr164b", "extend": "com"}
 ZZ["yahoo"] = {"_server": "whois.nic.yahoo", "extend": "com"}
 ZZ["yandex"] = {"_server": "whois.nic.yandex", "extend": "com"}

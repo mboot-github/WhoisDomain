@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< xn--80ajiqg.xn--90ae >>>>>>>>>>>>>>>>>>>>
+name               str               'имена.бг'
+tld                str               'xn--90ae'
+registrar          str               ''
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               ''
+registrant_country str               ''
+status             str               'busy, active'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['busy, active']
+emails             list              []
+name_servers       list              ['ns.digsys.bg', 'ns2.digsys.bg']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    NoneType          None
+creation_date      NoneType          None
+_rdap_             dict              {}
+__lookup__         str               'whois'

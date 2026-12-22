@@ -1,6 +1,6 @@
 
 test domain: <<<<<<<<<< register.bg >>>>>>>>>>>>>>>>>>>>
-name               str               'register.bg (register.bg)'
+name               str               'register.bg'
 tld                str               'bg'
 registrar          str               ''
 registrar_iana_id  str               ''
@@ -12,7 +12,7 @@ abuse_contact      str               ''
 admin              str               ''
 statuses           list              ['busy, active']
 emails             list              []
-name_servers       list              ['ns.digsys.bg', 'ns.register.bg', 'ns2.digsys.bg', 'ns2.register.bg']
+name_servers       list              ['ns.digsys.bg', 'ns.register.bg', 'ns2.digsys.bg', 'ns2.register.bg', 'ns3.register.bg', 'ns4.register.bg']
 dnssec             bool              True
 updated_date       NoneType          None
 expiration_date    NoneType          None

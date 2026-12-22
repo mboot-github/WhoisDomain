@@ -141,6 +141,9 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T135 | S41.1-S41.5 | live run with bin/whois43.py (no whois cli on this host), 2026-12-21: report.tsv + raw answers; 540 domains / 507 servers: ok 503, failed 15, timeout 10 (listed, not flagged), 12 flagged (Plan.md); jp needs `/e` (added to whois43.py, like the whois cli): ac.jp / ad.jp ok after | manual (live) | pass |
 | T136 | S41.1, S41.5 | whois cli 5.6.6 installed (2026-12-21): `whois --verbose icu.ac.jp` sends `icu.ac.jp/e` (whois43.py does the same); liveTestCheck with the cli on the 12 flagged tlds: same 6 flagged (spb.ru, ac.uk, com.ru, tw, vg, xn--ygbi2ammx), jp / bg / dz / sa IDN ok | manual (live) | pass |
 | T137 | S42.1 | bin/test.sh: testdata/imperial.ac.uk (live answer of whois.nic.ac.uk 2026-12-21): name, registrar Jisc, registrant Imperial College, country GB, 4 name servers, dnssec True, creation + expiration (no updated in the answer); liveTestCheck --tld '^ac\.uk$' ok | CI + local | pass |
+| T138 | S43.1-S43.3, S43.4-S43.6 | tests/ci_tlddb.checkTestDomains: servers, `_test`, `extend` of the IDN tlds, gov.uk whoisOnly WhoisPrivateRegistryError | CI + local | pass |
+| T139 | S43.1-S43.2, S43.4-S43.6 | bin/test.sh 80/0: live answers 2026-12-22 google.tw, google.com.ru, iac.spb.ru, имена.бг, nic.dz, google.sa, سجل.السعودية; register.bg name + 6 name servers | CI + local | pass |
+| T140 | S43 | bin/liveTestCheck.py on vg tw com.ru spb.ru bg бг dz الجزائر sa السعودية: all ok; فلسطين refused (listed) | manual (live) | pass (2026-12-22) |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

@@ -4,27 +4,23 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
 
 ## Next: live checks (tld data)
 - [ ] hm (whois.registry.hm: 43 refused, 80 / 443 timeout) and sy (whois.tld.sy: 43 refused, 80 / 443 open; worked
-      2026-12-19, testdata): IANA lists both, no rdap. Still refused in make test 2026-12-21. Recheck in a few days; still down -> private
-      registry (S24.3 way)
+      2026-12-19): IANA lists both, no rdap. Still refused 2026-12-21 and 2026-12-22. Recheck in some days; still
+      down -> private registry (S24.3 way), user decides
+- [ ] xn--ygbi2ammx (فلسطين): whois.pnina.ps (IANA) refuses 43 / 80 / 443 (2026-12-22), no rdap: recheck with hm / sy
+- [ ] uk: whois.nic.uk banner: "WHOIS service for .UK will cease on 11th of May 2027" -> uk, co.uk (and other
+      Nominet zones) private (rdap only) before that date; check that rdap answers for them
 - [ ] S28.3 kept: sd (both servers time out). xn--yfro4i67o settled in S38, xn--55qw42g / xn--zfr164b in S40,
       xn--ses554g in S31 (knet, IANA server port 43 timeout)
 - [ ] Found in S33: tlds sharing one `_test` (live make test asks the same server twice): am / xn--y9a3aq (amnic.net),
       ir / xn--mgba3a4f16a (nic.ir), sy / xn--ogbpf8fl (tld.sy), co.th / th,
       10 India IDN tlds (nixiregistry.in); only hkirc is known to rate limit
-- [ ] make test 2026-12-21 timeouts: gp, ir, pf, ws (jo known dead). May be rate limiting per source IP (user: some
-      servers say "try again" without a time limit, so no hard limits): recheck from a quiet state, never mark dead on
-      a timeout alone; check whether rdap exists and behaves better for them
+- [ ] No port 43 answer 2026-12-21 and 2026-12-22 (IPv4 timeout; not judged dead): with rdap in the IANA bootstrap
+      (default query does not need whois): bbc gs ht nf ss; without: gp ir pf td jo. rdap.nic.td answers but is not
+      in the bootstrap: could be used if whodap accepts a server per tld. ws answers again
 - [ ] td: next `make test` (live) should show "did not answer (Network is unreachable)" (S39, T132 offline pass)
-- [ ] bin/liveTestCheck.py findings 2026-12-21 (S41, 540 domains / 507 servers, 503 ok). Parser / data to fix:
-      vg: `_test` nic.vg "DOMAIN NOT FOUND"; tw: `_test` net.tw is "reserved name" (no dates);
-      spb.ru / com.ru: iac.spb.ru, mining.com.ru "No entries found" at whois.nic.ru (user: second-level zones may have
-      their own whois server: look for it before calling the domain gone);
-      gov.uk: whois.gov.uk no address, whois.nic.uk knows only the gov.uk zone (S42.2): own server, or private?
-      xn--ygbi2ammx (فلسطين): `_test` pnina.ps is in ps (private) -> WhoisPrivateRegistryError, needs own domain;
-      xn--90ae / xn--lgbbat1ad8j / xn--mgberp4a5d4ar answer in bg / dz / sa layout but extend com (check rules)
-- [ ] liveTestCheck no answer 2026-12-21 (not judged, may be rate limiting): reset by peer xn--g2xx48c xn--kcrx77d1x4a
-      xn--mgba7c0bbn0a xn--mgbi4ecexp xn--ngbc5azd xn--tiq49xqyj xxx yoga (one backend? recheck slow), ati.tn, hk;
-      timeout bbc gp gs ht ir nf ss td pf jo; refused hm sy; DNS sx, whois.gov.uk no address
+- [ ] Other Flexireg zones (msk.ru, ...) are not in ZZ (S43.2): add? Redacted text "Personal data, can not be
+      publicly disclosed ..." comes out as registrant: add to the redacted strings?
+- [ ] .الجزائر: no registered domain found, `_test` stays nic.dz (same server)
 - [ ] Parser gaps seen: nic.mw expiration_date None (registry `expire:` key, extend fr); recheck .sx later (DNS flaky)
 - [ ] .cf live check when whois.dot.cf answers again (refused connections 2026-12-18; whois.cmc.iq does not resolve);
       user mailed dot.cf (2026-12-19), waiting for an answer
