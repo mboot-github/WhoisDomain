@@ -232,3 +232,10 @@ see the Analizer directory and `make suggest`.
   query returned None). Name, dates, registrar, registrant, name servers, status and `dnssec` are read again
 - `.公益` / `.政务` (`xn--55qw42g` / `xn--zfr164b`): whois server whois.conac.cn replaced by the one IANA lists
   (whois.nic.<tld>, CNNIC): whois.conac.cn still answers but its data stopped in 2024 (expiry dates in the past)
+- `.sa` / `.السعودية`: SaudiNIC changed its whois answer; registrant and name servers are read again
+- `.com.ru` / `.spb.ru`: whois server whois.flexireg.net (the registry of these zones) instead of whois.nic.ru, which only
+  knows domains registered via RU-CENTER; status, dates and country come in the ICANN layout
+- `.gov.uk`: no whois server any more (whois.gov.uk is gone, whois.nic.uk only describes gov.uk itself): private registry
+- `.bg` / `.бг`: `name` is the domain only (was `register.bg (register.bg)`), up to 10 name servers (was 4); `.бг` uses
+  the rules of `.bg` (name servers were not found)
+- `.dz` / `.الجزائر`: registrant is read

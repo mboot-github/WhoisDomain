@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< nic.dz >>>>>>>>>>>>>>>>>>>>
+name               str               'nic.dz'
+tld                str               'dz'
+registrar          str               'wissal'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'Net work Internet Center'
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
+emails             list              ['dznic@nic.dz']
+name_servers       list              []
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    NoneType          None
+creation_date      NoneType          None
+_rdap_             dict              {}
+__lookup__         str               'whois'

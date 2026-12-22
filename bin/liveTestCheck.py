@@ -33,8 +33,6 @@ from whoisdomain.tldDb.tld_regexpr import ZZ  # ruff: ignore[module-import-not-a
 
 # tlds whose whois answer has no dates (Plan.md); also their IDN aliases via `extend`
 KNOWN_NO_DATES = {"nl", "be", "at", "jp", "bg", "lu", "om", "qa", "lv", "sa", "ae", "dz"}
-# IDN aliases that answer in the layout of a date-less tld but extend com (bg, dz, sa)
-KNOWN_NO_DATES |= {"xn--90ae", "xn--lgbbat1ad8j", "xn--mgberp4a5d4ar"}
 # seconds between two queries to one server (default --gap otherwise)
 SLOW_SERVERS = {"whois.hkirc.hk": 75.0}
 # not a parser problem: the server did not answer (may be rate limiting, never "dead" on this alone)

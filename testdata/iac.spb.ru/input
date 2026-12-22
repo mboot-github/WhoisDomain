@@ -1,19 +1,30 @@
-[Querying whois.nic.ru]
-[whois.nic.ru]
-domain:       IAC.SPB.RU
-nserver:      ns.iac.spb.ru. 217.195.78.199
-nserver:      ns2.iac.spb.ru. 217.195.78.209
-nserver:      ns.peterstar.ru.
-nserver:      ns2.peterstar.ru.
-state:        REGISTERED, DELEGATED
-admin-contact:https://www.nic.ru/whois/send-message/?domain=iac.spb.ru
-org:          SPb Information and Analytical Center
-descr:        Informational and Analitycs CentrE of Saint-Petersburg
-descr:        59, Chernyakhovskogo Str.
-descr:        Saint-Petersburg, Russia
-registrar:    RU-CENTER
-created:      2010.04.24
-paid-till:    2024.06.26
-source:       RU-CENTER
+Domain Name: iac.spb.ru
+Registry Domain ID: 3dd6203128-fir
+Registrar WHOIS Server: whois.axelname.ru
+Registrar URL: www.axelname.ru
+Updated Date: 2026-11-09T14:17:55Z
+Creation Date: 2010-04-23T20:00:00Z
+Registry Expiry Date: 2027-06-25T21:00:00Z
+Registrar: Axelname LLC
+Domain Status: ok https://icann.org/epp#ok
+Registry Registrant ID: Personal data, can not be publicly disclosed according to applicable laws.
+Registrant Name: Personal data, can not be publicly disclosed according to applicable laws.
+Registrant Organization: Personal data, can not be publicly disclosed according to applicable laws.
+Registrant Street: Personal data, can not be publicly disclosed according to applicable laws.
+Registrant City: Personal data, can not be publicly disclosed according to applicable laws.
+Registrant State/Province: Personal data, can not be publicly disclosed according to applicable laws.
+Registrant Postal Code: Personal data, can not be publicly disclosed according to applicable laws.
+Registrant Country: RU
+Registrant Phone: Personal data, can not be publicly disclosed according to applicable laws.
+Registrant Email: Please check Registrar RDDS. Personal data, can not be publicly disclosed according to applicable laws.
+Name Server: ns.iac.spb.ru
+Name Server: ns2.iac.spb.ru
+DNSSEC: unsignedDelegation
+>>> Last update of WHOIS database: 2026-12-22T09:14:42Z <<<
 
->>> Last update of WHOIS database: 2023.09.09T13:46:24Z <<<
+For more information on Whois status codes, please visit https://icann.org/epp
+
+% By submitting a query to Whois Service
+% you agree to abide by the following terms of use:
+% http://flexireg.net/whois-terms_of_use.html (in Russian)
+% http://flexireg.net/whois-terms_of_use.en.html (in English)

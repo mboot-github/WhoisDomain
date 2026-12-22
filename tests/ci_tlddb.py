@@ -266,6 +266,25 @@ def checkHkIdnTest() -> None:
     check("香港 testdata", (TESTDATA / hkTest / "input").is_file() and (TESTDATA / hkTest / "output").is_file(), expected=True)
 
 
+def checkTestDomains() -> None:
+    # S43: _test domains that exist in the tld itself; com.ru / spb.ru at their own registry; gov.uk has no whois
+    tldRe = whoisdomain.get_TLD_RE()
+    want = {
+        "vg": ("whois.nic.vg", "google.vg"),
+        "tw": ("whois.twnic.net.tw", "google.tw"),
+        "com.ru": ("whois.flexireg.net", "google.com.ru"),
+        "spb.ru": ("whois.flexireg.net", "iac.spb.ru"),
+        "sa": ("whois.nic.net.sa", "google.sa"),
+        "xn--mgberp4a5d4ar": ("whois.nic.net.sa", "xn--rgbn6c.xn--mgberp4a5d4ar"),  # السعودية
+        "xn--90ae": ("whois.imena.bg", "xn--80ajiqg.xn--90ae"),  # IDN of bg
+        "xn--ygbi2ammx": ("whois.pnina.ps", "xn--rgba6eo.xn--ygbi2ammx"),  # فلسطين
+    }
+    check("S43 servers and _test", {t: (tldRe[t].get("_server"), tldRe[t].get("_test")) for t in want}, expected=want)
+    extends = {t: whoisdomain.ZZ[t].get("extend") for t in ("xn--90ae", "xn--lgbbat1ad8j", "xn--mgberp4a5d4ar")}
+    check("bg / dz / sa IDN use the rules of the country tld", extends, expected={"xn--90ae": "bg", "xn--lgbbat1ad8j": "dz", "xn--mgberp4a5d4ar": "sa"})
+    check("whoisOnly on gov.uk: WhoisPrivateRegistryError", errorName("service.gov.uk", whoisOnly=True), expected="WhoisPrivateRegistryError")
+
+
 def main() -> None:
     checkReserved()
     checkRdapOnly()
@@ -275,6 +294,7 @@ def main() -> None:
     checkRdapOnlyRest()
     checkUnicodeAliasKeys()
     checkHkIdnTest()
+    checkTestDomains()
     if FAILED:
         print(f"{len(FAILED)} failed")
         sys.exit(1)

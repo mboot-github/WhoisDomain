@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< xn--rgbn6c.xn--mgberp4a5d4ar >>>>>>>>>>>>>>>>>>>>
+name               str               'سجل.السعودية'
+tld                str               'xn--mgberp4a5d4ar'
+registrar          str               ''
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'SAUDINIC- CST المركز السعودي لمعلومات الشبكة - هيئة الاتصالات والفضاء والتقنية'
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
+emails             list              []
+name_servers       list              ['ns1.nic.sa', 'ns2.nic.sa']
+dnssec             bool              True
+updated_date       NoneType          None
+expiration_date    NoneType          None
+creation_date      NoneType          None
+_rdap_             dict              {}
+__lookup__         str               'whois'

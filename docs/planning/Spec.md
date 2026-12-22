@@ -395,5 +395,16 @@ The whois (cli) path is out of scope unless stated.
 - S42.1 whois.nic.ac.uk (Jisc, CentralNic backend) answers in the ICANN layout (`Domain Name:`, `Creation Date:`, ...);
   the old "Domain:\n" block rules gave None (found by bin/liveTestCheck.py, S41). ZZ["ac.uk"] = extend `com` (not
   `uk`: its overrides are Nominet's layout) + `_server` + `_test`; registrant = `Registrant Organization`.
-- S42.2 gov.uk extends ac.uk (unchanged); its server whois.gov.uk does not resolve and whois.nic.uk knows only the
+- S42.2 (replaced by S43.3) gov.uk extends ac.uk (unchanged); its server whois.gov.uk does not resolve and whois.nic.uk knows only the
   gov.uk zone, not service.gov.uk: open item (user: second-level zones may have their own whois server).
+
+## S43 test domains and bg / dz / sa rules (2026-12-22)
+- S43.1 `_test` is a registered domain of the tld: vg google.vg, tw google.tw, com.ru google.com.ru, бг имена.бг,
+  السعودية سجل.السعودية, فلسطين جوجل.فلسطين (in DNS; its whois server refuses). الجزائر keeps nic.dz (none found).
+- S43.2 com.ru / spb.ru: whois.flexireg.net (registry), ICANN layout, extend `com`. whois.nic.ru only answers for
+  domains registered via RU-CENTER (iac.spb.ru moved to another registrar: "No entries found").
+- S43.3 gov.uk: private registry. whois.gov.uk has no address; whois.nic.uk answers service.gov.uk with the gov.uk
+  record; IANA names no server; whois.nic.ac.uk / whois.ja.net do not know it. Replaces S42.2.
+- S43.4 bg: name = first word after `DOMAIN NAME:`, up to 10 name servers. бг extends bg.
+- S43.5 sa: new layout (`Registrant Name:`, `Name Server:`), no dates / registrar / status. السعودية extends sa.
+- S43.6 dz: `Registrant:` read, `N/A` dates -> None. الجزائر extends dz.

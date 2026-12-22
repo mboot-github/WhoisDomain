@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< google.tw >>>>>>>>>>>>>>>>>>>>
+name               str               'google.tw'
+tld                str               'tw'
+registrar          str               'Markmonitor, Inc.'
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'Google LLC'
+registrant_country str               ''
+status             str               'clientUpdateProhibited,clientTransferProhibited,clientDeleteProhibited'
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              ['clientUpdateProhibited,clientTransferProhibited,clientDeleteProhibited']
+emails             list              []
+name_servers       list              ['ns1.google.com', 'ns2.google.com', 'ns3.google.com', 'ns4.google.com']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    datetime.datetime 2027-10-31 04:47:54
+creation_date      datetime.datetime 2005-10-27 09:02:34
+_rdap_             dict              {}
+__lookup__         str               'whois'

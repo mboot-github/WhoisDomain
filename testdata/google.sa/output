@@ -1,0 +1,21 @@
+
+test domain: <<<<<<<<<< google.sa >>>>>>>>>>>>>>>>>>>>
+name               str               'google.sa'
+tld                str               'sa'
+registrar          str               ''
+registrar_iana_id  str               ''
+registrar_country  str               ''
+registrant         str               'GOOGLE LLC'
+registrant_country str               ''
+status             str               ''
+abuse_contact      str               ''
+admin              str               ''
+statuses           list              []
+emails             list              []
+name_servers       list              ['ns1.markmonitor.com', 'ns3.markmonitor.com']
+dnssec             bool              False
+updated_date       NoneType          None
+expiration_date    NoneType          None
+creation_date      NoneType          None
+_rdap_             dict              {}
+__lookup__         str               'whois'
