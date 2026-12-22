@@ -1,5 +1,6 @@
 import datetime as dt
 import email.utils
+import functools
 import logging
 import threading
 import time
@@ -126,10 +127,42 @@ def _clearCooldown(tld: str) -> None:
         _COOLDOWN.pop(tld, None)
 
 
+def _isDomainAnswer(response: "httpx2.Response | None") -> bool:
+    if response is None:
+        return False
+    try:
+        data = response.json()
+    except ValueError:
+        return False
+    return isinstance(data, dict) and bool(data.get("ldhName"))
+
+
+@functools.cache
+def _clientClass() -> "type[whodap.DNSClient]":
+    # made on first use: whodap is imported lazily
+    import whodap  # ruff: ignore[import-outside-top-level]
+
+    class RegistryFirstClient(whodap.DNSClient):
+        # whodap asks the registry (depth 0), then follows its link to the registrar's rdap server (depth > 0).
+        # When that fails (429, 5xx, timeout, no domain in the answer) whodap drops the registry's good answer too;
+        # None here makes it keep that one. A registrar's 429 is no reason for a cooldown of the whole tld either.
+        def _get_authoritative_response(self, href: str, seen: list[str], depth: int = 0) -> "httpx2.Response | None":
+            if depth == 0:
+                return super()._get_authoritative_response(href, seen, depth)
+            try:
+                response = super()._get_authoritative_response(href, seen, depth)
+            except Exception as e:
+                msg = f"rdap: registrar server {href} failed, registry answer used: {e}"
+                logger.info(msg)
+                return None
+            return response if _isDomainAnswer(response) else None
+
+    return RegistryFirstClient
+
+
 def _makeClient(*, useTruststore: bool) -> "whodap.DNSClient":
     # our own httpx client (same settings as whodap's default) so the response hook sees Retry-After
     import httpx2  # ruff: ignore[import-outside-top-level]
-    import whodap  # ruff: ignore[import-outside-top-level]
 
     verify: Any = True
     if useTruststore:
@@ -148,7 +181,7 @@ def _makeClient(*, useTruststore: bool) -> "whodap.DNSClient":
         event_hooks={"response": [_onResponse]},
     )
     try:
-        client = cast("whodap.DNSClient", whodap.DNSClient.new_client(httpx_client=httpxClient))
+        client = cast("whodap.DNSClient", _clientClass().new_client(httpx_client=httpxClient))
     except Exception:
         httpxClient.close()
         raise

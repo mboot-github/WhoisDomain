@@ -151,6 +151,7 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T145 | S45.4 | bin/test.sh: testdata/google.mw: registrant Google LLC, creation 2002, updated 2022, expiration 2027-10-05 | CI + local | pass |
 | T146 | S46.1-S46.3 | scan of 230 tlds + rdap / whois comparison of 24; after the change live rdapOnly for the added tlds: a real domain has data, an unregistered name gives None | manual (live) | pass (2026-12-22), except ve: data in the comparison, TLS errors later |
 | T147 | S46.2 | ci_rdap_429.checkExtraServers: ve server with a path; all extra servers https with a final slash | CI + local | pass |
+| T148 | S47.1-S47.3 | ci_rdap_429.checkRegistrarFollowUp: registrar good / 429 / 500 / 400 / 404 / html / JSON without domain / list / timeout -> registrar answer or registry answer, no cooldown; before the fix 6 of 9 fail | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

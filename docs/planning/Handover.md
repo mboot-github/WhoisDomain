@@ -78,7 +78,8 @@
 - #162 (S44, T141): whois fills registrar_iana_id (rule in `com`).
 - #163 (S45, T142-T145): Flexireg redacted text + 4 zones, mw extends cz, EXTRA_RDAP_SERVERS (sd sy td),
   own `_test` for th / հայ / سورية / ایران / 12 India IDN tlds. bin/test.sh 81/0.
-- Branch rdap-scan (S46, T146-T147): 9 more EXTRA_RDAP_SERVERS, only where whois fails or gives less.
+- Branch rdap-scan (S46, T146-T147): 9 more EXTRA_RDAP_SERVERS, only where whois fails or gives less;
+  S47 / T148: registry answer kept when the registrar's rdap server fails (whois_rdap._clientClass).
 - User (2026-12-21): second-level zones of some countries (ac.uk, gov.uk, com.ru, spb.ru) have their own whois
   server: look for it before calling a test domain gone (memory second-level-whois-servers).
 - User (2026-12-21): whois timeouts can be per-source-IP rate limiting; some servers say "try again" without a time
@@ -96,7 +97,7 @@ Open items are all in Plan.md. First ones:
 1. Release: analyzer rerun, README section rename + Updates.md copy + drop oldest section, version.py; T46 in the Docker log.
 2. .uk whois ends 2027-05-11 (whois.nic.uk banner): make uk / co.uk rdap only before that.
 3. Recheck hm / xn--ygbi2ammx (refused 2026-12-22) in some days; still down -> private registry, user decides.
-4. Why dm / us / vu / India IDN rdap gives None in the library (S46.3), low value.
+4. Report S47 upstream to whodap (user).
 
 ## Open decisions (user)
 - Telling Home Assistant maintainers (they pin 2.20260806.3): later (user).

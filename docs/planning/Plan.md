@@ -11,9 +11,7 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       Nominet zones) private (rdap only) before that date; check that rdap answers for them
 - [ ] No port 43 answer 2026-12-21 and 2026-12-22 (IPv4 timeout; not judged dead): rdap in the IANA bootstrap: bbc gs ht
       nf ss; rdap added in S45.3: sd td; no rdap: gp ir pf jo
-- [ ] dm us vu, India IDN: rdap servers answer, but the library gives None for them (S46.3). dm / us / vu: exception
-      "'DomainResponse' object has no attribute 'ldhName'" (whodap or our code: a nested object without ldhName?); may
-      also hit tlds IANA lists. India: lookup is ok, query() gives None. Whois is used instead, so low urgency
+- [ ] S47: report upstream to whodap (registry answer lost when the registrar's server fails)
 - [ ] ve: rdap.nic.ve is unstable (2026-12-22: answered 3 times, then TLS errors on 6 tries); whois times out. Recheck
 - [ ] td: next `make test` (live) should show "did not answer (Network is unreachable)" (S39, T132 offline pass)
 - [ ] .الجزائر: no registered domain found, `_test` stays nic.dz (same server)

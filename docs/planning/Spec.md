@@ -432,5 +432,13 @@ The whois (cli) path is out of scope unless stated.
   af ch ga ki kn li sb ve (no usable whois from here), qa (whois has no dates).
   ve is unstable (TLS errors at times): then whois is tried as usual. ch / li rdap has no expiration date.
 - S46.3 Answer but not added: ci kz (+ қаз) mz so (whois gives the same), my (rdap has no registrant), bw / موريتانيا
-  (an unregistered name gives an empty domain object), mr (same as whois), dm us vu and the India IDN tlds (the library
-  got no result from rdap in the comparison; whois works).
+  (an unregistered name gives an empty domain object), mr (same as whois), dm us vu and the India IDN tlds (whois works; rdap
+  gave nothing in the comparison: for dm us vu the registrar's server failed, S47).
+
+## S47 registrar rdap server fails (2026-12-22)
+- S47.1 whodap asks the registry, then the registrar's server (link rel=related) and returns the registrar's answer. Only a
+  404 or non-JSON there kept the registry's answer. whois_rdap._clientClass (subclass of whodap.DNSClient) keeps it for
+  every failure at depth > 0: any status, timeout / TLS, JSON without `ldhName`.
+- S47.2 A 429 of a registrar sets no cooldown for the tld (only the registry's own 429 does).
+- S47.3 A good registrar answer is still preferred, as before. Overrides the private whodap method
+  `_get_authoritative_response`: ci_rdap_429 fails when a new whodap changes it.

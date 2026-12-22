@@ -246,4 +246,7 @@ see the Analizer directory and `make suggest`.
   the ones of the domain (were taken from a contact, or not found)
 - rdap for `.af`, `.ch`, `.ga`, `.ki`, `.kn`, `.li`, `.qa`, `.sb`, `.sd`, `.sy` / `.سورية`, `.td`, `.ve`: their rdap servers
   work but are missing in the IANA list; used now, as whois does not answer there (or has no dates, `.qa`); the `.ve` server is not always reachable
+- rdap: when the registrar's rdap server (asked after the registry's, via its link) fails, is rate limited, times out or
+  sends no domain, the registry's answer is used; before, the whole rdap answer was dropped (whois fallback, or None
+  with `rdapOnly=True`), and a registrar's HTTP 429 stopped rdap for the whole tld (e.g. `.com`) during the cooldown
 - whois: `registrar_iana_id` is filled from `Registrar IANA ID:` (was rdap only); "" when the server sends no number
