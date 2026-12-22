@@ -244,5 +244,6 @@ see the Analizer directory and `make suggest`.
   itself before
 - `.mw`: parsed like `.cz` (same server software): expiration date and registrant are read, creation / updated date are
   the ones of the domain (were taken from a contact, or not found)
-- rdap for `.sd`, `.sy` / `.سورية`, `.td`: their rdap servers work but are missing in the IANA list; used now
+- rdap for `.af`, `.ch`, `.ga`, `.ki`, `.kn`, `.li`, `.qa`, `.sb`, `.sd`, `.sy` / `.سورية`, `.td`, `.ve`: their rdap servers
+  work but are missing in the IANA list; used now, as whois does not answer there (or has no dates, `.qa`); the `.ve` server is not always reachable
 - whois: `registrar_iana_id` is filled from `Registrar IANA ID:` (was rdap only); "" when the server sends no number

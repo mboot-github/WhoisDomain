@@ -239,6 +239,9 @@ def checkExtraServers() -> None:
         check("td not in the IANA file: extra server", ask("google.td"), expected="https://rdap.nic.td/domain/google.td")
         whois_rdap._getClient(useTruststore=False).iana_dns_server_map["td"] = "https://iana.example/"
         check("td listed by IANA: that server", ask("google.td"), expected="https://iana.example/domain/google.td")
+        check("ve: server with a path", ask("google.co.ve"), expected="https://rdap.nic.ve/rdap/domain/google.co.ve")
+        bad = [u for u in whois_rdap.EXTRA_RDAP_SERVERS.values() if not (u.startswith("https://") and u.endswith("/"))]
+        check("extra servers: https and a final slash", bad, expected=[])
         n = len(server.requests)
         r = whois_rdap.WhoisRdap().do_one_domain("example.zz")
         check("unlisted tld: no request", (r.status, len(server.requests) - n), expected=(False, 0))

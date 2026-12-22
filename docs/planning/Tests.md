@@ -149,6 +149,8 @@ Each test traces to a Spec item. "CI" = runs in `.github/workflows/lint.yml`.
 | T143 | S45.2, S45.5 | ci_tlddb.checkTestDomains: the 6 Flexireg zones, own `_test` domains; liveTestCheck on the zones, mw, th, հայ and the 12 India IDN tlds: ok (سورية whois refused) | CI + manual (live) | pass (2026-12-22) |
 | T144 | S45.3 | ci_rdap_429.checkExtraServers: td asked at rdap.nic.td, IANA's entry wins, other unlisted tld not asked; live rdapOnly google.td, google.sd, tld.sy, سورية | CI + manual (live) | pass (2026-12-22) |
 | T145 | S45.4 | bin/test.sh: testdata/google.mw: registrant Google LLC, creation 2002, updated 2022, expiration 2027-10-05 | CI + local | pass |
+| T146 | S46.1-S46.3 | scan of 230 tlds + rdap / whois comparison of 24; after the change live rdapOnly for the added tlds: a real domain has data, an unregistered name gives None | manual (live) | pass (2026-12-22), except ve: data in the comparison, TLS errors later |
+| T147 | S46.2 | ci_rdap_429.checkExtraServers: ve server with a path; all extra servers https with a final slash | CI + local | pass |
 
 ## Not covered yet
 - T9-T13 are manual; could become CI with mocked HTTP (no network).

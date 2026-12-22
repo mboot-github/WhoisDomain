@@ -21,3 +21,8 @@
 - .mw is a FRED server like .cz (extend cz): fr rules also gave a contact's creation date. msk.ru nov.ru msk.su ru.net
   added. rdap.nic.sd / .sy / .td work but are not in the IANA bootstrap file: EXTRA_RDAP_SERVERS. Own test domains for
   th, հայ, سورية, ایران, 12 India IDN tlds (registry's name in the local script). Spec S45, T142-T145.
+
+## rdap scan (branch rdap-scan)
+- #163 merged (86bf316 = branch tree). User: do the rdap.nic.<tld> scan.
+- First run invalid (TLS setup: every host failed, also td); second run with a truststore context found td / sy as expected
+  plus about 30 more. Compared with whois: added only af ch ga ki kn li qa sb ve. Spec S46, T146-T147.

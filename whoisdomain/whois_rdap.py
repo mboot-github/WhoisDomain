@@ -24,11 +24,20 @@ logger = logging.getLogger(__name__)
 _CLIENTS: dict[bool, "whodap.DNSClient"] = {}
 # rdap servers that work but are not in the IANA bootstrap file (which wins once it lists the tld)
 EXTRA_RDAP_SERVERS: dict[str, str] = {
-    # their whois servers do not answer on port 43 (2026-12)
+    # only tlds where whois does not answer or gives less (2026-12, S46); others would lose data or gain nothing
+    "af": "https://rdap.nic.af/",
+    "ch": "https://rdap.nic.ch/",  # whois.nic.ch: "Requests of this client are not permitted", also for li
+    "ga": "https://rdap.nic.ga/",  # no whois server
+    "ki": "https://rdap.nic.ki/",
+    "kn": "https://rdap.nic.kn/",
+    "li": "https://rdap.nic.li/",
+    "qa": "https://rdap.registry.qa/",  # whois has no dates
+    "sb": "https://rdap.nic.sb/",
     "sd": "https://rdap.nic.sd/",
     "sy": "https://rdap.nic.sy/",
     "xn--ogbpf8fl": "https://rdap.nic.sy/",
     "td": "https://rdap.nic.td/",
+    "ve": "https://rdap.nic.ve/rdap/",
 }
 _CLIENTS_LOCK = threading.Lock()
 
