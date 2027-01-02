@@ -11,8 +11,8 @@ Open items only. Finished items: [Done.md](Done.md) (move an item there when it 
       Nominet zones) private (rdap only) before that date; check that rdap answers for them
 - [ ] No port 43 answer 2026-12-21 and 2026-12-22 (IPv4 timeout; not judged dead): rdap in the IANA bootstrap: bbc gs ht
       nf ss; rdap added in S45.3: sd td; no rdap: gp ir pf jo
-- [ ] S47: report upstream to whodap (registry answer lost when the registrar's server fails): issue text ready in
-      ./tmp/whodap-issue.md (not in git), user posts it
+- [ ] S47: whodap issue #52 posted; upstream PR #53 tested ok (2026-12-22), reply draft in ./tmp/whodap-pr53-reply.md, user posts it
+- [ ] S47: once a whodap release has PR #53: raise the pin, drop RegistryFirstClient if non-UTF-8 / malformed `links` are handled too
 - [ ] ve: rdap.nic.ve is unstable (2026-12-22: answered 3 times, then TLS errors on 6 tries); whois times out. Recheck
 - [ ] .الجزائر: no registered domain found, `_test` stays nic.dz (same server)
 - [ ] Recheck .sx later (DNS flaky)

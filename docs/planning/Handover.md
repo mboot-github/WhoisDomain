@@ -95,7 +95,7 @@
 
 ## Next steps
 Open items are all in Plan.md. First ones:
-1. User: post ./tmp/whodap-issue.md at whodap, delete merged remote branches, tell Home Assistant maintainers.
+1. User: post ./tmp/whodap-pr53-reply.md at whodap issue #52 (PR #53 tested ok), delete merged remote branches, tell Home Assistant maintainers.
 2. .uk whois ends 2027-05-11 (whois.nic.uk banner): make uk / co.uk rdap only before that.
 3. Recheck hm / xn--ygbi2ammx (refused 2026-12-22) in some days; still down -> private registry, user decides.
 

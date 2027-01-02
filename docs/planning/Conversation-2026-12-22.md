@@ -40,3 +40,8 @@
 ## After release 2.20261222.1 (branch after-2.20261222.1)
 - #165 merged (b8dc25d), user tagged. All 5 jobs ok at the first attempt; PyPI, GitHub release, Docker Hub checked (T151).
 - CI rule: 9 releases, 10 artifacts, oldest 2026-12-18 -> nothing to clean (first ones pass 14 days on 2027-01-01).
+
+## whodap PR 53 checked
+- User posted the issue (pogzyb/whodap#52); upstream answered with PR #53 (draft) and asked for a check.
+- Tested 8d231fc: all issue cases ok, sync + async; tests/ci_rdap_429.py passes also without RegistryFirstClient; live com / org ok.
+  Still raise (as before the PR): registrar body not UTF-8, malformed `links`. Reply draft: ./tmp/whodap-pr53-reply.md (not in git).
